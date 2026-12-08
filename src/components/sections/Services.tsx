@@ -1,4 +1,5 @@
-import { Check } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Check } from 'lucide-react';
 import { extraServices, services, type Service } from '@/lib/content';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -47,12 +48,21 @@ export function Services({ items = services, extras = extraServices }: { items?:
                       ))}
                     </ul>
                   )}
-                  {service.examples.length > 0 && (
-                    <p className="mt-auto pt-7 text-sm text-muted">
-                      See it in:{' '}
-                      <span className="font-medium text-ink">{service.examples.join(', ')}</span>
-                    </p>
-                  )}
+                  <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-3 pt-7">
+                    {service.examples.length > 0 && (
+                      <p className="text-sm text-muted">
+                        See it in:{' '}
+                        <span className="font-medium text-ink">{service.examples.join(', ')}</span>
+                      </p>
+                    )}
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-ember-strong underline-offset-4 hover:underline"
+                    >
+                      Learn more<span className="sr-only"> about {service.title.toLowerCase()}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
                 </article>
               </Reveal>
             );

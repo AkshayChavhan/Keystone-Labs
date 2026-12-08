@@ -33,12 +33,12 @@ export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
         <div>
           <SectionHeading
             eyebrow="About the studio"
-            title="Why “Keystone”?"
+            title="Why “Make Me Online”?"
             intro={
               <>
-                In an arch, the keystone is the last stone set at the very top. It locks every other stone in place and
-                lets the whole structure carry weight. That&apos;s the role we want to play: the piece that makes the rest
-                of your business hold together.
+                It&apos;s what business owners ask us on the first call: &ldquo;make me online.&rdquo; So that&apos;s the
+                job. We take a business that lives on Instagram, WhatsApp or word of mouth and give it a proper home on
+                the internet, one that customers can find, trust and buy from.
               </>
             }
           />
@@ -77,7 +77,7 @@ export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
             </div>
             <p className="mt-6 leading-relaxed text-body">
               A full-stack engineer with 5+ years of building production web applications: SaaS platforms, e-commerce
-              stores and AI-powered products. Akshay leads Keystone projects from the first call to launch day and
+              stores and AI-powered products. Akshay leads every project from the first call to launch day and
               beyond.
             </p>
             <div className="mt-6 flex gap-3">

@@ -22,11 +22,11 @@ export function LogoMark({ className = 'h-6 w-auto' }: { className?: string }) {
 
 export function Logo({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 text-ink ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 whitespace-nowrap text-ink ${className}`}>
       <LogoMark className="h-[22px] w-auto" />
       <span className="font-display text-[1.15rem] font-semibold tracking-tight">
         {SITE.shortName}
-        <span className="font-normal text-muted"> Lab</span>
+        <span className="font-normal text-muted"> {SITE.nameSuffix}</span>
       </span>
     </span>
   );

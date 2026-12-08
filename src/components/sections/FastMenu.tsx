@@ -1,4 +1,5 @@
-import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { fastMenuFeatures, fastMenuImages, fastMenuVideo, type Feature } from '@/lib/content';
 import { SITE, whatsappLink } from '@/lib/site';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -43,6 +44,13 @@ export function FastMenu({ features = fastMenuFeatures, images = fastMenuImages,
               Guests scan a code at the table and see a beautiful, always-current menu. Owners change prices, add
               dishes or mark something sold out right from their phone. No reprints, no app downloads.
             </p>
+            <Link
+              href="/fast-menu"
+              className="mt-5 inline-flex items-center gap-1.5 font-semibold text-ember underline-offset-4 hover:underline"
+            >
+              How Fast Menu works
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col gap-3 sm:flex-row lg:justify-end">
             <ButtonLink href={SITE.fastMenu.demoUrl} external>
@@ -69,7 +77,7 @@ export function FastMenu({ features = fastMenuFeatures, images = fastMenuImages,
                   <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
                   <span className="ml-3 truncate rounded-md bg-surface px-3 py-1 text-xs text-muted">
-                    fast-menu-zeta.vercel.app
+                    {new URL(SITE.fastMenu.demoUrl).host}
                   </span>
                 </div>
                 <ImageCarousel

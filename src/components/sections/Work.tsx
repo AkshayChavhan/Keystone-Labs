@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import Link from 'next/link';
 import { AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { projects, type Project } from '@/lib/content';
@@ -107,6 +108,13 @@ export function Work({ items = projects }: { items?: Project[] } = {}) {
                   </span>
                 </div>
               </button>
+              <Link
+                href={`/work/${project.id}`}
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ember-strong underline-offset-4 hover:underline"
+              >
+                Read the case study<span className="sr-only">: {project.name}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
             </Reveal>
           ))}
         </ul>

@@ -1,21 +1,29 @@
 // Brand and contact details live here, so changing the name, email or links is a one-file edit.
 
 const WHATSAPP_NUMBER = '919764750567';
+// The brand name, used everywhere. Renaming the studio starts here.
+const NAME = 'Make Me Online';
 
 export const SITE = {
-  name: 'Keystone Lab',
-  shortName: 'Keystone',
-  // No domain yet. Set NEXT_PUBLIC_SITE_URL in Vercel once one is bought.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://keystone-lab.vercel.app',
+  name: NAME,
+  // The logo shows shortName in bold, then nameSuffix in a lighter weight.
+  shortName: 'Make Me',
+  nameSuffix: 'Online',
+  // No domain yet. Once one is bought, set NEXT_PUBLIC_SITE_URL in Netlify (and make the domain primary
+  // there, so the netlify.app address redirects to it).
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://keystone-lab.netlify.app').replace(/\/+$/, ''),
   headline: 'We build the piece that holds your business together.',
   tagline:
     'Websites, SaaS platforms and AI tools for ambitious businesses — in India and around the world.',
   description:
-    'Keystone Lab is a digital product studio that designs and builds business websites, custom SaaS platforms, AI integrations and e-commerce stores. Makers of Fast Menu, QR digital menus for restaurants.',
+    `${NAME} is a digital product studio that designs and builds business websites, custom SaaS platforms, AI integrations and e-commerce stores. Makers of Fast Menu, QR digital menus for restaurants.`,
+  /** Search-result snippet for the home page (~155 characters). */
+  metaDescription:
+    `${NAME} designs and builds business websites, SaaS platforms, AI chatbots and e-commerce stores for businesses in Pune, across India and worldwide.`,
   location: 'Pune, India',
   serving: 'Working with clients in India and worldwide',
 
-  // TODO: switch to a Keystone address (e.g. hello@<domain>) once the domain is bought.
+  // TODO: switch to a branded address (e.g. hello@<domain>) once the domain is bought.
   email: 'akshaychavhan676@gmail.com',
   phoneDisplay: '+91 97647 50567',
   whatsappNumber: WHATSAPP_NUMBER,
@@ -34,7 +42,7 @@ export const SITE = {
 
   fastMenu: {
     name: 'Fast Menu',
-    demoUrl: 'https://fast-menu-zeta.vercel.app/',
+    demoUrl: 'https://fastmenu-app.netlify.app/',
   },
 } as const;
 
@@ -51,11 +59,14 @@ export function bookingLink() {
   return `mailto:${SITE.email}?subject=${subject}&body=${body}`;
 }
 
+// Links start with "/" so they work from every page, not just the home page.
 export const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Fast Menu', href: '#fast-menu' },
-  { label: 'Work', href: '#work' },
-  { label: 'Solutions', href: '#solutions' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Fast Menu', href: '/fast-menu' },
+  // Same path as SELLERS_PATH in pages.ts (not imported here, because pages.ts imports this file).
+  { label: 'Instagram sellers', href: '/instagram-sellers' },
+  { label: 'Work', href: '/#work' },
+  { label: 'Insights', href: '/insights' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
 ] as const;

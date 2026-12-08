@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { solutions, type Solution } from '@/lib/content';
 import { Reveal } from '@/components/ui/Reveal';
@@ -42,13 +43,13 @@ export function Solutions({ items = solutions }: { items?: Solution[] } = {}) {
         </ul>
         <Reveal className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl bg-ink px-7 py-6 text-canvas sm:flex-row sm:items-center">
           <p className="font-display text-lg font-medium">Need something that isn&apos;t on the list?</p>
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="inline-flex items-center gap-2 rounded-xl bg-canvas px-5 py-2.5 text-sm font-semibold text-ink transition-transform duration-150 ease-out motion-safe:hover:-translate-y-0.5 active:scale-[0.97]"
           >
             Tell us what you need
             <ArrowRight className="h-4 w-4" />
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

@@ -18,8 +18,11 @@ import {
   Users,
   Wine,
 } from 'lucide-react';
+import type { CarouselVideo } from '@/components/ui/ImageCarousel';
 
 export interface Service {
+  /** URL of its page: /services/<slug>. */
+  slug: string;
   title: string;
   description: string;
   icon: LucideIcon;
@@ -65,6 +68,7 @@ export interface Insight {
 
 export const services: Service[] = [
   {
+    slug: 'business-websites',
     title: 'Business websites',
     description:
       'Fast, polished websites that make a business look established — for restaurants, clinics, shops, builders and consultants. Built to load quickly, show up on Google and turn visitors into enquiries.',
@@ -73,6 +77,7 @@ export const services: Service[] = [
     examples: ['BuiltEnvironment Studio'],
   },
   {
+    slug: 'saas-development',
     title: 'Custom SaaS & web apps',
     description:
       'Dashboards, portals, multi-tenant platforms and internal tools, built end to end: data model, sign-in and roles, payments, admin panels and deployment.',
@@ -81,6 +86,7 @@ export const services: Service[] = [
     examples: ['Fast Menu', 'MSG2AI'],
   },
   {
+    slug: 'ai-integration',
     title: 'AI integration',
     description:
       'Useful AI inside your product: chat assistants, search over your own documents (RAG), content generation and automation — across OpenAI, Claude, Gemini and Groq.',
@@ -89,6 +95,7 @@ export const services: Service[] = [
     examples: ['MSG2AI', 'AI2Story'],
   },
   {
+    slug: 'ecommerce-development',
     title: 'E-commerce stores',
     description:
       'Online stores with catalogue, cart and checkout, plus an admin panel to run orders, stock and customers. Razorpay and Stripe payments built in.',
@@ -171,12 +178,11 @@ export const fastMenuImages = [
   '/images/fast-menu7.png',
 ];
 
-// Promo reel, shown before the screenshots in the Fast Menu section.
-export const fastMenuVideo = {
-  src: '/videos/fast-menu-reel.mp4',
-  poster: '/videos/fast-menu-reel-poster.jpg',
-  label: 'Fast Menu product video: live menu edits, QR table tents and the owner dashboard',
-};
+// Promo reel shown before the screenshots. Off for now: the mp4 was removed from the repo (too large to
+// keep in git). To bring it back, host the file (e.g. Cloudinary or a CDN) and set src to its URL:
+// { src: 'https://…/fast-menu-reel.mp4', poster: '/videos/fast-menu-reel-poster.jpg',
+//   label: 'Fast Menu product video: live menu edits, QR table tents and the owner dashboard' }
+export const fastMenuVideo: CarouselVideo | null = null;
 
 export const projects: Project[] = [
   {
@@ -195,7 +201,7 @@ export const projects: Project[] = [
     tech: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Zod'],
     cover: '/images/fast-menu1.png',
     images: fastMenuImages,
-    link: 'https://fast-menu-zeta.vercel.app/',
+    link: 'https://fastmenu-app.netlify.app/',
     ownProduct: true,
   },
   {

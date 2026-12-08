@@ -35,7 +35,7 @@ export default function OpengraphImage() {
             <polygon points="35.38,44.18 64.62,44.18 57.02,69.05 42.98,69.05" fill="#ff7a33" />
           </svg>
           <div style={{ fontSize: 40, fontWeight: 700, display: 'flex' }}>
-            Keystone<span style={{ color: '#a39c92', fontWeight: 400, marginLeft: 10 }}>Lab</span>
+            {SITE.shortName}<span style={{ color: '#a39c92', fontWeight: 400, marginLeft: 10 }}>{SITE.nameSuffix}</span>
           </div>
         </div>
         <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.08, letterSpacing: -1.5, maxWidth: 1000 }}>

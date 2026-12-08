@@ -1,4 +1,5 @@
-import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { insights, type Insight } from '@/lib/content';
 import { SITE } from '@/lib/site';
 import { LogoMark } from '@/components/brand/Logo';
@@ -60,6 +61,13 @@ export function Insights({ items = insights, author = SITE.founder.name }: { ite
             </Reveal>
           ))}
         </ul>
+        <Link
+          href="/insights"
+          className="mt-8 inline-flex items-center gap-1.5 font-semibold text-ember-strong underline-offset-4 hover:underline"
+        >
+          All articles
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </section>
   );

@@ -1,36 +1,63 @@
+import Link from 'next/link';
 import { Mail, MapPin } from 'lucide-react';
-import { NAV_LINKS, SITE, whatsappLink } from '@/lib/site';
+import { services } from '@/lib/content';
+import { PUNE_PATH, SELLERS_PATH } from '@/lib/pages';
+import { SITE, whatsappLink } from '@/lib/site';
 import { Logo } from '@/components/brand/Logo';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+
+// The footer links every important page, which helps search engines find and weigh them.
+const COMPANY_LINKS = [
+  { label: 'Fast Menu', href: '/fast-menu' },
+  { label: 'Stores for Instagram sellers', href: SELLERS_PATH },
+  { label: 'Our work', href: '/#work' },
+  { label: 'Insights', href: '/insights' },
+  { label: 'Web development in Pune', href: PUNE_PATH },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
+];
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
             A digital product studio building websites, SaaS platforms and AI tools. Makers of{' '}
-            <a href="#fast-menu" className="font-medium text-ink underline-offset-4 hover:underline">
+            <Link href="/fast-menu" className="font-medium text-ink underline-offset-4 hover:underline">
               Fast Menu
-            </a>
+            </Link>
             .
           </p>
         </div>
 
-        <div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted">Explore</p>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className="text-body transition-colors hover:text-ink">
-                  {link.label}
-                </a>
+        <nav aria-label="Services">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted">Services</p>
+          <ul className="space-y-2.5 text-sm">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link href={`/services/${service.slug}`} className="text-body transition-colors hover:text-ink">
+                  {service.title}
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
+
+        <nav aria-label="Company">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted">Company</p>
+          <ul className="space-y-2.5 text-sm">
+            {COMPANY_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="text-body transition-colors hover:text-ink">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div>
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted">Contact</p>

@@ -1,0 +1,743 @@
+// Copy for the landing pages built for search: one page per service, the Fast Menu product page and
+// the Pune page. Each page targets the searches people actually type ("website developer Pune",
+// "QR menu for restaurants", ...) and answers their questions in an FAQ.
+// House rules: no prices, no invented clients or numbers, no promises the studio hasn't made.
+// One exception: the Instagram sellers page publishes fixed package prices, because that offer is a
+// fixed-price product. Change those prices in `sellersPage` below.
+
+import { SITE } from './site';
+
+export interface FAQ {
+  q: string;
+  a: string;
+}
+
+export interface ServicePage {
+  slug: string;
+  /** <title>; the layout appends " | <brand>". Aim for under ~60 characters in total. */
+  metaTitle: string;
+  /** Search-result snippet, ~150–160 characters. */
+  metaDescription: string;
+  eyebrow: string;
+  h1: string;
+  intro: string;
+  idealFor: string[];
+  includes: { title: string; description: string }[];
+  /** Case studies shown on the page (ids from content.ts projects). */
+  projectIds: string[];
+  faqs: FAQ[];
+}
+
+export const servicePages: ServicePage[] = [
+  {
+    slug: 'business-websites',
+    metaTitle: 'Business Website Development in Pune',
+    metaDescription:
+      'Fast, mobile-first business websites for restaurants, clinics, builders, shops and consultants in Pune and across India, built to show on Google and bring enquiries.',
+    eyebrow: 'Business websites',
+    h1: 'Business website design & development that brings in enquiries',
+    intro:
+      'Your website is often the first place a customer meets your business. We design and build fast, mobile-first websites for restaurants, clinics, builders, shops, consultants and service businesses in Pune, across India and abroad, set up to show on Google and turn visitors into calls, WhatsApp messages and form enquiries.',
+    idealFor: [
+      'Restaurants, cafés and hotels',
+      'Clinics and healthcare practices',
+      'Builders, architects and interior designers',
+      'Retail shops and local brands',
+      'Consultants and professional services',
+      'Schools, coaching centres and trainers',
+    ],
+    includes: [
+      {
+        title: 'Design made for your brand',
+        description: 'Not a recycled template. A design that fits your business and looks right on every phone, tablet and laptop.',
+      },
+      {
+        title: 'Built for speed',
+        description: 'Modern Next.js builds that load quickly, which both visitors and Google reward.',
+      },
+      {
+        title: 'Search foundations',
+        description:
+          'Page titles, descriptions, structured data and a sitemap, plus Google Search Console set up, so search engines understand what you offer.',
+      },
+      {
+        title: 'Enquiries that reach you',
+        description: 'Contact forms, click-to-call and WhatsApp buttons, with every enquiry delivered to your inbox or phone.',
+      },
+      {
+        title: 'Easy updates',
+        description: 'Simple editing for text, photos and menus if your team wants it, or send changes to us.',
+      },
+      {
+        title: 'Launch and after',
+        description: 'Domain, hosting and analytics set up for launch, and support when you need changes later.',
+      },
+    ],
+    projectIds: ['built-environment', 'ai-ambassador', 'wa-campaigns'],
+    faqs: [
+      {
+        q: 'How long does it take to build a business website?',
+        a: 'It depends on the number of pages and features: a simple brochure site is much quicker than one with bookings or a store. After a short call we send a scope with a clear timeline before any work starts.',
+      },
+      {
+        q: 'How much does a business website cost?',
+        a: 'Every project is quoted after we understand what you need, so you only pay for what your business will use. Share a few details through the contact form or WhatsApp and we will send a quote.',
+      },
+      {
+        q: 'Will my website show up on Google?',
+        a: 'Every site is built with search in mind: fast pages, proper titles and descriptions, structured data and a sitemap, and we help you set up Google Search Console and your Google Business Profile. Rankings also depend on competition and on content over time, so we will tell you honestly what to expect.',
+      },
+      {
+        q: 'Can I update the website myself?',
+        a: 'Yes. We can set up simple editing for text, images and menus, or you can send changes to us.',
+      },
+      {
+        q: 'Do you redesign existing websites?',
+        a: 'Yes. We can rebuild a slow or outdated site on a modern stack, redirect old pages properly so you keep your existing Google traffic, and improve how it looks and converts.',
+      },
+      {
+        q: 'Do you work with businesses outside Pune?',
+        a: 'Yes. We are based in Pune and work with clients across India and abroad over video calls, WhatsApp and email.',
+      },
+    ],
+  },
+  {
+    slug: 'saas-development',
+    metaTitle: 'SaaS & Custom Web App Development Company',
+    metaDescription:
+      'We design and build SaaS platforms, dashboards and custom web apps end to end: multi-tenant architecture, logins and roles, payments and admin panels.',
+    eyebrow: 'SaaS & web apps',
+    h1: 'SaaS & custom web app development, from idea to launch',
+    intro:
+      'Have a product idea, or a process that has outgrown spreadsheets? We design and build SaaS platforms, customer portals, dashboards and internal tools end to end: the data model, sign-in and roles, payments, admin panels and deployment. We also run our own SaaS, Fast Menu, so we know what it takes after launch.',
+    idealFor: [
+      'Founders building a first version (MVP)',
+      'Businesses replacing spreadsheets and manual work',
+      'Agencies that need a development partner',
+      'Teams adding a customer portal or dashboard',
+    ],
+    includes: [
+      {
+        title: 'Product scoping',
+        description: 'We help decide what to build first, so the first version is useful, affordable and quick to launch.',
+      },
+      {
+        title: 'Multi-tenant architecture',
+        description: "One platform serving many customers, with each customer's data kept separate and secure.",
+      },
+      {
+        title: 'Sign-in, roles and permissions',
+        description: 'Owner, admin, staff and customer access, each seeing only what they should.',
+      },
+      {
+        title: 'Payments and subscriptions',
+        description: 'Razorpay and Stripe for one-time payments, subscriptions and invoices.',
+      },
+      {
+        title: 'Admin dashboards and analytics',
+        description: 'The tools to run the business: users, orders, content and reports in one place.',
+      },
+      {
+        title: 'Integrations and APIs',
+        description: 'WhatsApp, SMS, email, CRMs and your existing systems, connected through APIs and webhooks.',
+      },
+    ],
+    projectIds: ['fast-menu', 'msg2ai', 'wa-campaigns', 'ai-ambassador'],
+    faqs: [
+      {
+        q: 'Can you build an MVP first and grow it later?',
+        a: 'Yes, and we usually recommend it. We plan the first version around what your users need most, on a foundation that can grow into the full product.',
+      },
+      {
+        q: 'Which technologies do you use?',
+        a: 'Mostly Next.js, React and TypeScript, with Node.js on the server and PostgreSQL, Supabase or MongoDB for data, deployed on modern cloud platforms. We choose based on your product, not habit.',
+      },
+      {
+        q: 'Can you take over an existing app?',
+        a: 'Often, yes. We start with a code review to understand the current state, then propose fixes, improvements or a rebuild where it makes sense.',
+      },
+      {
+        q: 'How do you keep customer data secure?',
+        a: "Each customer's data is isolated, access is controlled by role, and we follow standard practices such as encrypted connections, secure sign-in and regular dependency updates. Fast Menu, for example, uses Postgres row-level security to keep every restaurant's data separate.",
+      },
+      {
+        q: 'Do you support the product after launch?',
+        a: 'Yes. We offer maintenance and ongoing improvements after launch, so the product keeps working as you grow.',
+      },
+    ],
+  },
+  {
+    slug: 'ai-integration',
+    metaTitle: 'AI Chatbot & AI Integration Services',
+    metaDescription:
+      'AI assistants on WhatsApp and your website, search over your documents (RAG) and automation with OpenAI, Claude, Gemini and Groq, built to be accurate and affordable.',
+    eyebrow: 'AI integration',
+    h1: 'AI chatbots & AI integration that actually help your business',
+    intro:
+      'AI is useful when it saves time or answers customers faster. We add AI to products and businesses: assistants that answer questions on WhatsApp or your website, search over your own documents, content generation and workflow automation, using OpenAI, Claude, Gemini and Groq while keeping running costs under control.',
+    idealFor: [
+      'Businesses answering the same customer questions every day',
+      'SaaS products adding AI features',
+      'Teams with large document libraries or knowledge bases',
+      'Hospitality and service businesses that want replies around the clock',
+    ],
+    includes: [
+      {
+        title: 'AI assistants and chatbots',
+        description: 'Answer customer questions on WhatsApp, SMS or your website, with a clean handover to a person when needed.',
+      },
+      {
+        title: 'Search over your documents (RAG)',
+        description: 'Customers or staff ask questions and get answers drawn from your own manuals, policies and data.',
+      },
+      {
+        title: 'The right model for each job',
+        description: 'OpenAI, Claude, Gemini and Groq used where each works best, with a fallback if one is unavailable.',
+      },
+      {
+        title: 'Predictable running costs',
+        description: 'Prompt design, caching and model choice that keep monthly AI bills under control.',
+      },
+      {
+        title: 'Automation',
+        description: 'Summaries, classification, draft replies and other repetitive work handled automatically.',
+      },
+      {
+        title: 'Careful rollout',
+        description: 'Testing against real questions, limits on what the assistant may answer, and monitoring after launch.',
+      },
+    ],
+    projectIds: ['msg2ai', 'ai-ambassador', 'ai2story'],
+    faqs: [
+      {
+        q: 'Which AI models do you work with?',
+        a: 'OpenAI (GPT), Anthropic Claude, Google Gemini and Groq. We often combine them, choosing per task for quality, speed and cost.',
+      },
+      {
+        q: 'Can an AI chatbot reply to customers on WhatsApp?',
+        a: 'Yes. We connect assistants to WhatsApp through the official WhatsApp Business API (for example via Twilio), so customers can chat where they already are.',
+      },
+      {
+        q: 'Will the chatbot make things up?',
+        a: 'We reduce that risk by grounding answers in your own content (RAG), limiting what the assistant is allowed to answer, and testing it against real customer questions before launch. When it cannot answer, it hands over to your team.',
+      },
+      {
+        q: 'How much does it cost to run an AI assistant?',
+        a: 'Running costs depend on how many conversations you have and which models you use. We design for low cost from the start, with caching, shorter prompts and cheaper models where they are good enough, and estimate monthly costs before you commit.',
+      },
+      {
+        q: 'Can you add AI to our existing product?',
+        a: 'Yes. AI features can usually be added to an existing website or web app through APIs, without rebuilding everything.',
+      },
+    ],
+  },
+  {
+    slug: 'ecommerce-development',
+    metaTitle: 'E-commerce Website Development with Razorpay',
+    metaDescription:
+      'Custom online stores with product catalogue, cart, checkout, Razorpay and Stripe payments, order tracking and an admin panel for stock and orders.',
+    eyebrow: 'E-commerce',
+    h1: 'E-commerce website development for brands that want to sell online',
+    intro:
+      'Sell online from a store that fits your brand and the way you work. We build e-commerce websites with product catalogues and filters, cart and checkout, Razorpay and Stripe payments, order tracking, and an admin panel to manage products, stock, orders and customers.',
+    idealFor: [
+      'Fashion, ethnic wear and lifestyle brands',
+      'Local shops moving online',
+      'D2C brands that want more control than a marketplace gives',
+      'Businesses selling in India and abroad',
+    ],
+    includes: [
+      {
+        title: 'Product catalogue',
+        description: 'Categories, filters, search, variants and fast-loading product photos.',
+      },
+      {
+        title: 'Checkout and payments',
+        description: 'Razorpay for UPI, cards and net banking in India; Stripe for international cards.',
+      },
+      {
+        title: 'Order management',
+        description: 'Order tracking for customers and an admin panel for your team.',
+      },
+      {
+        title: 'Products and stock',
+        description: "Add products, update stock and prices, and see what's selling.",
+      },
+      {
+        title: 'Customer features',
+        description: 'Accounts, wishlists, reviews and ratings.',
+      },
+      {
+        title: 'Built to be found',
+        description: 'Search-friendly product pages with clean URLs and structured data, so products can show up on Google.',
+      },
+    ],
+    projectIds: ['saakie', 'captain-kiddo'],
+    faqs: [
+      {
+        q: 'Why build a custom store instead of using Shopify?',
+        a: 'Shopify suits many stores. A custom store makes sense when you need your own design or specific features, or when monthly app fees start adding up. We will tell you honestly which fits your business.',
+      },
+      {
+        q: 'Which payment methods can customers use?',
+        a: 'With Razorpay: UPI, cards, net banking and wallets in India. With Stripe: international cards. Many stores use both.',
+      },
+      {
+        q: 'Can I manage products and orders myself?',
+        a: 'Yes. Every store comes with an admin panel for products, stock, orders and customers.',
+      },
+      {
+        q: 'Can you connect shipping and courier services?',
+        a: 'Yes. Shipping and courier integrations can be included in the scope, so orders and tracking details flow automatically.',
+      },
+      {
+        q: 'Will my products show up on Google?',
+        a: 'We build product pages with clean URLs, titles, descriptions and structured data so search engines can understand and list them.',
+      },
+    ],
+  },
+];
+
+export const getServicePage = (slug: string) => servicePages.find((page) => page.slug === slug);
+
+export const fastMenuPage = {
+  metaTitle: 'Fast Menu: QR Digital Menu for Restaurants, Cafés & Hotels',
+  metaDescription:
+    'QR digital menu for restaurants, cafés, bars and hotels. Guests scan to see photos and diet filters; owners update prices and sold-out dishes from their phone.',
+  h1: 'Fast Menu: the QR digital menu for restaurants, cafés and hotels',
+  intro:
+    'Guests scan a QR code at the table and see a beautiful, always-current menu, with no app to download. You change prices, add dishes or mark something sold out from your phone, and the menu updates instantly. No reprints.',
+  steps: [
+    {
+      title: 'Build your menu',
+      description: 'Add categories and dishes with photos, prices, allergens and diet tags from the dashboard.',
+    },
+    {
+      title: 'Print your QR codes',
+      description: 'Download print-ready table tents, stickers and window decals from the QR studio.',
+    },
+    {
+      title: 'Guests scan and browse',
+      description: 'Diners open your menu on their own phone, in their language, with photos and filters.',
+    },
+  ],
+  reasons: [
+    { title: 'No more reprints', description: 'Change a price or a dish once, and every table sees it straight away.' },
+    { title: "Stop selling what's run out", description: 'Mark a dish sold out in seconds, so guests never order it by mistake.' },
+    { title: 'Photos help guests choose', description: 'Dish photos and clear descriptions make decisions quicker and easier.' },
+    { title: 'Suggest the perfect pairing', description: 'Pairings and add-ons on each dish can lift the average bill.' },
+    { title: 'Ready for tourists', description: 'Show the same menu in several languages.' },
+  ],
+  faqs: [
+    {
+      q: 'Do guests need to download an app?',
+      a: 'No. Guests scan the QR code with their phone camera and the menu opens straight away in the browser.',
+    },
+    {
+      q: 'Can I change prices or dishes myself?',
+      a: 'Yes. Update prices, add dishes or mark a dish sold out from your phone or laptop, and the change shows on the menu immediately.',
+    },
+    {
+      q: 'Does Fast Menu support multiple languages?',
+      a: 'Yes. Menus can be shown in several languages, which helps with tourists and mixed audiences.',
+    },
+    {
+      q: 'How do I get the QR codes?',
+      a: 'The built-in QR studio creates print-ready table tents, sticker sheets and window decals for your venue.',
+    },
+    {
+      q: "Is my restaurant's data private?",
+      a: "Yes. Each restaurant's data is isolated with Postgres row-level security, so no other venue can see it.",
+    },
+    {
+      q: 'How much does Fast Menu cost?',
+      a: 'Pricing depends on your venue and the features you need. Message us on WhatsApp for a quote, or try the live demo first.',
+    },
+  ] satisfies FAQ[],
+};
+
+export const PUNE_PATH = '/web-development-pune';
+
+export const punePage = {
+  metaTitle: 'Website & App Development Company in Pune',
+  metaDescription: `Pune-based studio building websites, web apps, SaaS, AI chatbots and online stores for local businesses and startups. Get a free quote from ${SITE.name}.`,
+  h1: 'Website & app development in Pune',
+  intro: `${SITE.name} is a digital product studio based in Pune. We build websites, web apps, SaaS platforms, AI chatbots and online stores for Pune businesses and startups, and work with clients across India and abroad.`,
+  areas: [
+    'Baner',
+    'Hinjewadi',
+    'Wakad',
+    'Aundh',
+    'Kothrud',
+    'Shivajinagar',
+    'Koregaon Park',
+    'Viman Nagar',
+    'Kharadi',
+    'Hadapsar',
+    'Magarpatta',
+    'Pimpri-Chinchwad',
+  ],
+  industries: [
+    { title: 'Restaurants, cafés and hotels', description: 'Websites and QR digital menus with Fast Menu.' },
+    { title: 'Builders and real estate', description: 'Project sites with 3D and 360° tours that help sell flats.' },
+    { title: 'Retail and fashion', description: 'Online stores with Razorpay payments and stock management.' },
+    { title: 'Clinics and healthcare', description: 'Websites and booking or patient portals.' },
+    { title: 'Startups', description: 'MVPs, SaaS platforms and AI features, built to grow.' },
+    { title: 'Education and coaching', description: 'Websites, learning platforms and enquiry handling.' },
+  ],
+  faqs: [
+    {
+      q: `Is ${SITE.name} based in Pune?`,
+      a: `Yes. ${SITE.name} is based in Pune, Maharashtra, and works with clients across Pune, the rest of India and abroad.`,
+    },
+    {
+      q: 'Can we meet in person?',
+      a: 'For Pune clients, meeting in person is an option when it helps, for example at the start of a project. Day to day we keep things quick over WhatsApp, calls and email.',
+    },
+    {
+      q: 'What kinds of Pune businesses do you work with?',
+      a: 'Restaurants and cafés, builders and real estate, retail and fashion brands, clinics, startups and education businesses, among others.',
+    },
+    {
+      q: 'Can you help my business show up on Google Maps?',
+      a: 'Yes. We build your website for local search and can help you set up and improve your Google Business Profile, so you show up when people nearby search for what you offer.',
+    },
+    {
+      q: 'How do I get a quote?',
+      a: 'Send a few details through the contact form or WhatsApp. We will set up a short call and then send a scope and quote.',
+    },
+  ] satisfies FAQ[],
+};
+
+// The page for businesses that sell on Instagram and have no website yet. This is the link for the
+// Instagram bio and for outreach messages, so it speaks to sellers in their own words.
+export const SELLERS_PATH = '/instagram-sellers';
+
+export interface SellerPackage {
+  name: string;
+  price: string;
+  bestFor: string;
+  delivery: string;
+  features: string[];
+}
+
+export interface ShowcaseItem {
+  /** File in public/images/sellers/. */
+  image: string;
+  /** Describes the screenshot for screen readers. */
+  alt: string;
+  title: string;
+  /** The seller's problem this screen removes, in their words. */
+  solves: string;
+  points: string[];
+  /** Small label on the card, e.g. for features that are not part of every package. */
+  tag?: string;
+  /** Shown first, full width, with an accent border. Use for the one or two features to lead with. */
+  featured?: boolean;
+}
+
+export const sellersPage = {
+  metaTitle: 'Online Store for Instagram Sellers, Live in 7 Days',
+  metaDescription:
+    'Sell on Instagram? Get your own online store with checkout, payments and shipping, live in 7 days. From ₹18,000. Free preview with your own products.',
+  eyebrow: 'For Instagram sellers',
+  h1: 'Stop taking orders in DMs.',
+  intro:
+    'Get your own online store with checkout, live in 7 days. You keep selling on Instagram. Your customers tap the link, pick a product, pay, and you get the order with their address.',
+  whatsappMessage: `Hi ${SITE.name}, I sell on Instagram and would like a free store preview. My Instagram page is: `,
+  // The launch reel that plays at the top of the page. It is Saakie's; every package includes one
+  // like it, plus a poster. The file is a compressed 720p copy of the original (which is too large
+  // for the repo). To host it elsewhere, set src to the full URL.
+  reel: {
+    src: '/videos/saakie-reel.mp4',
+    poster: '/videos/saakie-reel-poster.jpg',
+    label: 'Launch reel for the Saakie saree store: its home page, categories, product pages on a phone, checkout and product gallery',
+    caption: 'Every store comes with a launch reel and a poster like this one, made from your own products and ready to post on your Instagram. This is Saakie\'s.',
+  },
+  pains: [
+    'You answer the same price and size questions all day.',
+    'You confirm payments by checking UPI screenshots.',
+    'You lose orders when DMs pile up during a sale.',
+    'Customers ask "do you have a website?" before they trust you.',
+    'Your whole business depends on one Instagram account.',
+  ],
+  includes: [
+    { title: 'Your products, moved over', description: 'We take your photos, prices and details from your Instagram page. You fill only the gaps.' },
+    { title: 'Online payments and COD', description: 'UPI, cards and wallets through a payment gateway, plus cash on delivery if you offer it.' },
+    { title: 'Shipping set up', description: 'Delivery charges and a courier partner, so every order arrives with an address and a label.' },
+    { title: 'Your own domain', description: 'A proper web address for your brand, registered in your name.' },
+    { title: 'Connected to Instagram', description: 'Link in bio, product catalogue and product tags in posts and Reels, subject to Meta approving your account.' },
+    { title: 'WhatsApp button', description: 'Customers can still chat with you before they buy.' },
+    { title: 'Policy pages', description: 'Returns, refunds, shipping and privacy pages, written from your own policies.' },
+    { title: 'Training', description: 'A call and a recorded video showing how to add products and manage orders yourself.' },
+    { title: 'Launch reel and poster', description: 'A short video and a poster of your new store, made from your own products, for you to post on Instagram on launch day.' },
+  ],
+  // Real screens from the Saakie store. Phone screenshots are what shoppers see; laptop screenshots
+  // are the owner's admin panel. Customer details and sales figures in them are hidden or replaced
+  // with sample details. Retake them if the store's design changes.
+  showcase: {
+    intro:
+      'These are real screens from Saakie, a saree store we built. Your store does the same jobs, with your own name, colours and products.',
+    note: 'Customer names, addresses and sales figures are hidden or replaced with sample details. The exact screens depend on your package; features marked Premium are part of Premium builds.',
+    shopper: [
+      {
+        image: 'shop-home.jpg',
+        alt: 'Store home page on a phone with a large banner photo and a New Arrivals section',
+        title: 'A home page that looks like a brand',
+        solves: 'Customers ask "do you have a website?" before they trust you.',
+        points: ['Banner slider with your best photos', 'New arrivals shown first', 'Separate banners for phone and laptop'],
+      },
+      {
+        image: 'shop-categories.jpg',
+        alt: 'Shop by Category page showing Chiffon and Designer Sarees with product counts',
+        title: 'Shop by category',
+        solves: 'Buyers scroll through hundreds of posts to find one type of product.',
+        points: ['Your own categories, each with a photo', 'Product count on every category', 'Sub-categories inside each one'],
+      },
+      {
+        image: 'shop-products.jpg',
+        alt: 'Product list on a phone with photos, names, prices and NEW badges',
+        title: 'Every product with its price',
+        solves: 'You answer "price please?" all day.',
+        points: ['Photo, name and price on every product', 'NEW and discount badges', 'One-tap category buttons'],
+      },
+      {
+        image: 'shop-search.jpg',
+        alt: 'Search box with the word silk typed and matching products and categories listed below',
+        title: 'Search that answers as they type',
+        solves: '"Do you have this in silk?"',
+        points: ['Matching products and categories appear instantly', 'Finds by name, fabric and pattern', 'Price shown in the results'],
+      },
+      {
+        image: 'shop-filters.jpg',
+        alt: 'Filter panel with a category list and minimum and maximum price boxes',
+        title: 'Filter by type and budget',
+        solves: '"Show me something under 5,000."',
+        points: ['Filter by category', 'Minimum and maximum price', 'Sort by newest, price or popularity'],
+      },
+      {
+        image: 'shop-product-photo.jpg',
+        alt: 'Product page with a large saree photo, three thumbnails and a 21% OFF badge',
+        title: 'A page for every product',
+        solves: 'You send the same photos to every buyer, again and again.',
+        points: ['Photo gallery with close-ups', 'Discount badge on sale items', 'Buy buttons always on screen'],
+      },
+      {
+        image: 'shop-product-buy.jpg',
+        alt: 'Product page showing price, saving, In Stock status and Add to Cart and Buy Now buttons',
+        title: 'Price, stock and a Buy button',
+        solves: '"Is it available?" and then waiting for your reply to pay.',
+        points: ['Price with the saving shown', 'In stock or sold out, always up to date', 'Add to cart, buy now, save or share'],
+      },
+      {
+        image: 'shop-wishlist.jpg',
+        alt: 'Wishlist page with one saved saree and an Add to Cart button',
+        title: 'Wishlist',
+        solves: 'Buyers who like something today and forget it tomorrow.',
+        points: ['Save a product for later', 'Move it to the cart in one tap'],
+      },
+      {
+        image: 'shop-cart.jpg',
+        alt: 'Shopping cart with one saree, a quantity control, an Only 1 left in stock note and the order total',
+        title: 'Cart that adds everything up',
+        solves: 'You total orders by hand in the chat.',
+        points: ['Change quantity or remove items', '"Only 1 left" nudge to buy now', 'Shipping and total worked out for them'],
+      },
+      {
+        image: 'shop-checkout.jpg',
+        alt: 'Checkout page with a saved delivery address and payment by UPI, card or net banking',
+        title: 'Checkout with UPI, cards and net banking',
+        solves: 'You check payment screenshots and type out addresses.',
+        points: ['Delivery address saved with the order', 'UPI, cards, net banking and wallets', 'Payment confirmed automatically'],
+      },
+      {
+        image: 'shop-order.jpg',
+        alt: 'Order details page showing Delivered and Paid badges, a tracking number and the delivery address',
+        title: 'Order tracking for your customer',
+        solves: '"Where is my order?" messages.',
+        points: ['Order and payment status', 'Tracking number you add', 'Every past order in their account'],
+      },
+      {
+        image: 'shop-assistant.jpg',
+        alt: 'Chat window titled Fashion Assistant with quick buttons such as Wedding sarees and Under Rs. 5000',
+        title: 'AI shopping assistant',
+        solves: 'Buyers ask questions at midnight, when you are asleep.',
+        points: ['Answers questions about your products', 'Suggests real items from your shop', 'Works at any hour'],
+        tag: 'Premium',
+      },
+    ] satisfies ShowcaseItem[],
+    admin: [
+      {
+        image: 'admin-customers.jpg',
+        alt: 'Customer list in the admin panel showing each customer\'s name, email address, number of orders and joining date',
+        title: 'Your own customer list',
+        solves: 'On Instagram, your followers belong to Instagram. You cannot email them, and one account ban loses them all.',
+        points: [
+          'Every customer who signs up, with their name and email',
+          'See how many orders each one has placed',
+          'Find any customer in seconds',
+          'Email them new collections, offers and discounts, with their consent',
+        ],
+        tag: 'Highlight',
+        featured: true,
+      },
+      {
+        image: 'admin-dashboard.jpg',
+        alt: 'Admin dashboard with cards for users, orders, products and revenue, and shortcut buttons',
+        title: 'Your shop on one screen',
+        solves: 'You only know how the month went by scrolling through chats.',
+        points: ['Orders, revenue, products and low stock at a glance', 'Shortcuts to every part of the shop', 'Figures are blurred here for our client\'s privacy'],
+      },
+      {
+        image: 'admin-products.jpg',
+        alt: 'Product management table with search, filters, price, stock and status for each product',
+        title: 'All your products in one list',
+        solves: 'Stock lives in a notebook, or in your head.',
+        points: ['Search and filter your products', 'Stock count with a low-stock warning', 'Hide a product or feature it in one click'],
+      },
+      {
+        image: 'admin-add-product.jpg',
+        alt: 'Add New Product form with image upload, name, description, price and stock fields',
+        title: 'Add a product in a minute',
+        solves: 'You depend on someone else to put new stock online.',
+        points: ['Upload up to 10 photos, resized for you', 'Set price, sale price, stock and category', 'No coding, just a form'],
+      },
+      {
+        image: 'admin-order.jpg',
+        alt: 'Admin order page with items and address on the left and order status, payment status and tracking number on the right',
+        title: 'Manage every order',
+        solves: 'Orders get lost between DMs and screenshots.',
+        points: ['Items, payment and address together', 'Move an order from Confirmed to Shipped to Delivered', 'Add a tracking number and private notes'],
+      },
+      {
+        image: 'admin-banners.jpg',
+        alt: 'Hero Slides page listing home-page banners with Laptop and Mobile labels and on-off switches',
+        title: 'Change your banners yourself',
+        solves: 'Every festival sale needs someone to update the site.',
+        points: ['Add or remove home-page banners', 'Different banners for phone and laptop', 'Switch a banner on or off'],
+      },
+      {
+        image: 'admin-settings.jpg',
+        alt: 'Store Settings page with a Charge shipping fee switch',
+        title: 'Shop settings with a switch',
+        solves: 'Free shipping this week? No need to call anyone.',
+        points: ['Turn the shipping fee on or off', 'Applies to new orders straight away'],
+      },
+    ] satisfies ShowcaseItem[],
+    // Screens from the store's visitor analytics (Umami), last 30 days, with the numbers blurred.
+    analytics: [
+      {
+        image: 'analytics-overview.jpg',
+        alt: 'Analytics overview with visitors, visits, views, bounce rate and a daily bar chart for the last 30 days',
+        title: 'Visitors, day by day',
+        solves: 'You cannot tell whether last week\'s Reels brought anyone to your shop.',
+        points: ['Visitors, visits and page views', 'Up or down against the period before', 'Any range, from today to all time'],
+      },
+      {
+        image: 'analytics-sources.jpg',
+        alt: 'Sources table listing Instagram, Google and Facebook as the sites visitors came from',
+        title: 'Which platform sends you buyers',
+        solves: 'You post on Instagram and Facebook and do not know which one works.',
+        points: ['Visitors from Instagram, Facebook, Google and other sites, ranked', 'See what a new post or ad actually brought in', 'Put your time where the buyers come from'],
+      },
+      {
+        image: 'analytics-pages.jpg',
+        alt: 'Pages table listing the most visited pages, including product and category pages',
+        title: 'Which products people open',
+        solves: 'You guess which designs to restock.',
+        points: ['Most-visited products and categories', 'The page visitors land on first', 'The page they leave from'],
+      },
+      {
+        image: 'analytics-cities.jpg',
+        alt: 'Location table on the Cities tab listing Pune, Mumbai, Ahmedabad, Nagpur, Surat, Delhi, Bengaluru and Chennai',
+        title: 'Which cities your buyers are in',
+        solves: 'You do not know where to aim your ads or offers.',
+        points: ['Visitors by country, state and city', 'Spot cities where demand is growing', 'Useful for ad targeting and delivery planning'],
+      },
+      {
+        image: 'analytics-map-hours.jpg',
+        alt: 'World map shading the countries visitors came from, beside a grid of busiest hours for each day of the week',
+        title: 'World map and busiest hours',
+        solves: '"What time should I post?"',
+        points: ['Map of the countries your visitors are in', 'Busiest day and hour, at a glance', 'Post and go live when people are actually browsing'],
+      },
+      {
+        image: 'analytics-devices.jpg',
+        alt: 'Environment table on the Devices tab listing Mobile, Laptop and Desktop',
+        title: 'Phone or laptop',
+        solves: 'You are not sure the shop works where your buyers really are.',
+        points: ['Split between phone, laptop and desktop', 'Browsers too, including Instagram\'s own', 'Confirms a phone-first shop is the right call'],
+      },
+    ] satisfies ShowcaseItem[],
+  },
+  steps: [
+    { title: 'Free preview', description: 'We build a preview store with a few of your products. You see it before you pay anything.' },
+    { title: 'You say yes', description: 'Pay 50% to start and fill in a short form.' },
+    { title: 'We build', description: 'We set up products, payments, shipping and your domain.' },
+    { title: 'You review', description: 'Check the store on your phone and ask for changes.' },
+    { title: 'Go live', description: 'Pay the balance, the store goes live, and we show you how to run it.' },
+  ],
+  packages: [
+    {
+      name: 'Starter',
+      price: '₹18,000',
+      bestFor: 'Your first store',
+      delivery: 'Live in 7 days',
+      features: ['Up to 25 products', 'Online payments and COD', 'Flat-rate shipping', 'Instagram catalogue and link in bio', 'Launch reel and poster for Instagram', '2 rounds of changes', '30 days of support'],
+    },
+    {
+      name: 'Growth',
+      price: '₹35,000',
+      bestFor: 'Growing sellers',
+      delivery: 'Live in 10 to 14 days',
+      features: ['Up to 75 products', 'Premium design theme', 'Courier partner with weight-based rates', 'COD confirmation step', 'Ad tracking set up and tested', 'Launch reel and poster for Instagram', '45 days of support'],
+    },
+    {
+      name: 'Premium',
+      price: 'From ₹60,000',
+      bestFor: 'Brands that need custom features',
+      delivery: 'Live in 3 to 4 weeks',
+      features: ['Up to 200 products', 'Custom design or custom-built store', 'Abandoned-cart reminders', 'Automated tracking messages', 'Launch reel and poster for Instagram', '3 rounds of changes', '60 days of support'],
+    },
+  ] satisfies SellerPackage[],
+  pricingNotes: [
+    'The 7 days start when we receive your photos and details. Payment-gateway approval is decided by the gateway and can take a few days.',
+    'You pay 50% to start and 50% before the store goes live.',
+    'The store platform, domain and payment-gateway fees are paid by you directly to those companies. We show you the full cost before you start.',
+  ],
+  extras: [
+    { title: 'Monthly store care', price: '₹2,500 a month', description: 'Product uploads, sale banners, small changes and a monthly test order. Optional, cancel any time.' },
+    { title: 'Not selling products?', price: 'From ₹9,000', description: 'A simple site for salons, makeup artists, clinics, photographers and coaches, with a WhatsApp button and an enquiry form.' },
+    { title: 'Outside India?', price: 'From USD 900', description: 'We build the same stores for sellers abroad. Message us for details.' },
+  ],
+  faqs: [
+    {
+      q: 'I already sell on Instagram. Why do I need a store?',
+      a: 'You keep Instagram. The store is the checkout behind it, so orders and payments stop depending on your DMs.',
+    },
+    {
+      q: 'What will I pay every month?',
+      a: 'The store platform costs about ₹1,500 a month, paid by you directly to the platform, and the payment gateway takes about 2% of each online payment. We show you the full cost before you start. Our own monthly care plan is optional.',
+    },
+    {
+      q: 'Who owns the store?',
+      a: 'You do. The store, the domain and the payment account are in your name from day one.',
+    },
+    {
+      q: 'I am not good with technology. Can I manage it?',
+      a: 'If you can post on Instagram, you can run this. We set it up, train you and record a video showing exactly what to tap.',
+    },
+    {
+      q: 'What if I only get a few orders a month?',
+      a: 'Then it may be too early, and we will tell you so. A store pays for itself when you have regular repeat orders.',
+    },
+    {
+      q: 'Is the preview really free?',
+      a: 'Yes. We put a few of your products into a preview store so you can see how it would look. You pay only if you decide to go ahead.',
+    },
+    {
+      q: 'Will my Instagram posts show product tags?',
+      a: 'We connect your store to Instagram and submit your catalogue. Meta reviews each account and decides whether to approve product tagging, so we cannot promise a date.',
+    },
+  ] satisfies FAQ[],
+};

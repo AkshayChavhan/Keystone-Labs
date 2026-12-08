@@ -35,7 +35,7 @@ export function Hero() {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{SITE.tagline}</p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <ButtonLink href="#contact">
+            <ButtonLink href="/#contact">
               Start a project
               <ArrowRight className="h-4 w-4" />
             </ButtonLink>
@@ -44,7 +44,7 @@ export function Hero() {
               Chat on WhatsApp
             </ButtonLink>
             <a
-              href="#fast-menu"
+              href="/fast-menu"
               className="inline-flex items-center justify-center gap-1 px-2 py-2 text-sm font-medium text-body underline-offset-4 hover:text-ink hover:underline"
             >
               or see Fast Menu
