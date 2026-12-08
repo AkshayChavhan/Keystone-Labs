@@ -300,6 +300,21 @@ export const servicePages: ServicePage[] = [
 
 export const getServicePage = (slug: string) => servicePages.find((page) => page.slug === slug);
 
+export interface ShowcaseItem {
+  /** File in public/images/sellers/. */
+  image: string;
+  /** Describes the screenshot for screen readers. */
+  alt: string;
+  title: string;
+  /** The seller's problem this screen removes, in their words. */
+  solves: string;
+  points: string[];
+  /** Small label on the card, e.g. for features that are not part of every package. */
+  tag?: string;
+  /** Shown first, full width, with an accent border. Use for the one or two features to lead with. */
+  featured?: boolean;
+}
+
 export const fastMenuPage = {
   metaTitle: 'Fast Menu: QR Digital Menu for Restaurants, Cafés & Hotels',
   metaDescription:
@@ -351,9 +366,212 @@ export const fastMenuPage = {
     },
     {
       q: 'How much does Fast Menu cost?',
-      a: 'Pricing depends on your venue and the features you need. Message us on WhatsApp for a quote, or try the live demo first.',
+      a: 'Starter is ₹2,000 a year and Pro is ₹5,000 a year. You can try everything in Pro free for 15 days before you pay.',
     },
   ] satisfies FAQ[],
+  // Real Fast Menu screens, set up with the menu of Mayavi, a lounge bar in Pune. Phone screenshots
+  // are what guests and waiters see; laptop screenshots are the owner's dashboard. Staff names and
+  // emails in them are samples. Retake them if the product's design changes.
+  showcase: {
+    intro:
+      'These are real Fast Menu screens, set up with the menu of Mayavi, a lounge bar in Pune. Your venue gets the same screens, with your own name, dishes and prices.',
+    note: 'Staff names and email addresses are replaced with samples, and the orders shown are test orders. Features marked Pro are part of the Pro plan.',
+    guest: [
+      {
+        image: 'guest-menu-home.jpg',
+        alt: 'A restaurant menu open on a phone, with the venue name, a cover photo, a search box and category buttons',
+        title: 'Your menu, one scan away',
+        solves: 'Guests wait for a menu card, or get one that is torn and out of date.',
+        points: ['Opens from a QR code, with no app to install', 'Your name, logo and cover photo', 'Light and dark mode'],
+      },
+      {
+        image: 'guest-search-filter.jpg',
+        alt: 'Menu with a search box, a Vegetarian filter and category buttons above the first dish',
+        title: 'Search, filters and categories',
+        solves: 'Guests flip through pages looking for the vegetarian options.',
+        points: ['Search for any dish', 'Diet filters such as Vegetarian', 'Jump to a category in one tap'],
+      },
+      {
+        image: 'guest-dishes.jpg',
+        alt: 'Two dishes shown with large photos, descriptions, prices and Add buttons',
+        title: 'Photos and clear prices',
+        solves: 'Guests ask the waiter what a dish looks like.',
+        points: ['Photo, description and price for every dish', 'Diet tags on each dish', 'Sold-out dishes are marked straight away'],
+      },
+      {
+        image: 'guest-addons.jpg',
+        alt: 'A dish opened with optional add-ons and their prices, a note box for the kitchen and a quantity picker',
+        title: 'Add-ons and kitchen notes',
+        solves: '"Less spicy, add chicken" gets lost between the table and the kitchen.',
+        points: ['Add-ons and sizes with their prices', 'A note for the kitchen on any dish', 'Quantity picker'],
+      },
+      {
+        image: 'guest-cart.jpg',
+        alt: 'Order screen with one dish, a choice of Dine in or Parcel, a note box and a Place order button',
+        title: 'Order from the table',
+        solves: 'Guests wave for a waiter just to place an order.',
+        points: ['Dine in or parcel', 'A note for the restaurant', 'The guest shows the order code and the waiter confirms it'],
+        tag: 'Pro',
+      },
+      {
+        image: 'guest-order-status.jpg',
+        alt: 'Order status screen saying the order is confirmed for table 4 and has gone to the kitchen, with the total',
+        title: 'Live order status',
+        solves: '"Has my order gone in?"',
+        points: ['Shows when the waiter has confirmed', 'Running total for the table', 'Order more at any time'],
+        tag: 'Pro',
+      },
+    ] satisfies ShowcaseItem[],
+    waiter: [
+      {
+        image: 'waiter-home.jpg',
+        alt: 'Waiter app home screen with Scan an order and New order buttons and one open table',
+        title: 'Waiter app',
+        solves: 'Orders are scribbled on a pad and typed in again at the counter.',
+        points: ['Scan a guest\'s order code to confirm it', 'Take a new order directly', 'See every open table and its bill'],
+        tag: 'Pro',
+      },
+      {
+        image: 'waiter-tables.jpg',
+        alt: 'Table board showing which tables are free and one table with an open order and its amount',
+        title: 'Live table board',
+        solves: 'Nobody is sure which tables are free.',
+        points: ['Free and occupied tables at a glance', 'Tap a free table to seat guests', 'The running bill on each table'],
+        tag: 'Pro',
+      },
+      {
+        image: 'waiter-bill.jpg',
+        alt: 'A table\'s bill in the waiter app, listing its order and total, with an Add an order button',
+        title: 'One bill per table',
+        solves: 'Second rounds get missed on the bill.',
+        points: ['Every order for the table on one bill', 'Add another order to the same bill', 'Settled at the counter'],
+        tag: 'Pro',
+      },
+    ] satisfies ShowcaseItem[],
+    owner: [
+      {
+        image: 'owner-menu.jpg',
+        alt: 'Menu editor listing dishes with photos, prices, add-ons and an on-off switch for each dish',
+        title: 'Change your menu in seconds',
+        solves: 'Every price change means reprinting the menu.',
+        points: [
+          'Edit any dish, price or photo yourself',
+          'Flip a dish off when it sells out, and every phone updates',
+          'Group dishes into categories and reorder them',
+          'No reprints, ever',
+        ],
+        tag: 'Highlight',
+        featured: true,
+      },
+      {
+        image: 'owner-overview.jpg',
+        alt: 'Dashboard overview with counts of categories and dishes, a Menu is live switch and a Taking orders switch',
+        title: 'Your venue at a glance',
+        solves: 'You have to be on the floor to know what is going on.',
+        points: ['Categories, dishes, featured and sold-out counts', 'Turn the whole menu on or off', 'Pause orders with a message when the kitchen is busy'],
+      },
+      {
+        image: 'owner-dish.jpg',
+        alt: 'Edit dish form with a photo, name, price, category, description, allergen buttons and diet tags',
+        title: 'Edit a dish',
+        solves: 'Guests ask about allergens and the waiter is not sure.',
+        points: ['Photo, name, price and description', 'Allergen and diet tags', 'Sizes, add-ons and featured dishes'],
+      },
+      {
+        image: 'owner-table-cards.jpg',
+        alt: 'Printable QR cards, one for each table number, each saying Scan to see the menu and order',
+        title: 'Printable QR table cards',
+        solves: 'You pay a designer and a printer for QR stands.',
+        points: ['One QR card for each table, ready to print', 'Orders arrive with the table already filled in', 'Rename a table without reprinting its card'],
+        tag: 'Pro',
+      },
+      {
+        image: 'owner-tables.jpg',
+        alt: 'Tables screen listing tables 1 to 12, Bar and Patio tables, each with an on-off switch',
+        title: 'Tables',
+        solves: 'Your floor changes and your system does not.',
+        points: ['Add tables in one go, such as 1-20 or Patio 1-4', 'Rename a table or switch it off'],
+        tag: 'Pro',
+      },
+      {
+        image: 'owner-billing.jpg',
+        alt: 'Orders and billing screen with open bills by table and a Mark paid button',
+        title: 'Billing counter',
+        solves: 'The cashier types in again what the waiter wrote.',
+        points: ['Every open bill by table, exactly as approved', 'Mark a bill paid in one tap', "Today's paid bills and takings"],
+        tag: 'Pro',
+      },
+      {
+        image: 'owner-insights.jpg',
+        alt: 'Insights screen with charts of busiest hours and days, a best sellers list and dishes not ordered in 30 days',
+        title: 'Insights',
+        solves: 'You guess which dishes sell and when you are busiest.',
+        points: ['Sales by day', 'Busiest hours and days', 'Best sellers, and dishes nobody ordered in 30 days'],
+        tag: 'Pro',
+      },
+      {
+        image: 'owner-schedules.jpg',
+        alt: 'Schedules screen with Breakfast, Lunch and Happy hour time windows and the categories that use them',
+        title: 'Breakfast, lunch and happy hour',
+        solves: 'Guests try to order breakfast dishes at dinner.',
+        points: ['Set time windows for parts of your menu', 'A category shows only while its window is open'],
+        tag: 'Pro',
+      },
+      {
+        image: 'owner-staff.jpg',
+        alt: 'Staff screen listing team members with Manager, Cashier, Kitchen and Waiter roles and an on-off switch for each',
+        title: 'Staff logins',
+        solves: 'Everyone shares one password.',
+        points: ['Manager, cashier, waiter and kitchen roles', 'Each person sees only their own screens', 'Switch a login off when someone leaves'],
+        tag: 'Pro',
+      },
+      {
+        image: 'owner-kitchen.jpg',
+        alt: 'Dark kitchen screen showing an order ticket for table 4 with Start all and All ready buttons',
+        title: 'Kitchen screen',
+        solves: 'Paper tickets get lost or misread.',
+        points: ['Every confirmed order as a ticket', 'Mark dishes started and ready', 'Print a ticket when you need one'],
+        tag: 'Pro',
+      },
+    ] satisfies ShowcaseItem[],
+  },
+  // The two plans, as published on the Fast Menu app. Keep in step with docs/PLANS.md in the fast_menu repo.
+  plans: {
+    trial: 'Try everything in Pro free for 15 days.',
+    items: [
+      {
+        name: 'Starter',
+        price: '₹2,000',
+        period: 'a year',
+        bestFor: 'The QR menu, for a café or bar getting online',
+        features: [
+          'QR menu with photos, allergens and diet tags',
+          'Unlimited categories and dishes',
+          'Sizes and add-ons, pairings and the sold-out switch',
+          'Two languages',
+          'Guest reviews and your Google review link',
+          'Import and export your whole menu',
+        ],
+      },
+      {
+        name: 'Pro',
+        price: '₹5,000',
+        period: 'a year',
+        bestFor: 'For restaurants that take orders at the table',
+        features: [
+          'Everything in Starter',
+          'Guests order from the table',
+          'A QR code for each table',
+          'Waiter app and kitchen screen',
+          'Billing counter and insights',
+          'Up to 10 staff logins',
+          'All 19 languages',
+          'Breakfast, lunch and dinner schedules',
+          'No Fast Menu branding on your menu',
+        ],
+      },
+    ],
+  },
 };
 
 export const PUNE_PATH = '/web-development-pune';
@@ -419,21 +637,6 @@ export interface SellerPackage {
   bestFor: string;
   delivery: string;
   features: string[];
-}
-
-export interface ShowcaseItem {
-  /** File in public/images/sellers/. */
-  image: string;
-  /** Describes the screenshot for screen readers. */
-  alt: string;
-  title: string;
-  /** The seller's problem this screen removes, in their words. */
-  solves: string;
-  points: string[];
-  /** Small label on the card, e.g. for features that are not part of every package. */
-  tag?: string;
-  /** Shown first, full width, with an accent border. Use for the one or two features to lead with. */
-  featured?: boolean;
 }
 
 export const sellersPage = {

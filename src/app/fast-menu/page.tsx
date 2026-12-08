@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { fastMenuFeatures, fastMenuImages, fastMenuVideo } from '@/lib/content';
 import { fastMenuPage } from '@/lib/pages';
 import { SITE, whatsappLink } from '@/lib/site';
@@ -8,6 +8,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { PageHero } from '@/components/page/PageHero';
 import { FaqList } from '@/components/page/FaqList';
 import { CtaBand } from '@/components/page/CtaBand';
+import { FeatureShowcase } from '@/components/page/FeatureShowcase';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { ImageCarousel } from '@/components/ui/ImageCarousel';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
@@ -22,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-// No "offers" on purpose: pricing is quote-only.
+// Offers are left out of the structured data; the plans and prices are shown in the Plans section below.
 const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -59,6 +60,10 @@ export default function FastMenuPage() {
             <ButtonLink href={whatsappLink(WHATSAPP_MESSAGE)} external variant="secondary">
               <WhatsAppIcon className="h-[18px] w-[18px] text-[#25D366]" />
               Get it for your venue
+            </ButtonLink>
+            <ButtonLink href="#features" variant="ghost">
+              See the features
+              <ArrowRight className="h-4 w-4" />
             </ButtonLink>
           </>
         }
@@ -103,7 +108,33 @@ export default function FastMenuPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <FeatureShowcase
+        intro={fastMenuPage.showcase.intro}
+        note={fastMenuPage.showcase.note}
+        imageDir="/images/fast-menu"
+        groups={[
+          {
+            title: 'What your guests see',
+            subtitle: 'On their own phone, straight from the QR code on the table.',
+            frame: 'phone',
+            items: fastMenuPage.showcase.guest,
+          },
+          {
+            title: 'What your waiters use',
+            subtitle: 'A simple app on their phone. Nothing to install.',
+            frame: 'phone',
+            items: fastMenuPage.showcase.waiter,
+          },
+          {
+            title: 'What you manage',
+            subtitle: 'Your dashboard, on a laptop or a phone.',
+            frame: 'laptop',
+            items: fastMenuPage.showcase.owner,
+          },
+        ]}
+      />
+
+      <section className="border-t border-line py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2">
           <div>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Features</h2>
@@ -140,6 +171,39 @@ export default function FastMenuPage() {
               Made for restaurants, cafés, bars and hotels of any size.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section id="pricing" className="scroll-mt-20 border-t border-line bg-surface py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Two plans, billed by the year</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{fastMenuPage.plans.trial}</p>
+          <ul className="mt-10 grid gap-6 md:grid-cols-2">
+            {fastMenuPage.plans.items.map((plan) => (
+              <li key={plan.name} className="flex flex-col rounded-3xl border border-line bg-card p-7">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ember-strong">{plan.bestFor}</p>
+                <h3 className="mt-3 font-display text-2xl font-semibold text-ink">{plan.name}</h3>
+                <p className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink">
+                  {plan.price}
+                  <span className="ml-2 text-base font-medium text-muted">{plan.period}</span>
+                </p>
+                <ul className="mt-6 flex-1 space-y-3 border-t border-line pt-6">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex gap-3 text-sm leading-relaxed text-body">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-ember-strong" aria-hidden="true" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-7 flex">
+                  <ButtonLink href={SITE.fastMenu.demoUrl} external variant="secondary" className="w-full">
+                    Start the free trial
+                    <ArrowUpRight className="h-4 w-4" />
+                  </ButtonLink>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

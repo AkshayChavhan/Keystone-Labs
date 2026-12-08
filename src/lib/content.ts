@@ -178,11 +178,13 @@ export const fastMenuImages = [
   '/images/fast-menu7.png',
 ];
 
-// Promo reel shown before the screenshots. Off for now: the mp4 was removed from the repo (too large to
-// keep in git). To bring it back, host the file (e.g. Cloudinary or a CDN) and set src to its URL:
-// { src: 'https://…/fast-menu-reel.mp4', poster: '/videos/fast-menu-reel-poster.jpg',
-//   label: 'Fast Menu product video: live menu edits, QR table tents and the owner dashboard' }
-export const fastMenuVideo: CarouselVideo | null = null;
+// Promo reel shown before the screenshots. The file is a compressed 720p copy of the original
+// (1.7 MB; the 3.8 MB original was too large to keep in git). To host it elsewhere, set src to its URL.
+export const fastMenuVideo: CarouselVideo | null = {
+  src: '/videos/fast-menu-reel.mp4',
+  poster: '/videos/fast-menu-reel-poster.jpg',
+  label: 'Fast Menu product video: live menu edits, QR table tents and the owner dashboard',
+};
 
 export const projects: Project[] = [
   {

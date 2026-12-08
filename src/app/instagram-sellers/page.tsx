@@ -123,9 +123,27 @@ export default function InstagramSellersPage() {
       <FeatureShowcase
         intro={sellersPage.showcase.intro}
         note={sellersPage.showcase.note}
-        shopper={sellersPage.showcase.shopper}
-        admin={sellersPage.showcase.admin}
-        analytics={sellersPage.showcase.analytics}
+        imageDir="/images/sellers"
+        groups={[
+          {
+            title: 'What your customers see',
+            subtitle: 'On their phone, where they already shop.',
+            frame: 'phone',
+            items: sellersPage.showcase.shopper,
+          },
+          {
+            title: 'What you manage',
+            subtitle: 'Your own admin panel, on a laptop or a phone.',
+            frame: 'laptop',
+            items: sellersPage.showcase.admin,
+          },
+          {
+            title: 'Know your visitors',
+            subtitle: "See who visits your shop, where they come from and what they look at. Numbers are blurred here for our client's privacy.",
+            frame: 'laptop',
+            items: sellersPage.showcase.analytics,
+          },
+        ]}
       />
 
       <section className="border-t border-line bg-surface py-16 sm:py-20">
