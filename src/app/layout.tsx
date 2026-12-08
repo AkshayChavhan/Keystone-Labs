@@ -60,6 +60,12 @@ export const viewport: Viewport = {
 
 
 
+// Netlify's CDN adds an HTML comment (and a line break) to <head> on the live site. React 19 treats
+// the extra nodes as a mismatch, gives up hydrating and re-renders the whole page on the client
+// (console error #418). This removes them before React starts. It only touches comments that mention
+// Netlify and empty text nodes, which this layout never renders in <head>.
+const headCleanupScript = `(function(){try{var h=document.head,n=h.firstChild,x;while(n){x=n.nextSibling;if((n.nodeType===8&&/netlify/i.test(n.nodeValue))||(n.nodeType===3&&!/\\S/.test(n.nodeValue))){h.removeChild(n)}n=x}}catch(e){}})();`;
+
 // Runs before paint so the saved or system theme applies without a flash.
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})();`;
 
@@ -67,7 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${inter.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: headCleanupScript + themeScript }} />
         <JsonLd data={organizationJsonLd()} />
       </head>
       <body className="bg-canvas font-sans text-body antialiased">
