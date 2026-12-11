@@ -1,8 +1,8 @@
 # Make Me Online
 
-Marketing website for Make Me Online (formerly Keystone Lab), a digital product studio (websites, SaaS, AI integration, e-commerce) and maker of Fast Menu.
+Marketing website for Make Me Online, a digital product studio (websites, SaaS, AI integration, e-commerce) and maker of Fast Menu.
 
-Built with Next.js 16, React 19, Tailwind CSS 4 and Framer Motion. Live at https://keystone-lab.netlify.app (no custom domain yet).
+Built with Next.js 16, React 19, Tailwind CSS 4 and Framer Motion. Live at https://makemeonline.in.
 
 ## Run locally
 
@@ -35,7 +35,7 @@ npm run lint
 | Articles | `src/lib/articles.ts` |
 | Search metadata and structured data | `src/lib/seo.ts`, `src/app/sitemap.ts`, `src/app/robots.ts` |
 | Colours (Stone & Ember palette) and fonts | `src/app/globals.css` |
-| Logo (arch with ember keystone) | `src/components/brand/Logo.tsx`, `src/app/icon.svg` |
+| Logo (arch with an ember centre stone) | `src/components/brand/Logo.tsx`, `src/app/icon.svg` |
 | Project screenshots | `public/images/` |
 
 ## Publishing an article
@@ -48,13 +48,13 @@ npm run lint
 
 | Variable | When |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Once a domain is bought, e.g. `https://example.com`. Defaults to the netlify.app address. |
+| `NEXT_PUBLIC_SITE_URL` | Only to override the public address, e.g. for a staging copy. Defaults to `https://makemeonline.in`. |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | The `content` value of Google Search Console's HTML-tag verification. |
 | `NEXT_PUBLIC_BING_SITE_VERIFICATION` | The `content` value of Bing Webmaster Tools' `msvalidate.01` tag. |
 
 ## Before launch
 
-- [ ] Buy a domain, add it in Netlify and make it the primary domain (the netlify.app address then redirects to it), and set `NEXT_PUBLIC_SITE_URL`.
+- [x] Domain `makemeonline.in` is connected in Netlify. `next.config.ts` redirects the site's netlify.app address to it.
 - [ ] Create a business email (e.g. `hello@<domain>`) and update `email` in `src/lib/site.ts`.
 - [ ] Add a Calendly / Cal.com link to `bookingUrl`. Until then, "Book a call" opens an email draft.
 - [ ] Optional: create a separate Formspree form for Make Me Online so inquiries don't mix with portfolio messages.

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Hero } from '@/components/sections/Hero';
-import { TechMarquee } from '@/components/sections/TechMarquee';
 import { Services } from '@/components/sections/Services';
 import { FastMenu } from '@/components/sections/FastMenu';
 import { Work } from '@/components/sections/Work';
@@ -17,7 +16,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TechMarquee />
       <Services />
       <FastMenu />
       <Work />

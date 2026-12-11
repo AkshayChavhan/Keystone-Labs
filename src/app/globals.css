@@ -58,20 +58,10 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
 
-  --animate-marquee: marquee 40s linear infinite;
   --animate-spin: spin 700ms linear infinite; /* a quicker spinner makes the wait feel shorter */
 
   /* Strong ease-out for UI. Tailwind's default `ease-out` is too weak. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 html {
@@ -134,7 +124,7 @@ body {
 
 .arch-key {
   animation: arch-key 500ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  /* Spring with bounce 0.2: the keystone settles about 1px past its seat, like a heavy stone. */
+  /* Spring with bounce 0.2: the centre stone settles about 1px past its seat, like a heavy stone. */
   animation-timing-function: linear(0, 0.0208, 0.0739, 0.1478, 0.2337, 0.3245, 0.4153, 0.5025, 0.5838, 0.6577, 0.7235, 0.7808, 0.8301, 0.8716, 0.906, 0.9341, 0.9566, 0.9742, 0.9876, 0.9977, 1.0049, 1.0098, 1.0128, 1.0145, 1.0151, 1.015, 1.0143, 1.0132, 1.012, 1.0106, 1.0092, 1.0079, 1.0066, 1.0055, 1.0044, 1.0035, 1.0028, 1.0021, 1.0015, 1.0011, 1);
 }
 
@@ -146,9 +136,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-marquee {
-    animation: none;
   }
   .arch-stone,
   .arch-key {
