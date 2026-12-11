@@ -6,6 +6,7 @@ import { organizationJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { SiteChrome } from '@/components/layout/SiteChrome';
 import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
@@ -83,10 +84,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <Navbar />
+        {/* SiteChrome hides the navbar, footer and WhatsApp button on the /demo pages. */}
+        <SiteChrome>
+          <Navbar />
+        </SiteChrome>
         <main id="main">{children}</main>
-        <Footer />
-        <WhatsAppFloat />
+        <SiteChrome>
+          <Footer />
+          <WhatsAppFloat />
+        </SiteChrome>
       </body>
     </html>
   );

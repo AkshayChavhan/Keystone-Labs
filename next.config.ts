@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { DEMO_ALIASES } from './src/lib/demos/aliases';
 import { SITE } from './src/lib/site';
 
 // Netlify always serves the site at <site-name>.netlify.app as well as the real domain, which gives
@@ -9,15 +10,25 @@ const NETLIFY_PRODUCTION_HOST = '(?!.*--)[a-z0-9-]+\\.netlify\\.app';
 const nextConfig: NextConfig = {
   async redirects() {
     // Nothing to redirect to while the site address is itself a netlify.app one (it would loop).
-    if (new URL(SITE.url).hostname.endsWith('.netlify.app')) return [];
-    return [
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: NETLIFY_PRODUCTION_HOST }],
-        destination: `${SITE.url}/:path*`,
-        permanent: true,
-      },
-    ];
+    const toRealDomain = new URL(SITE.url).hostname.endsWith('.netlify.app')
+      ? []
+      : [
+          {
+            source: '/:path*',
+            has: [{ type: 'host' as const, value: NETLIFY_PRODUCTION_HOST }],
+            destination: `${SITE.url}/:path*`,
+            permanent: true,
+          },
+        ];
+
+    // Short or mistyped demo addresses (e.g. /demo/fast-menu, /demo/saakie) open the right demo.
+    const demoAliases = Object.entries(DEMO_ALIASES).map(([from, to]) => ({
+      source: `/demo/${from}`,
+      destination: `/demo/${to}`,
+      permanent: false,
+    }));
+
+    return [...toRealDomain, ...demoAliases];
   },
 };
 
