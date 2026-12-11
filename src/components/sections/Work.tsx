@@ -63,7 +63,7 @@ export function Work({ items = projects }: { items?: Project[] } = {}) {
         <SectionHeading
           eyebrow="Selected work"
           title="Products we've designed, built and shipped."
-          intro="SaaS platforms, online stores, AI tools and apps. Tap any project to see screens, features and the stack behind it."
+          intro="SaaS platforms, online stores, AI tools and apps. Open any project to see screens, features and the stack behind it."
         />
 
         <ul className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2">
@@ -97,10 +97,8 @@ export function Work({ items = projects }: { items?: Project[] } = {}) {
                     </p>
                     <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink wrap-anywhere">
                       {project.name}
-                      {project.subtitle.trim() && (
-                        <span className="font-normal text-muted"> — {project.subtitle}</span>
-                      )}
                     </h3>
+                    {project.subtitle.trim() && <p className="mt-1 font-medium text-body">{project.subtitle}</p>}
                     <p className="mt-2 leading-relaxed text-muted">{project.summary}</p>
                   </div>
                   <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-[rotate,border-color,background-color,color] duration-300 motion-safe:group-hover:rotate-45 group-hover:border-ember group-hover:bg-ember-strong group-hover:text-on-ember">
