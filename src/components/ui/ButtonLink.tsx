@@ -15,12 +15,17 @@ interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   external?: boolean;
 }
 
+/** The button look, for a <button> that should match ButtonLink (e.g. one that opens a video). */
+export function buttonClass(variant: Variant = 'primary', className = '') {
+  return `inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[0.95rem] font-semibold transition-[translate,scale,box-shadow,border-color,color] duration-150 ease-out active:scale-[0.97] ${VARIANTS[variant]} ${className}`;
+}
+
 export function ButtonLink({ variant = 'primary', external, className = '', children, ...props }: ButtonLinkProps) {
   return (
     <a
       {...props}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[0.95rem] font-semibold transition-[translate,scale,box-shadow,border-color,color] duration-150 ease-out active:scale-[0.97] ${VARIANTS[variant]} ${className}`}
+      className={buttonClass(variant, className)}
     >
       {children}
     </a>

@@ -6,11 +6,8 @@
 // Prices appear only for the fixed-price offers: Fast Menu plans and the Instagram sellers packages.
 // Change them in `fastMenuPage.plans` and `sellersPage` below; the home page reads them from there.
 
-import { SITE } from './site';
-
-/** Starting price of the simple site for salons, clinics, coaches and photographers. Quoted on the
- * business websites page, the Instagram sellers page and the home page. */
-export const SIMPLE_SITE_PRICE = '₹9,000';
+import { SITE, whatsappLink } from './site';
+import { fastMenuVideo } from './content';
 
 export interface FAQ {
   q: string;
@@ -38,18 +35,17 @@ export const servicePages: ServicePage[] = [
     slug: 'business-websites',
     metaTitle: 'Business Website Development in Pune',
     metaDescription:
-      'Fast, mobile-first business websites for restaurants, clinics, builders, shops and consultants in Pune and across India, built to show on Google and bring enquiries.',
+      'Fast, mobile-first business websites for restaurants, builders, shops and consultants in Pune and across India, built to show on Google and bring enquiries.',
     eyebrow: 'Business websites',
     h1: 'Business website design & development that brings in enquiries',
     intro:
-      'Your website is often the first place a customer meets your business. We design and build fast, mobile-first websites for restaurants, clinics, builders, shops, consultants and service businesses in Pune, across India and abroad, set up to show on Google and turn visitors into calls, WhatsApp messages and form enquiries.',
+      'Your website is often the first place a customer meets your business. We design and build fast, mobile-first websites for restaurants, builders, shops, consultants and service businesses in Pune, across India and abroad, set up to show on Google and turn visitors into calls, WhatsApp messages and form enquiries.',
     idealFor: [
       'Restaurants, cafés and hotels',
-      'Clinics and healthcare practices',
       'Builders, architects and interior designers',
       'Retail shops and local brands',
       'Consultants and professional services',
-      'Schools, coaching centres and trainers',
+      'Schools and trainers',
     ],
     includes: [
       {
@@ -86,7 +82,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'How much does a business website cost?',
-        a: `A simple website for a salon, clinic, coach or photographer, with a WhatsApp button and an enquiry form, starts from ${SIMPLE_SITE_PRICE}. Bigger sites are quoted after a short call, so you only pay for what your business will use. Share a few details through the contact form or WhatsApp and we will send a quote.`,
+        a: 'Every website is quoted after a short call, so you only pay for what your business will use. Share a few details through the contact form or WhatsApp and we will send a quote.',
       },
       {
         q: 'Will my website show up on Google?',
@@ -604,9 +600,8 @@ export const punePage = {
     { title: 'Restaurants, cafés and hotels', description: 'Websites and QR digital menus with Fast Menu.' },
     { title: 'Builders and real estate', description: 'Project sites with 3D and 360° tours that help sell flats.' },
     { title: 'Retail and fashion', description: 'Online stores with UPI and card payments, and your stock in one list.' },
-    { title: 'Clinics and healthcare', description: 'Websites and booking or patient portals.' },
     { title: 'Startups', description: 'The first version of your app, built to grow, with AI features where they help.' },
-    { title: 'Education and coaching', description: 'Websites, learning platforms and enquiry handling.' },
+    { title: 'Schools and education', description: 'Websites, learning platforms and enquiry handling.' },
   ],
   faqs: [
     {
@@ -619,7 +614,7 @@ export const punePage = {
     },
     {
       q: 'What kinds of Pune businesses do you work with?',
-      a: 'Restaurants and cafés, builders and real estate, retail and fashion brands, clinics, startups and education businesses, among others.',
+      a: 'Restaurants and cafés, builders and real estate, retail and fashion brands, startups and schools, among others.',
     },
     {
       q: 'Can you help my business show up on Google Maps?',
@@ -915,7 +910,6 @@ export const sellersPage = {
   ],
   extras: [
     { title: 'Monthly store care', price: '₹2,500 a month', description: 'Product uploads, sale banners, small changes and a monthly test order. Optional, cancel any time.' },
-    { title: 'Not selling products?', price: `From ${SIMPLE_SITE_PRICE}`, description: 'A simple site for salons, makeup artists, clinics, photographers and coaches, with a WhatsApp button and an enquiry form.' },
     { title: 'Outside India?', price: 'From USD 900', description: 'We build the same stores for sellers abroad. Message us for details.' },
   ],
   faqs: [
@@ -950,68 +944,297 @@ export const sellersPage = {
   ] satisfies FAQ[],
 };
 
-// Home page: the "What kind of business do you run?" picker and the owner FAQ. Prices come from the
-// Fast Menu plans and the sellers packages above, so the home page never shows a stale price.
+// Home page. The hero has a "Choose your business" row: picking one swaps the headline, buttons,
+// small print and the sample screens for that kind of business. With nothing picked it shows the
+// general studio pitch. Prices come from the Fast Menu plans and the sellers packages above, so the
+// home page never shows a stale price. The screens are illustrations with sample names and numbers.
 const fastMenuStarter = fastMenuPage.plans.items[0];
 const sellersStarter = sellersPage.packages[0];
 
-export interface BusinessPick {
-  /** Picks the card's icon in BusinessPicker. */
-  id: 'restaurant' | 'instagram' | 'local-service' | 'builder' | 'other';
-  who: string;
-  offer: string;
-  price: string;
-  href: string;
-  cta: string;
+export type HeroIconId =
+  | 'qr' | 'edit' | 'soldout' | 'rupee' | 'package' | 'instagram' | 'whatsapp' | 'map' | 'phone'
+  | 'cube' | 'calendar' | 'panorama' | 'receipt' | 'robot' | 'warning' | 'rsvp' | 'video';
+
+export interface HeroAction {
+  label: string;
+  /** A page or WhatsApp link. Leave out when `video` is set. */
+  href?: string;
+  external?: boolean;
+  icon?: 'arrow' | 'whatsapp' | 'play';
+  /** Plays this video in a pop-up instead of following a link. */
+  video?: { src: string; poster: string; label: string };
 }
 
-export const homePage = {
-  picker: [
+export interface HeroContent {
+  eyebrow: string;
+  /** Text before, the highlighted words, text after. */
+  h1: [string, string, string];
+  intro: string;
+  primary: HeroAction;
+  secondary: HeroAction;
+  /** Reassurance line under the buttons, joined with dots. */
+  notes: string[];
+}
+
+export type HeroPhone = { header: string; title: string; button: string } & (
+  | { kind: 'list'; items: { name: string; price: string }[] }
+  | { kind: 'chat'; messages: { from: 'customer' | 'assistant'; text: string }[] }
+);
+
+export interface HeroMock {
+  panel: { title: string; stats: { label: string; value: string }[]; rows: { left: string; right: string }[] };
+  phone: HeroPhone;
+  chips: { icon: HeroIconId; title: string; sub: string }[];
+}
+
+export interface BusinessHero extends HeroContent {
+  id: 'restaurant' | 'instagram' | 'builder' | 'other' | 'events';
+  tile: { title: string; sub: string };
+  mock: HeroMock;
+}
+
+const ask = (message: string): HeroAction => ({
+  label: 'Chat on WhatsApp',
+  href: whatsappLink(message),
+  external: true,
+  icon: 'whatsapp',
+});
+
+export const homeHero: { general: HeroContent; businesses: BusinessHero[] } = {
+  general: {
+    eyebrow: `Websites & software · ${SITE.location}`,
+    h1: ['Run your whole business from ', 'one screen', '.'],
+    intro: SITE.tagline,
+    primary: { label: 'Start a project', href: '/#contact', icon: 'arrow' },
+    secondary: ask(`Hi ${SITE.name}, I'd like to talk about a project.`),
+    notes: ['Free first call', 'No obligation', 'Quick replies on WhatsApp'],
+  },
+  businesses: [
     {
       id: 'restaurant',
-      who: 'Restaurant, café or bar',
-      offer: 'A QR menu guests scan at the table. Change prices and mark dishes sold out from your phone.',
-      price: `From ${fastMenuStarter.price} ${fastMenuStarter.period}`,
-      href: '/fast-menu',
-      cta: 'See Fast Menu',
+      tile: { title: 'Restaurant', sub: 'Restaurants, cafés & bars' },
+      eyebrow: 'QR menus · Fast Menu',
+      h1: ['Your menu, updated in ', 'seconds', ' from your phone.'],
+      intro:
+        'For restaurants, cafés and bars: guests scan the QR on the table and see your menu with photos. Change a price or mark a dish sold out, and every table sees it straight away. No reprints.',
+      primary: { label: 'Start the free trial', href: SITE.fastMenu.demoUrl, external: true, icon: 'arrow' },
+      secondary: fastMenuVideo
+        ? { label: 'Watch the 30-second tour', icon: 'play', video: { src: fastMenuVideo.src, poster: fastMenuVideo.poster, label: fastMenuVideo.label } }
+        : { label: 'See how it works', href: '/fast-menu', icon: 'arrow' },
+      notes: ['15 days free', `From ${fastMenuStarter.price} ${fastMenuStarter.period}`, 'No app for guests', 'Help on WhatsApp'],
+      mock: {
+        panel: {
+          title: 'Today at The Copper Fork',
+          stats: [
+            { label: 'Orders today', value: '38' },
+            { label: 'Tables busy', value: '7 / 12' },
+            { label: 'Dishes sold out', value: '2' },
+          ],
+          rows: [
+            { left: 'Table 4 · Chicken biryani ×2, lime soda ×2', right: 'Kitchen' },
+            { left: 'Table 9 · Veg thali ×1', right: 'Served' },
+            { left: 'Table 2 · Filter coffee ×3', right: 'New' },
+            { left: 'Parcel · Pav bhaji ×2', right: 'Ready' },
+          ],
+        },
+        phone: {
+          kind: 'list',
+          header: 'Table 4 · scanned the menu',
+          title: 'The Copper Fork',
+          items: [
+            { name: 'Mushroom risotto', price: '₹340' },
+            { name: 'Chicken biryani', price: '₹320' },
+            { name: 'Mango lassi', price: 'Sold out' },
+          ],
+          button: 'Order from the table',
+        },
+        chips: [
+          { icon: 'qr', title: 'Menu opened', sub: 'Table 4 · just now' },
+          { icon: 'edit', title: 'Price updated', sub: 'Biryani ₹320 · every table' },
+          { icon: 'soldout', title: 'Marked sold out', sub: 'Mango lassi' },
+        ],
+      },
     },
     {
       id: 'instagram',
-      who: 'Selling on Instagram',
-      offer: 'Your own store with checkout and payments, so orders stop living in your DMs.',
-      price: `From ${sellersStarter.price}`,
-      href: SELLERS_PATH,
-      cta: 'See store packages',
-    },
-    {
-      id: 'local-service',
-      who: 'Salon, clinic, coach or photographer',
-      offer: 'A simple website with a WhatsApp button and an enquiry form, so new customers can reach you.',
-      price: `From ${SIMPLE_SITE_PRICE}`,
-      href: '/services/business-websites',
-      cta: 'See business websites',
+      tile: { title: 'Instagram seller', sub: 'Sell on Instagram' },
+      eyebrow: 'Online stores for Instagram sellers',
+      h1: ['Stop taking orders in ', 'DMs', '.'],
+      intro:
+        'Get your own store with checkout, live in 7 days. You keep selling on Instagram: customers tap your link, pick a product and pay, and you get the order with their address.',
+      primary: { label: 'Get a free preview', href: whatsappLink(sellersPage.whatsappMessage), external: true, icon: 'whatsapp' },
+      secondary: { label: 'Watch a store reel', icon: 'play', video: { src: sellersPage.reel.src, poster: sellersPage.reel.poster, label: sellersPage.reel.label } },
+      notes: ['Free preview before you pay', 'Live in 7 days', `From ${sellersStarter.price}`, 'Help on WhatsApp'],
+      mock: {
+        panel: {
+          title: 'Your shop this week',
+          stats: [
+            { label: 'New orders', value: '14' },
+            { label: 'Paid online', value: '₹31,600' },
+            { label: 'Low on stock', value: '3' },
+          ],
+          rows: [
+            { left: '#1042 · Handloom cotton saree', right: 'Paid · UPI' },
+            { left: '#1041 · Block-print kurta set', right: 'Shipped' },
+            { left: '#1040 · Silk blend dupatta', right: 'Delivered' },
+            { left: '#1039 · Linen saree', right: 'COD' },
+          ],
+        },
+        phone: {
+          kind: 'list',
+          header: 'yourbrand.in',
+          title: 'New arrivals',
+          items: [
+            { name: 'Handloom cotton saree', price: '₹2,450' },
+            { name: 'Silk blend dupatta', price: '₹1,180' },
+            { name: 'Block-print kurta', price: 'Only 1 left' },
+          ],
+          button: 'Buy now · Pay by UPI',
+        },
+        chips: [
+          { icon: 'rupee', title: '₹2,450 paid', sub: 'UPI · address received' },
+          { icon: 'package', title: 'Order shipped', sub: 'Tracking sent to the buyer' },
+          { icon: 'instagram', title: 'Visitor from Instagram', sub: 'Tapped your link in bio' },
+        ],
+      },
     },
     {
       id: 'builder',
-      who: 'Builder or real estate',
-      offer: 'A website where buyers tour your flats in 360° and 3D before they visit the site.',
-      price: 'Priced after a free call',
-      href: '/work/built-environment',
-      cta: 'See an example',
+      tile: { title: 'Builder', sub: 'Builders & real estate' },
+      eyebrow: 'Websites for builders',
+      h1: ['Let buyers ', 'walk through', ' the flat before they visit.'],
+      intro:
+        'For builders and developers: a project website with 360° room tours and a 3D tower buyers can turn around on their phone. Serious buyers book a site visit, and you get their details.',
+      primary: { label: 'Start a project', href: '/#contact', icon: 'arrow' },
+      secondary: { label: 'See an example', href: '/work/built-environment', icon: 'arrow' },
+      notes: ['Free first call', '360° and 3D tours', 'Works on any phone', 'Help on WhatsApp'],
+      mock: {
+        panel: {
+          title: 'Site visits this week',
+          stats: [
+            { label: 'Tours opened', value: '412' },
+            { label: 'Visits booked', value: '9' },
+            { label: 'Enquiries', value: '27' },
+          ],
+          rows: [
+            { left: 'Tower B · 2 BHK, 12th floor', right: 'Visit Sun' },
+            { left: 'Tower A · 3 BHK corner flat', right: 'Enquiry' },
+            { left: 'Tower B · 2 BHK, 7th floor', right: '360° tour' },
+            { left: 'Tower C · 1 BHK', right: 'Brochure' },
+          ],
+        },
+        phone: {
+          kind: 'list',
+          header: 'Tower B · Flat 1204',
+          title: '2 BHK · east facing',
+          items: [
+            { name: 'Living room', price: '360° view' },
+            { name: 'Main bedroom', price: '360° view' },
+            { name: 'Balcony', price: '360° view' },
+          ],
+          button: 'Book a site visit',
+        },
+        chips: [
+          { icon: 'cube', title: '3D tower opened', sub: 'Buyer picked floor 12' },
+          { icon: 'calendar', title: 'Site visit booked', sub: 'Sunday · 11:00 am' },
+          { icon: 'panorama', title: '360° tour started', sub: 'Living room → kitchen' },
+        ],
+      },
     },
     {
       id: 'other',
-      who: 'Something else',
-      offer: 'Software, an AI chatbot or an app, built around how your business already works.',
-      price: 'Priced after a free call',
-      href: '/#contact',
-      cta: 'Tell us what you need',
+      tile: { title: 'Other business', sub: 'Software, apps & AI' },
+      eyebrow: 'Software for your business',
+      h1: ['Swap the registers and spreadsheets for ', 'one simple app', '.'],
+      intro:
+        'Bookings, billing, stock, staff or a portal for your customers, built around how your business already works. Add an AI assistant that answers customers on WhatsApp, day and night.',
+      primary: { label: 'Start a project', href: '/#contact', icon: 'arrow' },
+      secondary: ask(`Hi ${SITE.name}, I'd like software for my business.`),
+      notes: ['Free first call', 'Written plan and price', 'Works on phone and laptop', 'Help on WhatsApp'],
+      mock: {
+        panel: {
+          title: 'Today',
+          stats: [
+            { label: 'Bookings', value: '18' },
+            { label: 'Invoices sent', value: '11' },
+            { label: 'Staff in', value: '6 / 7' },
+          ],
+          rows: [
+            { left: 'Invoice #219 · Sharma Traders', right: 'Paid' },
+            { left: 'Booking · 4:30 pm · Room 2', right: 'Confirmed' },
+            { left: 'Stock · A4 paper', right: '4 left' },
+            { left: 'Leave · Priya, Friday', right: 'Approved' },
+          ],
+        },
+        phone: {
+          kind: 'chat',
+          header: 'AI assistant · WhatsApp',
+          title: 'Customer chat',
+          messages: [
+            { from: 'customer', text: 'Are you open on Sunday?' },
+            { from: 'assistant', text: 'Yes, 10 am to 2 pm. Shall I book you a slot?' },
+            { from: 'customer', text: 'Yes, 11 am please' },
+          ],
+          button: 'Booked · 11:00 am Sunday',
+        },
+        chips: [
+          { icon: 'receipt', title: 'Invoice sent', sub: 'On WhatsApp · ₹4,800' },
+          { icon: 'robot', title: 'AI replied at 11:40 pm', sub: 'Booking question answered' },
+          { icon: 'warning', title: 'Stock running low', sub: 'A4 paper · 4 left' },
+        ],
+      },
     },
-  ] satisfies BusinessPick[],
+    {
+      id: 'events',
+      tile: { title: 'Events & invitations', sub: 'Weddings, birthdays & more' },
+      eyebrow: 'Digital invitations for weddings and events',
+      h1: ['Beautiful invitations, ', 'sent on WhatsApp', '.'],
+      intro:
+        "For weddings, birthdays, housewarmings, family functions and business events: an invitation website with the venue map, a countdown and RSVPs, a short video invite, or a designed card. Send it on WhatsApp and know who's coming.",
+      primary: { ...ask(`Hi ${SITE.name}, I'd like an invitation for my event.`), label: 'Chat on WhatsApp' },
+      secondary: { label: 'Tell us about your event', href: '/#contact', icon: 'arrow' },
+      notes: ['Free chat first', 'Website, video or card', 'Works on any phone', 'Help on WhatsApp'],
+      mock: {
+        panel: {
+          title: "Ananya & Rohan's wedding",
+          stats: [
+            { label: 'Invites opened', value: '312' },
+            { label: 'Coming', value: '186' },
+            { label: 'Days to go', value: '12' },
+          ],
+          rows: [
+            { left: 'Sharma family · 4 guests', right: 'Coming' },
+            { left: 'Priya & Karan · 2 guests', right: 'Coming' },
+            { left: 'Mehta family · 5 guests', right: 'Maybe' },
+            { left: 'Joshi uncle · 1 guest', right: "Can't come" },
+          ],
+        },
+        phone: {
+          kind: 'list',
+          header: 'Saturday, 14 Feb · Pune',
+          title: 'Ananya & Rohan',
+          items: [
+            { name: 'Haldi', price: 'Fri · 10 am' },
+            { name: 'Sangeet', price: 'Fri · 7 pm' },
+            { name: 'Wedding', price: 'Sat · 11 am' },
+          ],
+          button: "RSVP · I'm coming",
+        },
+        chips: [
+          { icon: 'rsvp', title: 'New RSVP', sub: 'Sharma family · 4 guests' },
+          { icon: 'map', title: 'Venue map opened', sub: 'Guest travelling from Mumbai' },
+          { icon: 'video', title: 'Video invite shared', sub: 'Forwarded on WhatsApp' },
+        ],
+      },
+    },
+  ],
+};
+
+export const homePage = {
   faqs: [
     {
       q: 'How much does a website cost?',
-      a: `A simple website for a salon, clinic, coach or photographer starts from ${SIMPLE_SITE_PRICE}. An online store for Instagram sellers starts from ${sellersStarter.price}, and a Fast Menu QR menu from ${fastMenuStarter.price} ${fastMenuStarter.period}. Bigger projects, such as software for your business, are priced after a free call, so you only pay for what you will use.`,
+      a: `It depends on what you need. An online store for Instagram sellers starts from ${sellersStarter.price}, and a Fast Menu QR menu from ${fastMenuStarter.price} ${fastMenuStarter.period}. Business websites and software are priced after a free call, so you only pay for what you will use.`,
     },
     {
       q: 'How long does it take?',

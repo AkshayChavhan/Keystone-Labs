@@ -36,7 +36,12 @@ export function Services({ items = services, extras = extraServices }: { items?:
                     </span>
                     <span className="font-display text-sm font-medium text-muted">{String(i + 1).padStart(2, '0')}</span>
                   </div>
-                  <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">{service.title}</h3>
+                  <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
+                    {service.title}
+                    {service.titleNote && (
+                      <span className="font-sans text-base font-normal tracking-normal text-muted"> ({service.titleNote})</span>
+                    )}
+                  </h3>
                   <p className="mt-3 leading-relaxed text-muted">{service.description}</p>
                   {service.deliverables.length > 0 && (
                     <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">

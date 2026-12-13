@@ -201,7 +201,7 @@ export default function InstagramSellersPage() {
             ))}
           </ul>
 
-          <ul className="mt-12 grid gap-4 md:grid-cols-3">
+          <ul className="mt-12 grid gap-4 md:grid-cols-2">
             {sellersPage.extras.map((extra) => (
               <li key={extra.title} className="rounded-2xl border border-line bg-surface p-6">
                 <h3 className="font-display text-lg font-semibold text-ink">{extra.title}</h3>

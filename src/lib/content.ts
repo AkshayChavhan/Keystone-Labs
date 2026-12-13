@@ -13,7 +13,6 @@ import {
   ShieldCheck,
   ShoppingBag,
   Sparkle,
-  Stethoscope,
   Users,
   Wine,
 } from '@phosphor-icons/react/ssr';
@@ -24,6 +23,8 @@ export interface Service {
   /** URL of its page: /services/<slug>. */
   slug: string;
   title: string;
+  /** Examples shown in brackets after the title on the home page card, e.g. kinds of store. */
+  titleNote?: string;
   description: string;
   icon: PhosphorIcon;
   deliverables: string[];
@@ -71,7 +72,7 @@ export const services: Service[] = [
     slug: 'business-websites',
     title: 'Business websites',
     description:
-      'Fast, polished websites that make a business look established — for restaurants, clinics, shops, builders and consultants. Built to load quickly, show up on Google and turn visitors into enquiries.',
+      'Fast, polished websites that make a business look established — for restaurants, shops, builders and consultants. Built to load quickly, show up on Google and turn visitors into enquiries.',
     icon: Globe,
     deliverables: ['Looks right on every phone', 'Set up to show on Google', 'Enquiries on WhatsApp & email', 'Change text and photos yourself'],
     examples: ['BuiltEnvironment Studio'],
@@ -97,6 +98,7 @@ export const services: Service[] = [
   {
     slug: 'ecommerce-development',
     title: 'Online stores',
+    titleNote: 'your own store, like Flipkart, Myntra or Meesho',
     description:
       'Your own online shop: customers pick a product and pay by UPI, card or cash on delivery, and you get the order with their address. You run products, stock and orders from your phone.',
     icon: ShoppingBag,
@@ -105,7 +107,12 @@ export const services: Service[] = [
   },
 ];
 
-export const extraServices = ['Connect the tools you already use', 'Fixes and updates after launch', 'Speed and Google check-up'];
+export const extraServices = [
+  'Connect the tools you already use',
+  'Fixes and updates after launch',
+  'Speed and Google check-up',
+  'Event invitations: website, video or card',
+];
 
 export const processSteps = [
   {
@@ -447,18 +454,13 @@ export const solutions: Solution[] = [
   },
   {
     title: 'Online courses',
-    description: 'Lessons, tests and progress tracking for schools, coaching centres and trainers.',
+    description: 'Lessons, tests and progress tracking for schools and trainers.',
     icon: GraduationCap,
   },
   {
     title: 'Hotel bookings',
     description: 'Bookings, free rooms, check-in and check-out, and the final bill.',
     icon: Bed,
-  },
-  {
-    title: 'Clinics & hospitals',
-    description: 'Patients, appointments, doctors and records, with each staff member seeing only what they should.',
-    icon: Stethoscope,
   },
   {
     title: 'Billing & invoicing',
@@ -496,6 +498,7 @@ export const projectTypes = [
   'Fast Menu for my restaurant',
   'Software for my business',
   'AI chatbot',
+  'Event invitation',
   'Something else',
 ];
 
