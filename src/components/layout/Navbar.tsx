@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, List, X } from '@phosphor-icons/react/ssr';
 import { NAV_LINKS, SITE } from '@/lib/site';
 import { EASE_OUT } from '@/lib/motion';
 import { Logo } from '@/components/brand/Logo';
@@ -77,7 +77,7 @@ export function Navbar() {
             aria-label={open ? 'Close menu' : 'Open menu'}
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-ink transition-transform duration-150 ease-out active:scale-[0.97] xl:hidden"
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {open ? <X className="h-5 w-5" /> : <List className="h-5 w-5" />}
           </button>
         </div>
       </nav>

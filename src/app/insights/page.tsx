@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from '@phosphor-icons/react/ssr';
 import { visibleArticles } from '@/lib/articles';
 import { insights } from '@/lib/content';
 import { SITE } from '@/lib/site';

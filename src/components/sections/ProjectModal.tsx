@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, type TargetAndTransition, type Transition } from 'framer-motion';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowUpRight, X } from '@phosphor-icons/react/ssr';
 import type { Project } from '@/lib/content';
 import { EASE_DRAWER, EASE_OUT } from '@/lib/motion';
 import { ImageCarousel } from '@/components/ui/ImageCarousel';

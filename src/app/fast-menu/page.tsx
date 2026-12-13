@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check } from '@phosphor-icons/react/ssr';
 import { fastMenuFeatures, fastMenuImages, fastMenuVideo } from '@/lib/content';
 import { fastMenuPage } from '@/lib/pages';
 import { SITE, whatsappLink } from '@/lib/site';

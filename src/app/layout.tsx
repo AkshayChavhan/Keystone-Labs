@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Inter } from 'next/font/google';
+import { Fraunces } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { SITE } from '@/lib/site';
 import { organizationJsonLd } from '@/lib/seo';
@@ -8,8 +9,17 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
-const bricolage = Bricolage_Grotesque({ subsets: ['latin'], display: 'swap', variable: '--font-bricolage' });
+// Switzer (body) is self-hosted from Fontshare under the ITF Free Font License; see fonts/Switzer-LICENSE.txt.
+const switzer = localFont({
+  src: [
+    { path: './fonts/Switzer-Variable.woff2', weight: '100 900', style: 'normal' },
+    { path: './fonts/Switzer-VariableItalic.woff2', weight: '100 900', style: 'italic' },
+  ],
+  display: 'swap',
+  variable: '--font-switzer',
+});
+// Fraunces (headings): a warm serif with real weights, so font-semibold headings aren't faux-bolded.
+const fraunces = Fraunces({ subsets: ['latin'], display: 'swap', variable: '--font-fraunces', axes: ['opsz'] });
 
 const title = `${SITE.name} — Websites, SaaS & AI for growing businesses`;
 
@@ -71,7 +81,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t===
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${bricolage.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${switzer.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: headCleanupScript + themeScript }} />
         <JsonLd data={organizationJsonLd()} />

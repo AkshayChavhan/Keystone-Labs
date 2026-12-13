@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react/ssr';
 import { insights, type Insight } from '@/lib/content';
 import { SITE } from '@/lib/site';
 import { LogoMark } from '@/components/brand/Logo';

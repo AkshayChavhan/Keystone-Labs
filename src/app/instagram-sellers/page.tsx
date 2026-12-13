@@ -2,17 +2,17 @@ import type { Metadata } from 'next';
 import {
   ArrowRight,
   Check,
-  Clapperboard,
+  FilmSlate,
   CreditCard,
   FileText,
   Globe,
   GraduationCap,
-  MessageCircle,
+  ChatCircle,
   ShoppingBag,
   Tag,
   Truck,
-  type LucideIcon,
-} from 'lucide-react';
+} from '@phosphor-icons/react/ssr';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
 import { projects } from '@/lib/content';
 import { SELLERS_PATH, sellersPage } from '@/lib/pages';
 import { whatsappLink } from '@/lib/site';
@@ -34,7 +34,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // One icon per item in sellersPage.includes, in the same order.
-const INCLUDE_ICONS: LucideIcon[] = [ShoppingBag, CreditCard, Truck, Globe, Tag, MessageCircle, FileText, GraduationCap, Clapperboard];
+const INCLUDE_ICONS: PhosphorIcon[] = [ShoppingBag, CreditCard, Truck, Globe, Tag, ChatCircle, FileText, GraduationCap, FilmSlate];
 
 const previewLink = whatsappLink(sellersPage.whatsappMessage);
 const featured = projects.filter((project) => project.id === 'saakie');
