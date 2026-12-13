@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react/ssr';
 import { builtToOrder, projects, solutions, type Project, type Solution } from '@/lib/content';
 import { Reveal } from '@/components/ui/Reveal';
 

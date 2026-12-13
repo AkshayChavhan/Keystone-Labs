@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react/ssr';
 import { fastMenuFeatures, fastMenuImages, fastMenuVideo, type Feature } from '@/lib/content';
 import { SITE, whatsappLink } from '@/lib/site';
 import { ButtonLink } from '@/components/ui/ButtonLink';

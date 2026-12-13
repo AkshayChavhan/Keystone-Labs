@@ -38,11 +38,11 @@ export default function OpengraphImage() {
             {SITE.shortName}<span style={{ color: '#a39c92', fontWeight: 400, marginLeft: 10 }}>{SITE.nameSuffix}</span>
           </div>
         </div>
-        <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.08, letterSpacing: -1.5, maxWidth: 1000 }}>
+        <div style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.08, letterSpacing: -1.5, maxWidth: 1000 }}>
           {SITE.headline}
         </div>
         <div style={{ fontSize: 28, color: '#a39c92', display: 'flex' }}>
-          Websites · SaaS · AI integration · E-commerce
+          Websites · Online stores · Software · AI chatbots
         </div>
       </div>
     ),

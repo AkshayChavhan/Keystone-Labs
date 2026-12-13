@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight, MapPin } from '@phosphor-icons/react/ssr';
 import { projects, services } from '@/lib/content';
 import { PUNE_PATH, punePage } from '@/lib/pages';
 import { SITE } from '@/lib/site';

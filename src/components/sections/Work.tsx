@@ -3,7 +3,7 @@
 import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from '@phosphor-icons/react/ssr';
 import { projects, type Project } from '@/lib/content';
 import { Reveal } from '@/components/ui/Reveal';
 import { SafeImage } from '@/components/ui/SafeImage';
@@ -62,8 +62,8 @@ export function Work({ items = projects }: { items?: Project[] } = {}) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Selected work"
-          title="Products we've designed, built and shipped."
-          intro="SaaS platforms, online stores, AI tools and apps. Open any project to see screens, features and the stack behind it."
+          title="Projects we've designed, built and launched."
+          intro="Websites, online stores, apps and AI tools. Open any project to see its screens and what it does."
         />
 
         <ul className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2">

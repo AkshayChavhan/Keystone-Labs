@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { CaretRight } from '@phosphor-icons/react/ssr';
 import { breadcrumbJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 
@@ -21,7 +21,7 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
                 ) : (
                   <>
                     <Link href={crumb.path} className="transition-colors hover:text-ink">{crumb.name}</Link>
-                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <CaretRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </>
                 )}
               </li>

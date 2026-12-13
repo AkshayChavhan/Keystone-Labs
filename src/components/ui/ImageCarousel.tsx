@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { CaretLeft, CaretRight, Pause, Play } from '@phosphor-icons/react/ssr';
 import { EASE_OUT } from '@/lib/motion';
 import { SafeImage } from './SafeImage';
 
@@ -245,10 +245,10 @@ export function ImageCarousel({
       {count > 1 && (
         <>
           <button type="button" onClick={() => go(-1, 'click')} aria-label="Previous slide" className={`left-3 ${arrowClass}`}>
-            <ChevronLeft className="h-5 w-5" />
+            <CaretLeft className="h-5 w-5" />
           </button>
           <button type="button" onClick={() => go(1, 'click')} aria-label="Next slide" className={`right-3 ${arrowClass}`}>
-            <ChevronRight className="h-5 w-5" />
+            <CaretRight className="h-5 w-5" />
           </button>
           <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/40 px-2.5 py-1.5 backdrop-blur">
             {slides.map((src, i) => (

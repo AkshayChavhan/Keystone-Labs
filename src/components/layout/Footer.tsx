@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mail, MapPin } from 'lucide-react';
+import { Envelope, MapPin } from '@phosphor-icons/react/ssr';
 import { services } from '@/lib/content';
 import { PUNE_PATH, SELLERS_PATH } from '@/lib/pages';
 import { SITE, whatsappLink } from '@/lib/site';
@@ -25,7 +25,7 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            A digital product studio building websites, SaaS platforms and AI tools. Makers of{' '}
+            We build websites, online stores and software for businesses. Makers of{' '}
             <Link href="/fast-menu" className="font-medium text-ink underline-offset-4 hover:underline">
               Fast Menu
             </Link>
@@ -64,7 +64,7 @@ export function Footer() {
           <ul className="space-y-3 text-sm">
             <li>
               <a href={`mailto:${SITE.email}`} className="flex items-center gap-2.5 text-body hover:text-ink">
-                <Mail className="h-4 w-4 shrink-0 text-muted" />
+                <Envelope className="h-4 w-4 shrink-0 text-muted" />
                 <span className="min-w-0 wrap-anywhere">{SITE.email}</span>
               </a>
             </li>

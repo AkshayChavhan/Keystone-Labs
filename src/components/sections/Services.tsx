@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check } from '@phosphor-icons/react/ssr';
 import { extraServices, services, type Service } from '@/lib/content';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -21,7 +21,7 @@ export function Services({ items = services, extras = extraServices }: { items?:
         <SectionHeading
           eyebrow="What we do"
           title={headline(items.length)}
-          intro="From a five-page website to a multi-tenant platform. You get a clear scope and a quote before any work starts, and we stay available after launch."
+          intro="From a simple five-page website to software that runs your whole business. You get a clear plan and a price before any work starts, and we stay available after launch."
         />
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -34,7 +34,12 @@ export function Services({ items = services, extras = extraServices }: { items?:
                     <Icon className="h-7 w-7 text-ember-strong" strokeWidth={1.75} />
                     <span className="font-display text-sm font-medium text-muted">{String(i + 1).padStart(2, '0')}</span>
                   </div>
-                  <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">{service.title}</h3>
+                  <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
+                    {service.title}
+                    {service.titleNote && (
+                      <span className="font-sans text-base font-normal tracking-normal text-muted"> ({service.titleNote})</span>
+                    )}
+                  </h3>
                   <p className="mt-3 leading-relaxed text-muted">{service.description}</p>
                   {service.deliverables.length > 0 && (
                     <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">

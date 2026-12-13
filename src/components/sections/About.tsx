@@ -1,5 +1,4 @@
-import { Github, Linkedin } from 'lucide-react';
-import { techStack } from '@/lib/content';
+import { GithubLogo, LinkedinLogo } from '@phosphor-icons/react/ssr';
 import { SITE } from '@/lib/site';
 import { LogoMark } from '@/components/brand/Logo';
 import { Reveal } from '@/components/ui/Reveal';
@@ -8,8 +7,8 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 
 const PRINCIPLES = [
   {
-    title: 'Solid foundations',
-    description: 'Modern, typed, well-structured code on a proven stack, so your product is easy to grow and maintain.',
+    title: 'Built to last',
+    description: 'Built properly from day one, so it keeps working and is easy to add to as your business grows.',
   },
   {
     title: 'Plain-language communication',
@@ -34,7 +33,7 @@ export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
       <div className="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
           <SectionHeading
-            eyebrow="About the studio"
+            eyebrow="About us"
             title="Why “Make Me Online”?"
             intro={
               <>
@@ -46,9 +45,9 @@ export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
           />
           <Reveal>
             <p className="max-w-2xl leading-relaxed text-body">
-              {SITE.name} is a digital product studio based in {SITE.location}. We design and build websites, SaaS
-              platforms and AI-powered tools for businesses in India and around the world. We also build and run our
-              own product, Fast Menu, a QR digital menu platform for restaurants, cafés and hotels.
+              {SITE.name} is based in {SITE.location}. We build websites, online stores, business software and AI
+              chatbots for businesses across India and abroad. We also build and run our own product, Fast Menu, a QR
+              menu for restaurants, cafés and hotels.
             </p>
           </Reveal>
           <ul className="mt-10 space-y-6">
@@ -62,13 +61,6 @@ export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
               </Reveal>
             ))}
           </ul>
-          {techStack.length > 0 && (
-            <Reveal>
-              <p className="mt-10 max-w-2xl border-t border-line pt-6 text-sm leading-relaxed text-muted">
-                <span className="font-semibold text-ink">What we build with:</span> {techStack.join(', ')}.
-              </p>
-            </Reveal>
-          )}
         </div>
 
         <Reveal delay={0.1} className="lg:pt-24">
@@ -91,9 +83,8 @@ export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
               </div>
             </div>
             <p className="mt-6 leading-relaxed text-body">
-              A full-stack engineer with 5+ years of building production web applications: SaaS platforms, e-commerce
-              stores and AI-powered products. Akshay leads every project from the first call to launch day and
-              beyond.
+              Akshay has spent 5+ years building websites, online stores and software for businesses. He handles
+              every project personally, from the first call to launch day and after.
             </p>
             <div className="mt-6 flex gap-3">
               <a
@@ -103,7 +94,7 @@ export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
                 aria-label={`${founder.name} on LinkedIn`}
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-body transition-colors hover:border-ember hover:text-ember-strong"
               >
-                <Linkedin className="h-[18px] w-[18px]" />
+                <LinkedinLogo className="h-[18px] w-[18px]" />
               </a>
               <a
                 href={founder.github}
@@ -112,7 +103,7 @@ export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
                 aria-label={`${founder.name} on GitHub`}
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-body transition-colors hover:border-ember hover:text-ember-strong"
               >
-                <Github className="h-[18px] w-[18px]" />
+                <GithubLogo className="h-[18px] w-[18px]" />
               </a>
             </div>
           </div>

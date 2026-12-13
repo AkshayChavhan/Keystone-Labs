@@ -55,8 +55,8 @@
   --color-teal: var(--teal);
   --color-teal-soft: var(--teal-soft);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 
   --animate-spin: spin 700ms linear infinite; /* a quicker spinner makes the wait feel shorter */
 

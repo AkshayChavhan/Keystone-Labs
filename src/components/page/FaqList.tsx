@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react';
+import { Plus } from '@phosphor-icons/react/ssr';
 import type { FAQ } from '@/lib/pages';
 import { faqJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';

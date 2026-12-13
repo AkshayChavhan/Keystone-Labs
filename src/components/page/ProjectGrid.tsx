@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from '@phosphor-icons/react/ssr';
 import type { Project } from '@/lib/content';
 import { SafeImage } from '@/components/ui/SafeImage';
 

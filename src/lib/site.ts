@@ -13,11 +13,11 @@ export const SITE = {
   // NEXT_PUBLIC_SITE_URL overrides it (for a staging copy, say). Netlify keeps serving the site at its
   // own netlify.app address too; next.config.ts redirects that address here.
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://makemeonline.in').replace(/\/+$/, ''),
-  headline: 'We build the piece that holds your business together.',
+  headline: 'Run your whole business from one screen.',
   tagline:
-    'Websites, SaaS platforms and AI tools for growing businesses in India and around the world.',
+    'Websites, online stores (your own, like Flipkart, Myntra or Meesho), QR menus and simple software for local businesses. You tell us how your business works; we build it and show you how to use it.',
   description:
-    `${NAME} is a digital product studio that designs and builds business websites, custom SaaS platforms, AI integrations and e-commerce stores. Makers of Fast Menu, QR digital menus for restaurants.`,
+    `${NAME} builds websites, online stores, business software and AI chatbots for businesses in Pune, across India and abroad. Makers of Fast Menu, QR digital menus for restaurants.`,
   /** Search-result snippet for the home page (~155 characters). */
   metaDescription:
     `${NAME} designs and builds business websites, SaaS platforms, AI chatbots and e-commerce stores for businesses in Pune, across India and worldwide.`,

@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react';
+import { Check } from '@phosphor-icons/react/ssr';
 import type { ShowcaseItem } from '@/lib/pages';
 import { SafeImage } from '@/components/ui/SafeImage';
 

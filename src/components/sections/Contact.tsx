@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { CalendarDays, CircleCheck, LoaderCircle, Mail, Send } from 'lucide-react';
+import { CalendarDots, CheckCircle, CircleNotch, Envelope, PaperPlaneRight } from '@phosphor-icons/react/ssr';
 import { projectTypes, timelines } from '@/lib/content';
 import { SITE, bookingLink, whatsappLink } from '@/lib/site';
 import { Reveal } from '@/components/ui/Reveal';
@@ -86,8 +86,8 @@ export function Contact({ email = SITE.email, phoneDisplay = SITE.phoneDisplay }
         <div>
           <SectionHeading
             eyebrow="Start a project"
-            title="Tell us what you're building."
-            intro="Every project is quoted individually after a short call. Share a few details and we'll get back to you soon."
+            title="Tell us about your business."
+            intro="Tell us what you need in your own words. We'll get back to you, have a short free call, then send a written plan and a price."
           />
           <Reveal className="space-y-3">
             <ContactOption
@@ -100,13 +100,13 @@ export function Contact({ email = SITE.email, phoneDisplay = SITE.phoneDisplay }
             <ContactOption
               href={bookingLink()}
               external={Boolean(SITE.bookingUrl)}
-              icon={<CalendarDays className="h-6 w-6 text-ember-strong" />}
+              icon={<CalendarDots className="h-6 w-6 text-ember-strong" />}
               title="Book a free discovery call"
               detail="Free, no obligation"
             />
             <ContactOption
               href={`mailto:${email}`}
-              icon={<Mail className="h-6 w-6 text-teal" />}
+              icon={<Envelope className="h-6 w-6 text-teal" />}
               title="Email us"
               detail={email}
             />
@@ -179,16 +179,16 @@ export function Contact({ email = SITE.email, phoneDisplay = SITE.phoneDisplay }
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-ember-strong px-6 py-3.5 font-semibold text-on-ember transition-[translate,scale,box-shadow,opacity] duration-150 ease-out motion-safe:enabled:hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ember/25 active:scale-[0.97] disabled:opacity-70"
               >
                 {status === 'sending' ? (
-                  <LoaderCircle className="h-4 w-4 animate-spin" />
+                  <CircleNotch className="h-4 w-4 animate-spin" />
                 ) : (
-                  <Send className="h-4 w-4" />
+                  <PaperPlaneRight className="h-4 w-4" />
                 )}
                 {status === 'sending' ? 'Sending…' : 'Send inquiry'}
               </button>
               <p id="form-status" role="status" aria-live="polite" className="text-sm">
                 {status === 'sent' && (
                   <span className="inline-flex items-center gap-2 text-teal">
-                    <CircleCheck className="h-4 w-4" />
+                    <CheckCircle className="h-4 w-4" />
                     Thanks! We&apos;ll be in touch soon.
                   </span>
                 )}

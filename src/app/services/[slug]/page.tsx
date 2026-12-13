@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check } from '@phosphor-icons/react/ssr';
 import { processSteps, projects, services } from '@/lib/content';
 import { getServicePage, servicePages } from '@/lib/pages';
 import { pageMetadata, serviceJsonLd } from '@/lib/seo';

@@ -9,10 +9,10 @@ const R_KEY = 305;
 
 const STONES = [
   { from: 180, to: 145, label: ['Websites'], order: 0 },
-  { from: 143, to: 109, label: ['SaaS'], order: 1 },
+  { from: 143, to: 109, label: ['Software'], order: 1 },
   { from: 107, to: 73, label: ['Your', 'business'], order: 2, key: true },
   { from: 71, to: 37, label: ['AI'], order: 1 },
-  { from: 35, to: 0, label: ['E-commerce'], order: 0 },
+  { from: 35, to: 0, label: ['Online', 'stores'], order: 0 },
 ];
 
 function point(r: number, deg: number) {
@@ -32,7 +32,7 @@ export function HeroArch() {
       viewBox="0 0 600 345"
       className="h-auto w-full"
       role="img"
-      aria-label="An arch of stones labelled Websites, SaaS, AI and E-commerce, held together by a centre stone labelled Your business"
+      aria-label="An arch of stones labelled Websites, Software, AI and Online stores, held together by a centre stone labelled Your business"
     >
       <path
         d={`M ${CX - 330} ${CY} A 330 330 0 0 1 ${CX + 330} ${CY}`}
