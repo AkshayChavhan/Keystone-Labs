@@ -1,11 +1,16 @@
 // Copy for the landing pages built for search: one page per service, the Fast Menu product page and
 // the Pune page. Each page targets the searches people actually type ("website developer Pune",
 // "QR menu for restaurants", ...) and answers their questions in an FAQ.
-// House rules: no prices, no invented clients or numbers, no promises the studio hasn't made.
-// One exception: the Instagram sellers page publishes fixed package prices, because that offer is a
-// fixed-price product. Change those prices in `sellersPage` below.
+// House rules: no invented clients or numbers, no promises the studio hasn't made, and plain words
+// a shop owner understands (spell out an acronym, or put it in brackets after the plain name).
+// Prices appear only for the fixed-price offers: Fast Menu plans and the Instagram sellers packages.
+// Change them in `fastMenuPage.plans` and `sellersPage` below; the home page reads them from there.
 
 import { SITE } from './site';
+
+/** Starting price of the simple site for salons, clinics, coaches and photographers. Quoted on the
+ * business websites page, the Instagram sellers page and the home page. */
+export const SIMPLE_SITE_PRICE = '₹9,000';
 
 export interface FAQ {
   q: string;
@@ -53,12 +58,12 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: 'Built for speed',
-        description: 'Modern Next.js builds that load quickly, which both visitors and Google reward.',
+        description: 'Pages that open quickly, even on slow mobile data. Visitors stay longer, and Google notices.',
       },
       {
-        title: 'Search foundations',
+        title: 'Set up for Google',
         description:
-          'Page titles, descriptions, structured data and a sitemap, plus Google Search Console set up, so search engines understand what you offer.',
+          'Clear page titles and descriptions, a list of your pages for Google, and Google Search Console connected, so Google understands what you offer.',
       },
       {
         title: 'Enquiries that reach you',
@@ -81,11 +86,11 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'How much does a business website cost?',
-        a: 'Every project is quoted after we understand what you need, so you only pay for what your business will use. Share a few details through the contact form or WhatsApp and we will send a quote.',
+        a: `A simple website for a salon, clinic, coach or photographer, with a WhatsApp button and an enquiry form, starts from ${SIMPLE_SITE_PRICE}. Bigger sites are quoted after a short call, so you only pay for what your business will use. Share a few details through the contact form or WhatsApp and we will send a quote.`,
       },
       {
         q: 'Will my website show up on Google?',
-        a: 'Every site is built with search in mind: fast pages, proper titles and descriptions, structured data and a sitemap, and we help you set up Google Search Console and your Google Business Profile. Rankings also depend on competition and on content over time, so we will tell you honestly what to expect.',
+        a: 'Every site is built with Google in mind: fast pages, clear titles and descriptions, and a list of your pages that Google can read. We also help you set up Google Search Console and your Google Business Profile, so you show on Google Maps. How high you rank also depends on competition and time, so we will tell you honestly what to expect.',
       },
       {
         q: 'Can I update the website myself?',
@@ -93,7 +98,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Do you redesign existing websites?',
-        a: 'Yes. We can rebuild a slow or outdated site on a modern stack, redirect old pages properly so you keep your existing Google traffic, and improve how it looks and converts.',
+        a: 'Yes. We can rebuild a slow or outdated site so it is fast and looks right on phones, and point your old page addresses to the new ones so you keep the visitors Google already sends you.',
       },
       {
         q: 'Do you work with businesses outside Pune?',
@@ -105,13 +110,13 @@ export const servicePages: ServicePage[] = [
     slug: 'saas-development',
     metaTitle: 'SaaS & Custom Web App Development Company',
     metaDescription:
-      'We design and build SaaS platforms, dashboards and custom web apps end to end: multi-tenant architecture, logins and roles, payments and admin panels.',
-    eyebrow: 'SaaS & web apps',
-    h1: 'SaaS & custom web app development, from idea to launch',
+      'Custom software, SaaS platforms, dashboards and web apps built end to end: staff logins, payments, admin panels and reports, shaped around how you work.',
+    eyebrow: 'Software for your business',
+    h1: 'Custom software & web apps for your business, from idea to launch',
     intro:
-      'Have a product idea, or a process that has outgrown spreadsheets? We design and build SaaS platforms, customer portals, dashboards and internal tools end to end: the data model, sign-in and roles, payments, admin panels and deployment. We also run our own SaaS, Fast Menu, so we know what it takes after launch.',
+      'Has your business outgrown spreadsheets, paper registers or WhatsApp groups? We build software around how you already work: bookings, billing, staff and stock, a portal for your customers, or a dashboard that shows how the business is doing. Have an idea for an app people pay for monthly (often called SaaS)? We build that too, from the first version to launch. We run our own, Fast Menu, so we know what it takes after launch.',
     idealFor: [
-      'Founders building a first version (MVP)',
+      'Founders building the first version of their app (MVP)',
       'Businesses replacing spreadsheets and manual work',
       'Agencies that need a development partner',
       'Teams adding a customer portal or dashboard',
@@ -122,8 +127,8 @@ export const servicePages: ServicePage[] = [
         description: 'We help decide what to build first, so the first version is useful, affordable and quick to launch.',
       },
       {
-        title: 'Multi-tenant architecture',
-        description: "One platform serving many customers, with each customer's data kept separate and secure.",
+        title: 'Many customers, one system',
+        description: "One system serving many customers or branches, with each one's data kept separate and private.",
       },
       {
         title: 'Sign-in, roles and permissions',
@@ -131,21 +136,21 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: 'Payments and subscriptions',
-        description: 'Razorpay and Stripe for one-time payments, subscriptions and invoices.',
+        description: 'One-time payments, monthly subscriptions and invoices, by UPI, card or net banking (Razorpay and Stripe).',
       },
       {
         title: 'Admin dashboards and analytics',
         description: 'The tools to run the business: users, orders, content and reports in one place.',
       },
       {
-        title: 'Integrations and APIs',
-        description: 'WhatsApp, SMS, email, CRMs and your existing systems, connected through APIs and webhooks.',
+        title: 'Connected to your other tools',
+        description: 'WhatsApp, SMS, email and the software you already use, linked so information moves on its own.',
       },
     ],
     projectIds: ['fast-menu', 'msg2ai', 'wa-campaigns', 'ai-ambassador'],
     faqs: [
       {
-        q: 'Can you build an MVP first and grow it later?',
+        q: 'Can you build a small first version and grow it later?',
         a: 'Yes, and we usually recommend it. We plan the first version around what your users need most, on a foundation that can grow into the full product.',
       },
       {
@@ -154,11 +159,11 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Can you take over an existing app?',
-        a: 'Often, yes. We start with a code review to understand the current state, then propose fixes, improvements or a rebuild where it makes sense.',
+        a: 'Often, yes. We first look through the existing app and its code, then suggest fixes, improvements or a rebuild where it makes sense.',
       },
       {
         q: 'How do you keep customer data secure?',
-        a: "Each customer's data is isolated, access is controlled by role, and we follow standard practices such as encrypted connections, secure sign-in and regular dependency updates. Fast Menu, for example, uses Postgres row-level security to keep every restaurant's data separate.",
+        a: "Each customer's data is kept separate, each person sees only what their role allows, and we follow standard practice: encrypted connections, secure logins and regular updates. In Fast Menu, for example, no restaurant can see another restaurant's menu, orders or sales.",
       },
       {
         q: 'Do you support the product after launch?',
@@ -170,14 +175,14 @@ export const servicePages: ServicePage[] = [
     slug: 'ai-integration',
     metaTitle: 'AI Chatbot & AI Integration Services',
     metaDescription:
-      'AI assistants on WhatsApp and your website, search over your documents (RAG) and automation with OpenAI, Claude, Gemini and Groq, built to be accurate and affordable.',
+      'AI chatbots that answer your customers on WhatsApp and your website from your own information, plus automation for repetitive work. Accurate and affordable.',
     eyebrow: 'AI integration',
     h1: 'AI chatbots & AI integration that actually help your business',
     intro:
-      'AI is useful when it saves time or answers customers faster. We add AI to products and businesses: assistants that answer questions on WhatsApp or your website, search over your own documents, content generation and workflow automation, using OpenAI, Claude, Gemini and Groq while keeping running costs under control.',
+      'AI is useful when it saves you time or answers customers faster. We build assistants that reply to customers on WhatsApp or your website from your own prices, policies and information, and we automate repetitive work such as summaries and draft replies. We pick the AI service that suits each job (OpenAI, Claude, Gemini or Groq) and keep the monthly running cost low.',
     idealFor: [
       'Businesses answering the same customer questions every day',
-      'SaaS products adding AI features',
+      'Apps and software adding AI features',
       'Teams with large document libraries or knowledge bases',
       'Hospitality and service businesses that want replies around the clock',
     ],
@@ -187,16 +192,16 @@ export const servicePages: ServicePage[] = [
         description: 'Answer customer questions on WhatsApp, SMS or your website, with a clean handover to a person when needed.',
       },
       {
-        title: 'Search over your documents (RAG)',
+        title: 'Answers from your own information',
         description: 'Customers or staff ask questions and get answers drawn from your own manuals, policies and data.',
       },
       {
-        title: 'The right model for each job',
-        description: 'OpenAI, Claude, Gemini and Groq used where each works best, with a fallback if one is unavailable.',
+        title: 'The right AI for each job',
+        description: 'OpenAI, Claude, Gemini or Groq, each used where it works best, with a backup if one stops working.',
       },
       {
         title: 'Predictable running costs',
-        description: 'Prompt design, caching and model choice that keep monthly AI bills under control.',
+        description: 'Set up to use as little paid AI as possible, so the monthly bill stays small and predictable.',
       },
       {
         title: 'Automation',
@@ -210,24 +215,24 @@ export const servicePages: ServicePage[] = [
     projectIds: ['msg2ai', 'ai-ambassador', 'ai2story'],
     faqs: [
       {
-        q: 'Which AI models do you work with?',
+        q: 'Which AI services do you work with?',
         a: 'OpenAI (GPT), Anthropic Claude, Google Gemini and Groq. We often combine them, choosing per task for quality, speed and cost.',
       },
       {
         q: 'Can an AI chatbot reply to customers on WhatsApp?',
-        a: 'Yes. We connect assistants to WhatsApp through the official WhatsApp Business API (for example via Twilio), so customers can chat where they already are.',
+        a: "Yes. We connect the assistant to WhatsApp's official service for businesses, so customers can chat where they already are.",
       },
       {
         q: 'Will the chatbot make things up?',
-        a: 'We reduce that risk by grounding answers in your own content (RAG), limiting what the assistant is allowed to answer, and testing it against real customer questions before launch. When it cannot answer, it hands over to your team.',
+        a: 'We reduce that risk by making it answer only from your own information, limiting what it is allowed to talk about, and testing it against real customer questions before launch. When it cannot answer, it hands over to your team.',
       },
       {
         q: 'How much does it cost to run an AI assistant?',
-        a: 'Running costs depend on how many conversations you have and which models you use. We design for low cost from the start, with caching, shorter prompts and cheaper models where they are good enough, and estimate monthly costs before you commit.',
+        a: 'It depends on how many conversations you have and which AI service it uses. We keep costs low from the start, by reusing answers, keeping questions short and using cheaper AI where it is good enough, and we estimate the monthly cost before you commit.',
       },
       {
         q: 'Can you add AI to our existing product?',
-        a: 'Yes. AI features can usually be added to an existing website or web app through APIs, without rebuilding everything.',
+        a: 'Yes. AI can usually be added to an existing website or app by connecting it to an AI service, without rebuilding everything.',
       },
     ],
   },
@@ -236,14 +241,14 @@ export const servicePages: ServicePage[] = [
     metaTitle: 'E-commerce Website Development with Razorpay',
     metaDescription:
       'Custom online stores with product catalogue, cart, checkout, Razorpay and Stripe payments, order tracking and an admin panel for stock and orders.',
-    eyebrow: 'E-commerce',
+    eyebrow: 'Online stores',
     h1: 'E-commerce website development for brands that want to sell online',
     intro:
-      'Sell online from a store that fits your brand and the way you work. We build e-commerce websites with product catalogues and filters, cart and checkout, Razorpay and Stripe payments, order tracking, and an admin panel to manage products, stock, orders and customers.',
+      'Sell online from a store that fits your brand and the way you work. Customers browse your products, pay by UPI, card or net banking, and track their order. You get an admin panel to manage products, stock, orders and customers from your phone or laptop.',
     idealFor: [
       'Fashion, ethnic wear and lifestyle brands',
       'Local shops moving online',
-      'D2C brands that want more control than a marketplace gives',
+      'Brands selling directly to customers, without a marketplace in between',
       'Businesses selling in India and abroad',
     ],
     includes: [
@@ -269,7 +274,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: 'Built to be found',
-        description: 'Search-friendly product pages with clean URLs and structured data, so products can show up on Google.',
+        description: 'Every product gets its own page that Google can list in search results.',
       },
     ],
     projectIds: ['saakie', 'captain-kiddo'],
@@ -288,11 +293,11 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Can you connect shipping and courier services?',
-        a: 'Yes. Shipping and courier integrations can be included in the scope, so orders and tracking details flow automatically.',
+        a: 'Yes. We can connect a courier service, so orders reach them and tracking details reach your customer automatically.',
       },
       {
         q: 'Will my products show up on Google?',
-        a: 'We build product pages with clean URLs, titles, descriptions and structured data so search engines can understand and list them.',
+        a: 'Every product gets its own page, with a clear title and description, so Google can understand it and show it in search results.',
       },
     ],
   },
@@ -362,7 +367,7 @@ export const fastMenuPage = {
     },
     {
       q: "Is my restaurant's data private?",
-      a: "Yes. Each restaurant's data is isolated with Postgres row-level security, so no other venue can see it.",
+      a: "Yes. Your menu, orders and sales are walled off, so no other restaurant can see them.",
     },
     {
       q: 'How much does Fast Menu cost?',
@@ -580,7 +585,7 @@ export const punePage = {
   metaTitle: 'Website & App Development Company in Pune',
   metaDescription: `Pune-based studio building websites, web apps, SaaS, AI chatbots and online stores for local businesses and startups. Get a free quote from ${SITE.name}.`,
   h1: 'Website & app development in Pune',
-  intro: `${SITE.name} is a digital product studio based in Pune. We build websites, web apps, SaaS platforms, AI chatbots and online stores for Pune businesses and startups, and work with clients across India and abroad.`,
+  intro: `${SITE.name} is based in Pune. We build websites, online stores, business software and AI chatbots for Pune businesses and startups, and work with clients across India and abroad.`,
   areas: [
     'Baner',
     'Hinjewadi',
@@ -598,9 +603,9 @@ export const punePage = {
   industries: [
     { title: 'Restaurants, cafés and hotels', description: 'Websites and QR digital menus with Fast Menu.' },
     { title: 'Builders and real estate', description: 'Project sites with 3D and 360° tours that help sell flats.' },
-    { title: 'Retail and fashion', description: 'Online stores with Razorpay payments and stock management.' },
+    { title: 'Retail and fashion', description: 'Online stores with UPI and card payments, and your stock in one list.' },
     { title: 'Clinics and healthcare', description: 'Websites and booking or patient portals.' },
-    { title: 'Startups', description: 'MVPs, SaaS platforms and AI features, built to grow.' },
+    { title: 'Startups', description: 'The first version of your app, built to grow, with AI features where they help.' },
     { title: 'Education and coaching', description: 'Websites, learning platforms and enquiry handling.' },
   ],
   faqs: [
@@ -910,7 +915,7 @@ export const sellersPage = {
   ],
   extras: [
     { title: 'Monthly store care', price: '₹2,500 a month', description: 'Product uploads, sale banners, small changes and a monthly test order. Optional, cancel any time.' },
-    { title: 'Not selling products?', price: 'From ₹9,000', description: 'A simple site for salons, makeup artists, clinics, photographers and coaches, with a WhatsApp button and an enquiry form.' },
+    { title: 'Not selling products?', price: `From ${SIMPLE_SITE_PRICE}`, description: 'A simple site for salons, makeup artists, clinics, photographers and coaches, with a WhatsApp button and an enquiry form.' },
     { title: 'Outside India?', price: 'From USD 900', description: 'We build the same stores for sellers abroad. Message us for details.' },
   ],
   faqs: [
@@ -941,6 +946,96 @@ export const sellersPage = {
     {
       q: 'Will my Instagram posts show product tags?',
       a: 'We connect your store to Instagram and submit your catalogue. Meta reviews each account and decides whether to approve product tagging, so we cannot promise a date.',
+    },
+  ] satisfies FAQ[],
+};
+
+// Home page: the "What kind of business do you run?" picker and the owner FAQ. Prices come from the
+// Fast Menu plans and the sellers packages above, so the home page never shows a stale price.
+const fastMenuStarter = fastMenuPage.plans.items[0];
+const sellersStarter = sellersPage.packages[0];
+
+export interface BusinessPick {
+  /** Picks the card's icon in BusinessPicker. */
+  id: 'restaurant' | 'instagram' | 'local-service' | 'builder' | 'other';
+  who: string;
+  offer: string;
+  price: string;
+  href: string;
+  cta: string;
+}
+
+export const homePage = {
+  picker: [
+    {
+      id: 'restaurant',
+      who: 'Restaurant, café or bar',
+      offer: 'A QR menu guests scan at the table. Change prices and mark dishes sold out from your phone.',
+      price: `From ${fastMenuStarter.price} ${fastMenuStarter.period}`,
+      href: '/fast-menu',
+      cta: 'See Fast Menu',
+    },
+    {
+      id: 'instagram',
+      who: 'Selling on Instagram',
+      offer: 'Your own store with checkout and payments, so orders stop living in your DMs.',
+      price: `From ${sellersStarter.price}`,
+      href: SELLERS_PATH,
+      cta: 'See store packages',
+    },
+    {
+      id: 'local-service',
+      who: 'Salon, clinic, coach or photographer',
+      offer: 'A simple website with a WhatsApp button and an enquiry form, so new customers can reach you.',
+      price: `From ${SIMPLE_SITE_PRICE}`,
+      href: '/services/business-websites',
+      cta: 'See business websites',
+    },
+    {
+      id: 'builder',
+      who: 'Builder or real estate',
+      offer: 'A website where buyers tour your flats in 360° and 3D before they visit the site.',
+      price: 'Priced after a free call',
+      href: '/work/built-environment',
+      cta: 'See an example',
+    },
+    {
+      id: 'other',
+      who: 'Something else',
+      offer: 'Software, an AI chatbot or an app, built around how your business already works.',
+      price: 'Priced after a free call',
+      href: '/#contact',
+      cta: 'Tell us what you need',
+    },
+  ] satisfies BusinessPick[],
+  faqs: [
+    {
+      q: 'How much does a website cost?',
+      a: `A simple website for a salon, clinic, coach or photographer starts from ${SIMPLE_SITE_PRICE}. An online store for Instagram sellers starts from ${sellersStarter.price}, and a Fast Menu QR menu from ${fastMenuStarter.price} ${fastMenuStarter.period}. Bigger projects, such as software for your business, are priced after a free call, so you only pay for what you will use.`,
+    },
+    {
+      q: 'How long does it take?',
+      a: 'It depends on what you need. A Starter store for Instagram sellers goes live in 7 days once we have your photos and details. For everything else we agree a timeline on the first call, before you pay anything.',
+    },
+    {
+      q: 'Can I change things on the website myself?',
+      a: 'Yes. We set it up so you can change text, photos, prices and products from your phone or laptop, and we show you how, step by step. Or send the changes to us on WhatsApp.',
+    },
+    {
+      q: 'Who owns the website?',
+      a: 'You do. Your web address (domain) and payment account are registered in your name from day one.',
+    },
+    {
+      q: 'What will I pay every month?',
+      a: 'It depends on what we build, and we show you every running cost before you start. A website has small yearly fees for its web address (domain) and hosting. An online store also has a platform fee of about ₹1,500 a month and about 2% of each online payment, paid directly to those companies, not to us.',
+    },
+    {
+      q: 'Will customers find me on Google?',
+      a: 'We build every website so Google can understand it, and we help you set up your Google Business Profile, so you show up on Google Maps when people nearby search for what you offer. How high you rank also depends on competition and time, and we will be honest about what to expect.',
+    },
+    {
+      q: 'I am not good with technology. Is that a problem?',
+      a: 'Not at all. If you can use WhatsApp, you can run your website. We set everything up, explain it in plain words, and you can message us on WhatsApp whenever you are stuck.',
     },
   ] satisfies FAQ[],
 };

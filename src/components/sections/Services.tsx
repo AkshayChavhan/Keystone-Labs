@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check } from '@phosphor-icons/react/ssr';
 import { extraServices, services, type Service } from '@/lib/content';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -21,7 +21,7 @@ export function Services({ items = services, extras = extraServices }: { items?:
         <SectionHeading
           eyebrow="What we do"
           title={headline(items.length)}
-          intro="From a five-page website to a multi-tenant platform, every project gets the same care: clean design, solid engineering and a launch you can rely on."
+          intro="From a simple five-page website to software that runs your whole business, every project gets the same care: clean design, careful building and a launch you can rely on."
         />
 
         <div className="grid gap-5 md:grid-cols-2">

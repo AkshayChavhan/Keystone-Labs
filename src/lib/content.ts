@@ -1,23 +1,23 @@
 import {
-  type LucideIcon,
-  BedDouble,
-  Boxes,
+  Bed,
+  Package,
   Briefcase,
   Globe,
   GraduationCap,
-  Languages,
-  LayoutDashboard,
-  Pencil,
+  Translate,
+  SquaresFour,
+  PencilSimple,
   Printer,
   QrCode,
   Receipt,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
+  Sparkle,
   Stethoscope,
   Users,
   Wine,
-} from 'lucide-react';
+} from '@phosphor-icons/react/ssr';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
 import type { CarouselVideo } from '@/components/ui/ImageCarousel';
 
 export interface Service {
@@ -25,7 +25,7 @@ export interface Service {
   slug: string;
   title: string;
   description: string;
-  icon: LucideIcon;
+  icon: PhosphorIcon;
   deliverables: string[];
   examples: string[];
 }
@@ -50,7 +50,7 @@ export interface Project {
 export interface Solution {
   title: string;
   description: string;
-  icon: LucideIcon;
+  icon: PhosphorIcon;
 }
 
 export interface Insight {
@@ -73,63 +73,63 @@ export const services: Service[] = [
     description:
       'Fast, polished websites that make a business look established — for restaurants, clinics, shops, builders and consultants. Built to load quickly, show up on Google and turn visitors into enquiries.',
     icon: Globe,
-    deliverables: ['Responsive design', 'SEO setup', 'WhatsApp & form leads', 'Easy content updates'],
+    deliverables: ['Looks right on every phone', 'Set up to show on Google', 'Enquiries on WhatsApp & email', 'Change text and photos yourself'],
     examples: ['BuiltEnvironment Studio'],
   },
   {
     slug: 'saas-development',
-    title: 'Custom SaaS & web apps',
+    title: 'Software to run your business',
     description:
-      'Dashboards, portals, multi-tenant platforms and internal tools, built end to end: data model, sign-in and roles, payments, admin panels and deployment.',
-    icon: LayoutDashboard,
-    deliverables: ['Multi-tenant architecture', 'Role-based access', 'Admin dashboards', 'Subscriptions & payments'],
+      'Bookings, billing, staff, stock or a portal for your customers, built around how your business already works, so the spreadsheets and paper registers can go.',
+    icon: SquaresFour,
+    deliverables: ['A login for each staff member', 'Each person sees only their screens', 'Reports on your phone', 'Online payments & subscriptions'],
     examples: ['Fast Menu', 'MSG2AI'],
   },
   {
     slug: 'ai-integration',
-    title: 'AI integration',
+    title: 'AI chatbots & automation',
     description:
-      'Useful AI inside your product: chat assistants, search over your own documents (RAG), content generation and automation — across OpenAI, Claude, Gemini and Groq.',
-    icon: Sparkles,
-    deliverables: ['AI assistants & chatbots', 'RAG knowledge systems', 'Multi-model setup', 'Token-cost optimisation'],
+      "An assistant that answers your customers on WhatsApp or your website, day and night, from your own prices, policies and information. When it can't answer, it hands over to you.",
+    icon: Sparkle,
+    deliverables: ['Replies on WhatsApp & your website', 'Answers from your own information', 'Hands over to a person', 'Low monthly running cost'],
     examples: ['MSG2AI', 'AI2Story'],
   },
   {
     slug: 'ecommerce-development',
-    title: 'E-commerce stores',
+    title: 'Online stores',
     description:
-      'Online stores with catalogue, cart and checkout, plus an admin panel to run orders, stock and customers. Razorpay and Stripe payments built in.',
+      'Your own online shop: customers pick a product and pay by UPI, card or cash on delivery, and you get the order with their address. You run products, stock and orders from your phone.',
     icon: ShoppingBag,
-    deliverables: ['Catalogue & filters', 'Razorpay / Stripe', 'Order tracking', 'Inventory admin'],
+    deliverables: ['UPI, cards & cash on delivery', 'Order tracking for buyers', 'Products & stock in one list', 'Run it from your phone'],
     examples: ['SAAKIE'],
   },
 ];
 
-export const extraServices = ['API development & integrations', 'Maintenance & support', 'Performance & SEO audits'];
+export const extraServices = ['Connect the tools you already use', 'Fixes and updates after launch', 'Speed and Google check-up'];
 
 export const processSteps = [
   {
     title: 'Discover',
-    description: 'A free call to understand your business, goals and budget. You get a clear scope and a quote.',
+    description: 'A free call about your business, what you need and your budget. Then you get a written plan and a price.',
   },
   {
     title: 'Design',
-    description: 'Wireframes and visual designs you can click through before any code is written.',
+    description: 'You see your screens and click through them before we build anything.',
   },
   {
     title: 'Build',
-    description: 'Regular updates and a live preview link, so you always know where things stand.',
+    description: 'Regular updates and a link where you can watch it come together.',
   },
   {
     title: 'Launch & support',
-    description: 'We deploy, hand over, and stay available for fixes and improvements after launch.',
+    description: 'We put it live, show you how to use it, and stay on hand for changes after launch.',
   },
 ];
 
 export interface Feature {
   title: string;
   description: string;
-  icon: LucideIcon;
+  icon: PhosphorIcon;
 }
 
 export const fastMenuFeatures: Feature[] = [
@@ -141,12 +141,12 @@ export const fastMenuFeatures: Feature[] = [
   {
     title: 'Photos, allergens & diet filters',
     description: 'Dish photos, allergen badges and veg / vegan / gluten-free filters.',
-    icon: Sparkles,
+    icon: Sparkle,
   },
   {
     title: 'Edit from your phone',
     description: 'Change a price or mark a dish sold out in seconds. The menu updates live.',
-    icon: Pencil,
+    icon: PencilSimple,
   },
   {
     title: 'Pairings & add-ons',
@@ -161,11 +161,11 @@ export const fastMenuFeatures: Feature[] = [
   {
     title: 'Multi-language menus',
     description: 'Serve tourists and locals alike with menus in several languages.',
-    icon: Languages,
+    icon: Translate,
   },
   {
-    title: 'Private by design',
-    description: "Each restaurant's data is isolated with Postgres row-level security.",
+    title: 'Your data stays private',
+    description: 'Your menu, orders and sales are yours. No other restaurant can see them.',
     icon: ShieldCheck,
   },
 ];
@@ -190,15 +190,15 @@ export const projects: Project[] = [
   {
     id: 'fast-menu',
     name: 'Fast Menu',
-    subtitle: 'QR digital menus for hospitality',
-    category: 'SaaS · Our product',
-    summary: 'Mobile-first QR menus that hotels, restaurants, cafés and bars can update live from a phone.',
+    subtitle: 'QR menus for restaurants',
+    category: 'Restaurants & cafés',
+    summary: 'QR menus that hotels, restaurants, cafés and bars change from a phone, with no reprints.',
     description:
       "Multi-tenant SaaS platform for hotels, restaurants, cafés and bars to run mobile-first QR digital menus. Guests scan at the table to see photos, allergen badges, dietary filters and upsell pairings; owners manage categories, dishes and prices from a dashboard and can mark a dish sold out instantly from their phone. Includes a QR studio for printable table tents, sticker sheets and window decals, multi-language menus, and Postgres row-level security isolating every restaurant's data.",
     metrics: [
       { label: 'Menus', value: 'QR-based' },
       { label: 'Dashboard', value: 'Live updates' },
-      { label: 'Security', value: 'Postgres RLS' },
+      { label: 'Privacy', value: 'Walled off per venue' },
     ],
     tech: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Zod'],
     cover: '/images/fast-menu1.png',
@@ -207,40 +207,17 @@ export const projects: Project[] = [
     ownProduct: true,
   },
   {
-    id: 'msg2ai',
-    name: 'MSG2AI',
-    subtitle: 'AI-powered messaging platform',
-    category: 'SaaS · AI',
-    summary: 'SMS and WhatsApp at scale, with AI assistants, broadcast campaigns and live analytics.',
-    description:
-      'SaaS platform for businesses to send SMS and WhatsApp messages at scale with AI-powered assistants. Features broadcast campaigns, multi-LLM support (OpenAI, Gemini, Groq, Claude), real-time analytics, sentiment analysis and role-based access control.',
-    metrics: [
-      { label: 'Messaging', value: 'SMS & WhatsApp' },
-      { label: 'AI models', value: '5+ LLMs' },
-      { label: 'Platform', value: 'Multi-tenant' },
-    ],
-    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Node.js', 'MongoDB', 'Prisma', 'Twilio'],
-    cover: '/images/msg2ai-dashboard.png',
-    images: [
-      '/images/msg2ai-dashboard.png',
-      '/images/msg2ai-broadcast-messages.png',
-      '/images/msg2ai-messaging-logs.png',
-      '/images/msg2ai-simulator.png',
-    ],
-    link: 'https://dev.msg2ai.xyz/',
-  },
-  {
     id: 'saakie',
     name: 'SAAKIE',
-    subtitle: 'Premium e-commerce for ethnic wear',
-    category: 'E-commerce',
-    summary: 'A full online store for sarees and ethnic wear, with dual payment gateways and a live admin.',
+    subtitle: 'Online saree store',
+    category: 'Online store',
+    summary: 'An online store for sarees and ethnic wear: customers pay by UPI or card, and the owner runs orders and stock from one screen.',
     description:
       'Full-stack e-commerce platform for premium Indian sarees and ethnic wear. Advanced product catalogue with filtering, dual payment gateways (Stripe and Razorpay), an admin dashboard with real-time analytics and inventory management, role-based sign-in, Cloudinary image optimisation, wishlist, reviews and ratings, order tracking and an Instagram feed.',
     metrics: [
       { label: 'Admin', value: 'Full dashboard' },
       { label: 'Payments', value: 'Stripe + Razorpay' },
-      { label: 'Auth', value: 'Role-based' },
+      { label: 'Logins', value: 'Staff & customers' },
     ],
     tech: ['Next.js 14', 'TypeScript', 'MongoDB', 'Prisma', 'Clerk', 'Stripe', 'Cloudinary'],
     cover: ['/images/saakie1.png', '/images/saakie3.png', '/images/saakie6.png'],
@@ -260,11 +237,34 @@ export const projects: Project[] = [
     link: 'https://saakiebyknk.in',
   },
   {
+    id: 'built-environment',
+    name: 'BuiltEnvironment Studio',
+    subtitle: 'Websites for builders',
+    category: 'Builders & real estate',
+    summary: 'A website for builders where buyers tour a flat in 360°, turn a 3D tower around and try finishes before they visit.',
+    description:
+      'Marketing and demo site for a web agency serving architects, civil engineers, builders and interior designers. The headline feature is an interactive 3D flat and society showcase with three browser-native tiers: 360° room-to-room tours, an orbitable 3D tower with a live finish configurator, and a photoreal LiDAR show-flat walkthrough with an AR model view.',
+    metrics: [
+      { label: 'Showcase', value: '3D tower + AR' },
+      { label: 'Tours', value: '360° walkthroughs' },
+      { label: 'Show flat', value: 'Photoreal walkthrough' },
+    ],
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'React Three Fiber', 'Three.js', 'Framer Motion'],
+    cover: '/images/built-environment1.png',
+    images: [
+      '/images/built-environment1.png',
+      '/images/built-environment2.png',
+      '/images/built-environment3.png',
+      '/images/built-environment5.png',
+    ],
+    link: 'https://built-env.vercel.app/',
+  },
+  {
     id: 'ai-ambassador',
     name: 'AI Ambassador',
-    subtitle: 'AI guest assistants for hospitality',
-    category: 'SaaS · AI',
-    summary: 'AI assistants that answer guests 24/7 and automate check-ins for hotels, rentals and venues.',
+    subtitle: 'AI assistant for hotels and venues',
+    category: 'Hotels & venues · AI',
+    summary: 'An assistant that answers guests on WhatsApp day and night and handles check-ins for hotels, rentals and venues.',
     description:
       'AI-powered platform for hotels, vacation rentals, event venues and nonprofits. Each sector gets its own assistant that answers guest and attendee questions around the clock on WhatsApp, automates check-ins and workflows, and coordinates vendors and tasks. It also offers dynamic pricing and demand forecasting, a unified analytics dashboard, GDPR-ready security, role-based access for multiple businesses, and integrations with PMS, booking engines, ticketing tools, CRMs and donation platforms.',
     metrics: [
@@ -285,15 +285,15 @@ export const projects: Project[] = [
   {
     id: 'wa-campaigns',
     name: 'WhatsApp Campaigns',
-    subtitle: 'WhatsApp marketing at scale',
-    category: 'SaaS · Messaging',
-    summary: 'A multi-tenant platform for sending, managing and tracking WhatsApp marketing campaigns.',
+    subtitle: 'WhatsApp marketing tool',
+    category: 'WhatsApp marketing',
+    summary: 'Send offers to your customers on WhatsApp, answer replies from one shared inbox, and track the results.',
     description:
       'Multi-tenant SaaS for creating and running WhatsApp marketing campaigns at scale on the Twilio WhatsApp Business API. Businesses send bulk messages built from 500+ ready-made templates, handle replies in a shared inbox, embed chat widgets on their websites, and connect other systems through API keys and webhooks. Includes team and user access management, billing and an activity log for auditing. New workspaces start on a shared sender with free messages, then connect their own branded WhatsApp number.',
     metrics: [
       { label: 'Templates', value: '500+' },
-      { label: 'Messaging', value: 'Twilio WhatsApp' },
-      { label: 'Platform', value: 'Multi-tenant' },
+      { label: 'Messaging', value: 'Official WhatsApp' },
+      { label: 'Built for', value: 'Many businesses' },
     ],
     tech: ['Next.js', 'Twilio', 'WhatsApp Business API', 'Webhooks'],
     cover: '/images/wa-campaigns-1.webp',
@@ -306,40 +306,64 @@ export const projects: Project[] = [
     link: 'https://www.wa-campaigns.com/',
   },
   {
-    id: 'built-environment',
-    name: 'BuiltEnvironment Studio',
-    subtitle: 'Web & 3D for real estate',
-    category: 'Website · 3D',
-    summary: 'A marketing site for builders with 360° tours, a configurable 3D tower and AR walkthroughs.',
+    id: 'msg2ai',
+    name: 'MSG2AI',
+    subtitle: 'WhatsApp and SMS with an AI assistant',
+    category: 'Business messaging · AI',
+    summary: 'Message many customers at once on WhatsApp and SMS, with an AI assistant that replies and reports that show what worked.',
     description:
-      'Marketing and demo site for a web agency serving architects, civil engineers, builders and interior designers. The headline feature is an interactive 3D flat and society showcase with three browser-native tiers: 360° room-to-room tours, an orbitable 3D tower with a live finish configurator, and a photoreal LiDAR show-flat walkthrough with an AR model view.',
+      'SaaS platform for businesses to send SMS and WhatsApp messages at scale with AI-powered assistants. Features broadcast campaigns, multi-LLM support (OpenAI, Gemini, Groq, Claude), real-time analytics, sentiment analysis and role-based access control.',
     metrics: [
-      { label: 'Showcase', value: '3D tower + AR' },
-      { label: 'Tours', value: '360° walkthroughs' },
-      { label: 'Tech', value: 'Gaussian splats' },
+      { label: 'Messaging', value: 'SMS & WhatsApp' },
+      { label: 'AI', value: '5+ AI services' },
+      { label: 'Built for', value: 'Many businesses' },
     ],
-    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'React Three Fiber', 'Three.js', 'Framer Motion'],
-    cover: '/images/built-environment1.png',
+    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Node.js', 'MongoDB', 'Prisma', 'Twilio'],
+    cover: '/images/msg2ai-dashboard.png',
     images: [
-      '/images/built-environment1.png',
-      '/images/built-environment2.png',
-      '/images/built-environment3.png',
-      '/images/built-environment5.png',
+      '/images/msg2ai-dashboard.png',
+      '/images/msg2ai-broadcast-messages.png',
+      '/images/msg2ai-messaging-logs.png',
+      '/images/msg2ai-simulator.png',
     ],
-    link: 'https://built-env.vercel.app/',
+    link: 'https://dev.msg2ai.xyz/',
+  },
+  {
+    id: 'captain-kiddo',
+    name: 'Captain Kiddo',
+    subtitle: 'Early-learning app for ages 3–6',
+    category: 'Learning app',
+    summary: 'A playful learning app for small children, with tracing practice, songs and a progress page for parents.',
+    description:
+      'Gamified, audio-first Progressive Web App that teaches children aged 3–6 numbers, alphabets, colours, animals, shapes and more. Each module has three difficulty tiers with tap-to-speak audio, animations and celebrations. Includes finger-tracing handwriting practice, sing-along songs with synced lyrics, lullabies with a sleep timer, and bedtime stories. A PIN-protected parent dashboard tracks progress and daily goals, and a Razorpay flow unlocks paid modules. Installable and offline-ready.',
+    metrics: [
+      { label: 'Audience', value: 'Ages 3–6' },
+      { label: 'Payments', value: 'Razorpay' },
+      { label: 'App', value: 'Installs from the browser' },
+    ],
+    tech: ['Next.js 14', 'React 18', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Zustand', 'MongoDB', 'Razorpay'],
+    cover: ['/images/captain-kiddo-1.png', '/images/captain-kiddo-2.png', '/images/captain-kiddo-3.png'],
+    images: [
+      '/images/captain-kiddo-1.png',
+      '/images/captain-kiddo-2.png',
+      '/images/captain-kiddo-3.png',
+      '/images/captain-kiddo-4.png',
+      '/images/captain-kiddo-5.png',
+      '/images/captain-kiddo-6.png',
+    ],
   },
   {
     id: 'ai2story',
     name: 'AI2Story',
-    subtitle: 'AI video story generator',
-    category: 'AI',
-    summary: 'Turns a text prompt into a narrated short video, with AI scenes, images and voiceover.',
+    subtitle: 'Turns a story idea into a video',
+    category: 'AI video',
+    summary: 'Type a story idea and get a short narrated video, with pictures and a voiceover made by AI.',
     description:
       'Open-source platform that turns text prompts into polished short video stories. It generates structured scenes with AI, creates images, produces natural voiceovers with text-to-speech, and composes the final video with Ken Burns effects and crossfade transitions — all on free APIs.',
     metrics: [
       { label: 'AI', value: 'Gemini + TTS' },
       { label: 'Video', value: 'Auto-composed' },
-      { label: 'Cost', value: '100% free APIs' },
+      { label: 'Running cost', value: 'Free tools only' },
     ],
     tech: ['Next.js 16', 'React 19', 'TypeScript', 'MongoDB', 'Prisma', 'Zustand', 'FFmpeg'],
     cover: '/images/ai2story_main.png',
@@ -356,35 +380,11 @@ export const projects: Project[] = [
     link: 'https://ai2story.vercel.app/',
   },
   {
-    id: 'captain-kiddo',
-    name: 'Captain Kiddo',
-    subtitle: 'Early-learning app for ages 3–6',
-    category: 'App · EdTech',
-    summary: 'A gamified, audio-first learning app with tracing practice, songs and a parent dashboard.',
-    description:
-      'Gamified, audio-first Progressive Web App that teaches children aged 3–6 numbers, alphabets, colours, animals, shapes and more. Each module has three difficulty tiers with tap-to-speak audio, animations and celebrations. Includes finger-tracing handwriting practice, sing-along songs with synced lyrics, lullabies with a sleep timer, and bedtime stories. A PIN-protected parent dashboard tracks progress and daily goals, and a Razorpay flow unlocks paid modules. Installable and offline-ready.',
-    metrics: [
-      { label: 'Audience', value: 'Ages 3–6' },
-      { label: 'Payments', value: 'Razorpay' },
-      { label: 'App', value: 'Installable PWA' },
-    ],
-    tech: ['Next.js 14', 'React 18', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Zustand', 'MongoDB', 'Razorpay'],
-    cover: ['/images/captain-kiddo-1.png', '/images/captain-kiddo-2.png', '/images/captain-kiddo-3.png'],
-    images: [
-      '/images/captain-kiddo-1.png',
-      '/images/captain-kiddo-2.png',
-      '/images/captain-kiddo-3.png',
-      '/images/captain-kiddo-4.png',
-      '/images/captain-kiddo-5.png',
-      '/images/captain-kiddo-6.png',
-    ],
-  },
-  {
     id: 'excellidraw',
     name: 'Excellidraw',
-    subtitle: 'Real-time collaborative whiteboard',
-    category: 'Web app · Real-time',
-    summary: 'An Excalidraw-style drawing board with live multi-user editing and AI features.',
+    subtitle: 'Shared online whiteboard',
+    category: 'Online whiteboard',
+    summary: 'A drawing board several people can use at the same time, with AI help built in.',
     description:
       'Collaborative drawing application with sign-in, real-time multi-user collaboration and AI-powered features, built for a smooth, fast drawing experience in the browser.',
     metrics: [
@@ -408,7 +408,7 @@ export const projects: Project[] = [
     id: 'buddies',
     name: 'Buddies',
     subtitle: 'Group trip planner',
-    category: 'Web app',
+    category: 'Travel app',
     summary: 'Plan trips with friends: shared itineraries, invitations and fair bill-splitting.',
     description:
       'A trip planner built around group travel. Smart trip grouping (past, active, upcoming and drafts, with a countdown to the next trip), email invitations, automatic place insights, a day-by-day itinerary timeline, and a bill-splitting algorithm that settles shared expenses in the fewest payments. Multi-language with dark mode throughout.',
@@ -426,43 +426,43 @@ export const projects: Project[] = [
 
 export const solutions: Solution[] = [
   {
-    title: 'CRM systems',
-    description: 'Leads, contacts and pipelines shaped around how your team actually sells.',
+    title: 'Leads and follow-ups (CRM)',
+    description: 'Every enquiry, call and follow-up in one place, set up the way your team sells.',
     icon: Users,
   },
   {
-    title: 'E-commerce platforms',
-    description: 'Catalogue, cart, payments and an admin panel, ready to sell at scale.',
+    title: 'Selling online',
+    description: 'Products, cart, payments and an admin panel, ready for lots of orders.',
     icon: ShoppingBag,
   },
   {
-    title: 'ERP systems',
-    description: 'Inventory, invoicing, purchase orders and reports in one place.',
-    icon: Boxes,
+    title: 'Stock, billing & purchases (ERP)',
+    description: 'Stock, invoices, purchase orders and reports in one place.',
+    icon: Package,
   },
   {
-    title: 'Job portals',
-    description: 'Listings, applicant tracking, profiles and search for employers and candidates.',
+    title: 'Job boards',
+    description: 'Post jobs, collect applications and shortlist candidates in one place.',
     icon: Briefcase,
   },
   {
-    title: 'Learning management',
-    description: 'Courses, lessons, quizzes and progress tracking for schools and trainers.',
+    title: 'Online courses',
+    description: 'Lessons, tests and progress tracking for schools, coaching centres and trainers.',
     icon: GraduationCap,
   },
   {
-    title: 'Hotel management',
-    description: 'Bookings, room availability, check-in / check-out and billing.',
-    icon: BedDouble,
+    title: 'Hotel bookings',
+    description: 'Bookings, free rooms, check-in and check-out, and the final bill.',
+    icon: Bed,
   },
   {
-    title: 'Hospital management',
-    description: 'Patients, appointments, doctors and records with secure role-based access.',
+    title: 'Clinics & hospitals',
+    description: 'Patients, appointments, doctors and records, with each staff member seeing only what they should.',
     icon: Stethoscope,
   },
   {
     title: 'Billing & invoicing',
-    description: 'Invoices, payments, taxes and reminders on an automated workflow.',
+    description: 'Invoices with taxes, payment reminders and records, sent automatically.',
     icon: Receipt,
   },
 ];
@@ -490,31 +490,12 @@ export const insights: Insight[] = [
   },
 ];
 
-export const techStack = [
-  'Next.js',
-  'React',
-  'TypeScript',
-  'Node.js',
-  'PostgreSQL',
-  'MongoDB',
-  'Supabase',
-  'Prisma',
-  'Tailwind CSS',
-  'Razorpay',
-  'Stripe',
-  'OpenAI',
-  'Claude',
-  'Gemini',
-  'Twilio',
-  'Three.js',
-];
-
 export const projectTypes = [
-  'Business website',
-  'SaaS / web app',
-  'AI integration',
-  'E-commerce store',
+  'Website for my business',
+  'Online store',
   'Fast Menu for my restaurant',
+  'Software for my business',
+  'AI chatbot',
   'Something else',
 ];
 

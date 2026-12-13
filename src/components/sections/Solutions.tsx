@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from '@phosphor-icons/react/ssr';
 import { solutions, type Solution } from '@/lib/content';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -24,9 +24,9 @@ export function Solutions({ items = solutions }: { items?: Solution[] } = {}) {
     <section id="solutions" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Solutions we build"
+          eyebrow="Software we build"
           title="Recognise your business here?"
-          intro="These are systems we design and build to fit how you already work, not off-the-shelf templates."
+          intro="We build these around how you already work, instead of making you fit a ready-made template."
         />
         <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {items.map((solution, i) => {

@@ -12,11 +12,11 @@ export const SITE = {
   // No domain yet. Once one is bought, set NEXT_PUBLIC_SITE_URL in Netlify (and make the domain primary
   // there, so the netlify.app address redirects to it).
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://keystone-lab.netlify.app').replace(/\/+$/, ''),
-  headline: 'We build the piece that holds your business together.',
+  headline: 'We get your business online, so customers can find you and buy from you.',
   tagline:
-    'Websites, SaaS platforms and AI tools for ambitious businesses — in India and around the world.',
+    'Websites, online stores, QR menus and simple software for local businesses. You tell us how your business works; we build it and show you how to use it.',
   description:
-    `${NAME} is a digital product studio that designs and builds business websites, custom SaaS platforms, AI integrations and e-commerce stores. Makers of Fast Menu, QR digital menus for restaurants.`,
+    `${NAME} builds websites, online stores, business software and AI chatbots for businesses in Pune, across India and abroad. Makers of Fast Menu, QR digital menus for restaurants.`,
   /** Search-result snippet for the home page (~155 characters). */
   metaDescription:
     `${NAME} designs and builds business websites, SaaS platforms, AI chatbots and e-commerce stores for businesses in Pune, across India and worldwide.`,

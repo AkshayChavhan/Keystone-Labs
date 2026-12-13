@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowRight } from '@phosphor-icons/react/ssr';
 import { projects } from '@/lib/content';
 import { SITE, whatsappLink } from '@/lib/site';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -6,9 +6,9 @@ import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { HeroArch } from './HeroArch';
 
 const STATS = [
-  { value: String(projects.length), label: projects.length === 1 ? 'Product built' : 'Products built' },
-  { value: '5+ yrs', label: 'Shipping production software' },
-  { value: 'IN + Global', label: 'Remote-friendly studio' },
+  { value: String(projects.length), label: projects.length === 1 ? 'Project built' : 'Projects built' },
+  { value: '5+ yrs', label: 'Building websites and apps' },
+  { value: 'Pune', label: 'Clients across India and abroad' },
 ];
 
 export function Hero() {
@@ -25,11 +25,11 @@ export function Hero() {
         <div>
           <p className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-card/70 px-3.5 py-1.5 text-xs font-medium text-body backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden="true" />
-            Digital product studio · {SITE.location}
+            Websites &amp; software · {SITE.location}
           </p>
 
-          <h1 className="font-display text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.025em] text-ink sm:text-6xl lg:text-[4.1rem]">
-            We build the piece that <span className="text-ember">holds</span> your business together.
+          <h1 className="font-display text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[3.4rem] lg:text-[3.5rem]">
+            We get your business <span className="text-ember">online</span>, so customers can find you and buy from you.
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{SITE.tagline}</p>
@@ -44,13 +44,14 @@ export function Hero() {
               Chat on WhatsApp
             </ButtonLink>
             <a
-              href="/fast-menu"
+              href="#for-you"
               className="inline-flex items-center justify-center gap-1 px-2 py-2 text-sm font-medium text-body underline-offset-4 hover:text-ink hover:underline"
             >
-              or see Fast Menu
-              <ArrowUpRight className="h-4 w-4" />
+              or find your business
+              <ArrowDown className="h-4 w-4" />
             </a>
           </div>
+          <p className="mt-4 text-sm text-muted">Free first call · No obligation · Quick replies on WhatsApp</p>
 
           <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6">
             {STATS.map((stat) => (
