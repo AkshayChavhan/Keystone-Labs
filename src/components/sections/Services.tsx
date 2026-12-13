@@ -21,7 +21,7 @@ export function Services({ items = services, extras = extraServices }: { items?:
         <SectionHeading
           eyebrow="What we do"
           title={headline(items.length)}
-          intro="From a five-page website to a multi-tenant platform, every project gets the same care: clean design, solid engineering and a launch you can rely on."
+          intro="From a five-page website to a multi-tenant platform. You get a clear scope and a quote before any work starts, and we stay available after launch."
         />
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -31,9 +31,7 @@ export function Services({ items = services, extras = extraServices }: { items?:
               <Reveal key={service.title} delay={i * 0.06}>
                 <article className="group flex h-full flex-col rounded-3xl border border-line bg-card p-7 transition-[translate,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:border-ember/40 hover:shadow-xl hover:shadow-ember/5 sm:p-8">
                   <div className="mb-6 flex items-center justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ember-soft text-ember-strong">
-                      <Icon className="h-6 w-6" />
-                    </span>
+                    <Icon className="h-7 w-7 text-ember-strong" strokeWidth={1.75} />
                     <span className="font-display text-sm font-medium text-muted">{String(i + 1).padStart(2, '0')}</span>
                   </div>
                   <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">{service.title}</h3>

@@ -4,7 +4,6 @@ import { insights, type Insight } from '@/lib/content';
 import { SITE } from '@/lib/site';
 import { LogoMark } from '@/components/brand/Logo';
 import { Reveal } from '@/components/ui/Reveal';
-import { SectionHeading } from '@/components/ui/SectionHeading';
 
 const dateFormat = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
@@ -24,11 +23,23 @@ export function Insights({ items = insights, author = SITE.founder.name }: { ite
   return (
     <section id="insights" className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="Insights"
-          title="Notes from the lab."
-          intro="What we learn building AI products, written up for business owners and engineers alike."
-        />
+        <Reveal className="mb-10 flex flex-col gap-5 sm:mb-12 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
+              Field notes.
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              What we learn building AI products, written up for business owners and engineers.
+            </p>
+          </div>
+          <Link
+            href="/insights"
+            className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-ember-strong underline-offset-4 hover:underline"
+          >
+            All articles
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Reveal>
         <ul className="grid gap-6 md:grid-cols-2">
           {items.map((post, i) => (
             <Reveal as="li" key={post.url} delay={i * 0.08}>
@@ -61,13 +72,6 @@ export function Insights({ items = insights, author = SITE.founder.name }: { ite
             </Reveal>
           ))}
         </ul>
-        <Link
-          href="/insights"
-          className="mt-8 inline-flex items-center gap-1.5 font-semibold text-ember-strong underline-offset-4 hover:underline"
-        >
-          All articles
-          <ArrowRight className="h-4 w-4" />
-        </Link>
       </div>
     </section>
   );

@@ -1,21 +1,14 @@
 import {
   type LucideIcon,
-  BedDouble,
-  Boxes,
-  Briefcase,
   Globe,
-  GraduationCap,
   Languages,
   LayoutDashboard,
   Pencil,
   Printer,
   QrCode,
-  Receipt,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
-  Stethoscope,
-  Users,
   Wine,
 } from 'lucide-react';
 import type { CarouselVideo } from '@/components/ui/ImageCarousel';
@@ -48,9 +41,11 @@ export interface Project {
 }
 
 export interface Solution {
-  title: string;
+  /** The kind of business it was built for. */
+  audience: string;
   description: string;
-  icon: LucideIcon;
+  /** Ids from `projects` that show it. Unknown ids are skipped. */
+  projectIds: string[];
 }
 
 export interface Insight {
@@ -71,7 +66,7 @@ export const services: Service[] = [
     slug: 'business-websites',
     title: 'Business websites',
     description:
-      'Fast, polished websites that make a business look established — for restaurants, clinics, shops, builders and consultants. Built to load quickly, show up on Google and turn visitors into enquiries.',
+      'Fast, polished websites that make a business look established, for restaurants, clinics, shops, builders and consultants. Built to load quickly, show up on Google and turn visitors into enquiries.',
     icon: Globe,
     deliverables: ['Responsive design', 'SEO setup', 'WhatsApp & form leads', 'Easy content updates'],
     examples: ['BuiltEnvironment Studio'],
@@ -89,7 +84,7 @@ export const services: Service[] = [
     slug: 'ai-integration',
     title: 'AI integration',
     description:
-      'Useful AI inside your product: chat assistants, search over your own documents (RAG), content generation and automation — across OpenAI, Claude, Gemini and Groq.',
+      'Useful AI inside your product: chat assistants, search over your own documents (RAG), content generation and automation. We work across OpenAI, Claude, Gemini and Groq.',
     icon: Sparkles,
     deliverables: ['AI assistants & chatbots', 'RAG knowledge systems', 'Multi-model setup', 'Token-cost optimisation'],
     examples: ['MSG2AI', 'AI2Story'],
@@ -335,7 +330,7 @@ export const projects: Project[] = [
     category: 'AI',
     summary: 'Turns a text prompt into a narrated short video, with AI scenes, images and voiceover.',
     description:
-      'Open-source platform that turns text prompts into polished short video stories. It generates structured scenes with AI, creates images, produces natural voiceovers with text-to-speech, and composes the final video with Ken Burns effects and crossfade transitions — all on free APIs.',
+      'Open-source platform that turns text prompts into polished short video stories. It generates structured scenes with AI, creates images, produces natural voiceovers with text-to-speech, and composes the final video with Ken Burns effects and crossfade transitions, all on free APIs.',
     metrics: [
       { label: 'AI', value: 'Gemini + TTS' },
       { label: 'Video', value: 'Auto-composed' },
@@ -424,48 +419,38 @@ export const projects: Project[] = [
   },
 ];
 
+// Only things we have built, each linked to the project that shows it.
 export const solutions: Solution[] = [
   {
-    title: 'CRM systems',
-    description: 'Leads, contacts and pipelines shaped around how your team actually sells.',
-    icon: Users,
+    audience: 'Restaurants, cafés and hotels',
+    description: 'QR menus that guests open at the table, and AI assistants that answer their questions on WhatsApp.',
+    projectIds: ['fast-menu', 'ai-ambassador'],
   },
   {
-    title: 'E-commerce platforms',
-    description: 'Catalogue, cart, payments and an admin panel, ready to sell at scale.',
-    icon: ShoppingBag,
+    audience: 'Shops and online sellers',
+    description: 'A store with catalogue, cart and Razorpay or Stripe checkout, plus an admin panel for orders and stock.',
+    projectIds: ['saakie'],
   },
   {
-    title: 'ERP systems',
-    description: 'Inventory, invoicing, purchase orders and reports in one place.',
-    icon: Boxes,
+    audience: 'Builders and architects',
+    description: 'A marketing site with 360° tours, a 3D tower that buyers can configure and AR walkthroughs.',
+    projectIds: ['built-environment'],
   },
   {
-    title: 'Job portals',
-    description: 'Listings, applicant tracking, profiles and search for employers and candidates.',
-    icon: Briefcase,
+    audience: 'Sales and marketing teams',
+    description: 'SMS and WhatsApp campaigns, a shared inbox and AI replies, with analytics on every send.',
+    projectIds: ['msg2ai', 'wa-campaigns'],
   },
   {
-    title: 'Learning management',
-    description: 'Courses, lessons, quizzes and progress tracking for schools and trainers.',
-    icon: GraduationCap,
-  },
-  {
-    title: 'Hotel management',
-    description: 'Bookings, room availability, check-in / check-out and billing.',
-    icon: BedDouble,
-  },
-  {
-    title: 'Hospital management',
-    description: 'Patients, appointments, doctors and records with secure role-based access.',
-    icon: Stethoscope,
-  },
-  {
-    title: 'Billing & invoicing',
-    description: 'Invoices, payments, taxes and reminders on an automated workflow.',
-    icon: Receipt,
+    audience: 'Education and kids',
+    description: 'A learning app with audio lessons, tracing practice, a parent dashboard and paid modules.',
+    projectIds: ['captain-kiddo'],
   },
 ];
+
+// Systems we take on but have no case study for yet. Shown as one plain sentence, not as tiles.
+// Reads as "CRM, ERP, ... and hospital management systems are built to order."
+export const builtToOrder = ['CRM', 'ERP', 'billing', 'job portal', 'hotel', 'hospital management'];
 
 export const insights: Insight[] = [
   {
@@ -481,7 +466,7 @@ export const insights: Insight[] = [
   {
     title: 'Stop Burning Money on AI Tokens: 8 Techniques That Cut Our LLM Bill Without Hurting Quality',
     excerpt:
-      'Token cost is the silent killer of AI features. How we made an AI platform much cheaper to run — with code, trade-offs and what actually worked.',
+      'Token cost is the silent killer of AI features. How we made an AI platform much cheaper to run, with code, trade-offs and what actually worked.',
     date: '2026-06-04',
     readTime: '5 min read',
     category: 'AI',

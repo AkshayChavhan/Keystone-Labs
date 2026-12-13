@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { projects } from '@/lib/content';
 import { SITE, whatsappLink } from '@/lib/site';
@@ -5,29 +6,21 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { HeroArch } from './HeroArch';
 
-const STATS = [
-  { value: String(projects.length), label: projects.length === 1 ? 'Product built' : 'Products built' },
-  { value: '5+ yrs', label: 'Shipping production software' },
-  { value: 'IN + Global', label: 'Remote-friendly studio' },
-];
+// Real projects stand in for a stats row: the first few by name, the rest as a count.
+const NAMED_PROJECTS = 3;
+const proofLinkClass = 'font-medium text-ink underline-offset-4 hover:underline';
 
 export function Hero() {
+  const named = projects.slice(0, NAMED_PROJECTS);
+  const remaining = projects.length - named.length;
+
   return (
     <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-ember/15 blur-3xl"
-        aria-hidden="true"
-      />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
         {/* No entrance animation here: the copy is visible on first paint and the arch carries the motion. */}
         <div>
-          <p className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-card/70 px-3.5 py-1.5 text-xs font-medium text-body backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden="true" />
-            Digital product studio · {SITE.location}
-          </p>
-
           <h1 className="font-display text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.025em] text-ink sm:text-6xl lg:text-[4.1rem]">
             We build the piece that <span className="text-ember">holds</span> your business together.
           </h1>
@@ -52,15 +45,28 @@ export function Hero() {
             </a>
           </div>
 
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6">
-            {STATS.map((stat) => (
-              <div key={stat.label}>
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-display text-xl font-semibold text-ink sm:text-2xl">{stat.value}</dd>
-                <dd className="mt-1 text-xs leading-snug text-muted sm:text-sm">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
+          {named.length > 0 && (
+            <p className="mt-12 max-w-lg border-t border-line pt-6 leading-relaxed text-muted">
+              Recent work:{' '}
+              {named.map((project, i) => (
+                <span key={project.id}>
+                  {i > 0 && (i === named.length - 1 && remaining <= 0 ? ' and ' : ', ')}
+                  <Link href={`/work/${project.id}`} className={proofLinkClass}>
+                    {project.name}
+                  </Link>
+                </span>
+              ))}
+              {remaining > 0 && (
+                <>
+                  {' and '}
+                  <Link href="/#work" className={proofLinkClass}>
+                    {remaining} more
+                  </Link>
+                </>
+              )}
+              .
+            </p>
+          )}
         </div>
 
         <div className="mx-auto w-full max-w-[560px]">

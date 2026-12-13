@@ -1,6 +1,6 @@
-// Same arch as the logo, drawn large: each stone is a service, the keystone is the client's business.
+// Same arch as the logo, drawn large: each stone is a service, the centre stone is the client's business.
 // The entrance is CSS (.arch-stone / .arch-key in globals.css) so it starts on first paint, with no JavaScript.
-// Like a real arch, the side stones land first and the keystone goes in last.
+// Like a real arch, the side stones land first and the centre stone goes in last.
 const CX = 300;
 const CY = 330;
 const R_IN = 150;
@@ -32,7 +32,7 @@ export function HeroArch() {
       viewBox="0 0 600 345"
       className="h-auto w-full"
       role="img"
-      aria-label="An arch of stones labelled Websites, SaaS, AI and E-commerce, held together by a keystone labelled Your business"
+      aria-label="An arch of stones labelled Websites, SaaS, AI and E-commerce, held together by a centre stone labelled Your business"
     >
       <path
         d={`M ${CX - 330} ${CY} A 330 330 0 0 1 ${CX + 330} ${CY}`}
