@@ -142,10 +142,8 @@ export default function FastMenuPage() {
               {fastMenuFeatures.map((feature) => {
                 const Icon = feature.icon;
                 return (
-                  <li key={feature.title} className="flex gap-4 py-4 first:pt-0">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ember-soft text-ember-strong">
-                      <Icon className="h-5 w-5" />
-                    </span>
+                  <li key={feature.title} className="flex gap-3.5 py-4 first:pt-0">
+                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-ember-strong" />
                     <div>
                       <h3 className="font-semibold text-ink">{feature.title}</h3>
                       <p className="mt-0.5 text-sm leading-relaxed text-muted">{feature.description}</p>

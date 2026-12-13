@@ -9,9 +9,10 @@ export const SITE = {
   // The logo shows shortName in bold, then nameSuffix in a lighter weight.
   shortName: 'Make Me',
   nameSuffix: 'Online',
-  // No domain yet. Once one is bought, set NEXT_PUBLIC_SITE_URL in Netlify (and make the domain primary
-  // there, so the netlify.app address redirects to it).
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://keystone-lab.netlify.app').replace(/\/+$/, ''),
+  // The public address. Canonical links, the sitemap and social tags are all built from it.
+  // NEXT_PUBLIC_SITE_URL overrides it (for a staging copy, say). Netlify keeps serving the site at its
+  // own netlify.app address too; next.config.ts redirects that address here.
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://makemeonline.in').replace(/\/+$/, ''),
   headline: 'Run your whole business from one screen.',
   tagline:
     'Websites, online stores (your own, like Flipkart, Myntra or Meesho), QR menus and simple software for local businesses. You tell us how your business works; we build it and show you how to use it.',
@@ -36,6 +37,8 @@ export const SITE = {
   founder: {
     name: 'Akshay Chavhan',
     role: 'Founder',
+    // Path to a square photo in /public, e.g. '/images/founder.jpg'. While empty, the About card shows initials.
+    photo: '',
     linkedin: 'https://linkedin.com/in/akshay-chavhan',
     github: 'https://github.com/AkshayChavhan',
   },

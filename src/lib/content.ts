@@ -1,19 +1,13 @@
 import {
-  Bed,
-  Package,
-  Briefcase,
   Globe,
-  GraduationCap,
   Translate,
   SquaresFour,
   PencilSimple,
   Printer,
   QrCode,
-  Receipt,
   ShieldCheck,
   ShoppingBag,
   Sparkle,
-  Users,
   Wine,
 } from '@phosphor-icons/react/ssr';
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
@@ -49,9 +43,11 @@ export interface Project {
 }
 
 export interface Solution {
-  title: string;
+  /** The kind of business it was built for. */
+  audience: string;
   description: string;
-  icon: PhosphorIcon;
+  /** Ids from `projects` that show it. Unknown ids are skipped. */
+  projectIds: string[];
 }
 
 export interface Insight {
@@ -72,7 +68,7 @@ export const services: Service[] = [
     slug: 'business-websites',
     title: 'Business websites',
     description:
-      'Fast, polished websites that make a business look established — for restaurants, shops, builders and consultants. Built to load quickly, show up on Google and turn visitors into enquiries.',
+      'Fast, polished websites that make a business look established, for restaurants, shops, builders and consultants. Built to load quickly, show up on Google and turn visitors into enquiries.',
     icon: Globe,
     deliverables: ['Looks right on every phone', 'Set up to show on Google', 'Enquiries on WhatsApp & email', 'Change text and photos yourself'],
     examples: ['BuiltEnvironment Studio'],
@@ -366,7 +362,7 @@ export const projects: Project[] = [
     category: 'AI video',
     summary: 'Type a story idea and get a short narrated video, with pictures and a voiceover made by AI.',
     description:
-      'Open-source platform that turns text prompts into polished short video stories. It generates structured scenes with AI, creates images, produces natural voiceovers with text-to-speech, and composes the final video with Ken Burns effects and crossfade transitions — all on free APIs.',
+      'Open-source platform that turns text prompts into polished short video stories. It generates structured scenes with AI, creates images, produces natural voiceovers with text-to-speech, and composes the final video with Ken Burns effects and crossfade transitions, all on free APIs.',
     metrics: [
       { label: 'AI', value: 'Gemini + TTS' },
       { label: 'Video', value: 'Auto-composed' },
@@ -431,43 +427,38 @@ export const projects: Project[] = [
   },
 ];
 
+// Only things we have built, each linked to the project that shows it.
 export const solutions: Solution[] = [
   {
-    title: 'Leads and follow-ups (CRM)',
-    description: 'Every enquiry, call and follow-up in one place, set up the way your team sells.',
-    icon: Users,
+    audience: 'Restaurants, cafés and hotels',
+    description: 'QR menus that guests open at the table, and AI assistants that answer their questions on WhatsApp.',
+    projectIds: ['fast-menu', 'ai-ambassador'],
   },
   {
-    title: 'Selling online',
-    description: 'Products, cart, payments and an admin panel, ready for lots of orders.',
-    icon: ShoppingBag,
+    audience: 'Shops and online sellers',
+    description: 'Your own online store: customers pay by UPI or card, and you run orders and stock from one screen.',
+    projectIds: ['saakie'],
   },
   {
-    title: 'Stock, billing & purchases (ERP)',
-    description: 'Stock, invoices, purchase orders and reports in one place.',
-    icon: Package,
+    audience: 'Builders and architects',
+    description: 'A website where buyers tour flats in 360°, turn a 3D tower around and try finishes before they visit.',
+    projectIds: ['built-environment'],
   },
   {
-    title: 'Job boards',
-    description: 'Post jobs, collect applications and shortlist candidates in one place.',
-    icon: Briefcase,
+    audience: 'Sales and marketing teams',
+    description: 'Send offers on WhatsApp and SMS, answer replies from one shared inbox with AI help, and see what worked.',
+    projectIds: ['msg2ai', 'wa-campaigns'],
   },
   {
-    title: 'Online courses',
-    description: 'Lessons, tests and progress tracking for schools and trainers.',
-    icon: GraduationCap,
-  },
-  {
-    title: 'Hotel bookings',
-    description: 'Bookings, free rooms, check-in and check-out, and the final bill.',
-    icon: Bed,
-  },
-  {
-    title: 'Billing & invoicing',
-    description: 'Invoices with taxes, payment reminders and records, sent automatically.',
-    icon: Receipt,
+    audience: 'Education and kids',
+    description: 'A learning app with audio lessons, tracing practice, a progress page for parents and lessons they can unlock.',
+    projectIds: ['captain-kiddo'],
   },
 ];
+
+// Systems we take on but have no case study for yet. Shown as one plain sentence, not as tiles.
+// Reads as "Lead and follow-up (CRM), ... and online course systems are built to order."
+export const builtToOrder = ['Lead and follow-up (CRM)', 'stock and billing (ERP)', 'job board', 'hotel booking', 'online course'];
 
 export const insights: Insight[] = [
   {
@@ -483,7 +474,7 @@ export const insights: Insight[] = [
   {
     title: 'Stop Burning Money on AI Tokens: 8 Techniques That Cut Our LLM Bill Without Hurting Quality',
     excerpt:
-      'Token cost is the silent killer of AI features. How we made an AI platform much cheaper to run — with code, trade-offs and what actually worked.',
+      'Token cost is the silent killer of AI features. How we made an AI platform much cheaper to run, with code, trade-offs and what actually worked.',
     date: '2026-06-04',
     readTime: '5 min read',
     category: 'AI',

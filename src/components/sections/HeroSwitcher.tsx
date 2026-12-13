@@ -23,7 +23,8 @@ type Video = NonNullable<HeroAction['video']>;
 interface HeroSwitcherProps {
   general: HeroContent;
   businesses: BusinessHero[];
-  stats: { value: string; label: string }[];
+  /** Shown under the buttons whatever is picked: links to real projects. */
+  proof: ReactNode;
   /** Shown on the right while no business is picked (the arch). */
   art: ReactNode;
 }
@@ -31,7 +32,7 @@ interface HeroSwitcherProps {
 // "Choose your business": each tile swaps the hero's words, buttons and sample screens for that kind
 // of business. Picking the same tile again, or "Show all", goes back to the general pitch. The page
 // is server-rendered with the general pitch, so the first paint and search engines see that.
-export function HeroSwitcher({ general, businesses, stats, art }: HeroSwitcherProps) {
+export function HeroSwitcher({ general, businesses, proof, art }: HeroSwitcherProps) {
   const [activeId, setActiveId] = useState<BusinessHero['id'] | null>(null);
   const [video, setVideo] = useState<Video | null>(null);
   const reduce = useReducedMotion();
@@ -105,10 +106,7 @@ export function HeroSwitcher({ general, businesses, stats, art }: HeroSwitcherPr
           <div id="hero-copy" className="lg:min-h-[27rem]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={key} {...swap}>
-                <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card/70 px-3.5 py-1.5 text-xs font-medium text-body backdrop-blur">
-                  <span className="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden="true" />
-                  {content.eyebrow}
-                </p>
+                <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-ember-strong">{content.eyebrow}</p>
 
                 <h1 className="font-display text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[3.4rem] lg:text-[3.5rem]">
                   {content.h1[0]}
@@ -127,15 +125,7 @@ export function HeroSwitcher({ general, businesses, stats, art }: HeroSwitcherPr
             </AnimatePresence>
           </div>
 
-          <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-display text-xl font-semibold text-ink sm:text-2xl">{stat.value}</dd>
-                <dd className="mt-1 text-xs leading-snug text-muted sm:text-sm">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
+          {proof}
         </div>
 
         <div className="mx-auto flex w-full max-w-[560px] items-center lg:min-h-[460px]">

@@ -232,7 +232,7 @@ export function ImageCarousel({
           ) : (
             <SafeImage
               src={slides[index]}
-              alt={`${alt} — screen ${index - firstImage + 1} of ${images.length}`}
+              alt={`${alt}, screen ${index - firstImage + 1} of ${images.length}`}
               fill
               sizes={sizes}
               priority={priority && index === firstImage}

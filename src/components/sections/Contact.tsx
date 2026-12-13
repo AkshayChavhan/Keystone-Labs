@@ -44,7 +44,7 @@ function ContactOption({
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className="group flex items-center gap-4 rounded-2xl border border-line bg-card p-5 transition-[translate,border-color] motion-safe:hover:-translate-y-0.5 hover:border-ember/50"
     >
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface text-ink">{icon}</span>
+      <span className="flex w-8 shrink-0 justify-center text-ink">{icon}</span>
       <span className="min-w-0">
         <span className="block font-semibold text-ink">{title}</span>
         <span className="block text-sm text-muted wrap-anywhere">{detail}</span>

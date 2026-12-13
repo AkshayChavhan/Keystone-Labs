@@ -2,6 +2,7 @@ import { GithubLogo, LinkedinLogo } from '@phosphor-icons/react/ssr';
 import { SITE } from '@/lib/site';
 import { LogoMark } from '@/components/brand/Logo';
 import { Reveal } from '@/components/ui/Reveal';
+import { SafeImage } from '@/components/ui/SafeImage';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
 const PRINCIPLES = [
@@ -19,7 +20,7 @@ const PRINCIPLES = [
   },
 ];
 
-type Founder = { name: string; role: string; linkedin: string; github: string };
+type Founder = { name: string; role: string; linkedin: string; github: string; photo?: string };
 
 export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
   const initials = founder.name
@@ -65,9 +66,15 @@ export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
         <Reveal delay={0.1} className="lg:pt-24">
           <div className="rounded-3xl border border-line bg-card p-8">
             <div className="flex items-center gap-4">
-              <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-ember-soft font-display text-xl font-semibold text-ember-strong">
-                {initials}
-              </span>
+              {founder.photo ? (
+                <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-surface">
+                  <SafeImage src={founder.photo} alt={founder.name} fill sizes="64px" className="object-cover" />
+                </span>
+              ) : (
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-ember-soft font-display text-xl font-semibold text-ember-strong">
+                  {initials}
+                </span>
+              )}
               <div>
                 <p className="font-display text-xl font-semibold text-ink">{founder.name}</p>
                 <p className="text-sm text-muted">

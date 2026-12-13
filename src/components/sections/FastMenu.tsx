@@ -41,8 +41,8 @@ export function FastMenu({ features = fastMenuFeatures, images = fastMenuImages,
               {SITE.fastMenu.name}: QR menus that restaurants update in seconds.
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-              Guests scan a code at the table and see a beautiful, always-current menu. Owners change prices, add
-              dishes or mark something sold out right from their phone. No reprints, no app downloads.
+              Guests scan a code at the table and see today&apos;s menu, with photos. Owners change prices, add
+              dishes or mark something sold out from their phone. Nothing to reprint and no app to download.
             </p>
             <Link
               href="/fast-menu"
@@ -72,14 +72,6 @@ export function FastMenu({ features = fastMenuFeatures, images = fastMenuImages,
           {hasMedia && (
             <Reveal className={mediaSpan}>
               <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-2xl shadow-black/40">
-                <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-                  <span className="ml-3 truncate rounded-md bg-surface px-3 py-1 text-xs text-muted">
-                    {new URL(SITE.fastMenu.demoUrl).host}
-                  </span>
-                </div>
                 <ImageCarousel
                   images={images}
                   video={video ?? undefined}
@@ -97,10 +89,8 @@ export function FastMenu({ features = fastMenuFeatures, images = fastMenuImages,
                 {features.map((feature) => {
                   const Icon = feature.icon;
                   return (
-                    <li key={feature.title} className="flex gap-4 py-4 first:pt-0">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ember-soft text-ember">
-                        <Icon className="h-5 w-5" />
-                      </span>
+                    <li key={feature.title} className="flex gap-3.5 py-4 first:pt-0">
+                      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-ember" />
                       <div>
                         <h3 className="font-semibold text-ink">{feature.title}</h3>
                         <p className="mt-0.5 text-sm leading-relaxed text-muted">{feature.description}</p>

@@ -1,8 +1,8 @@
 # Make Me Online
 
-Marketing website for Make Me Online (formerly Keystone Lab), a digital product studio (websites, SaaS, AI integration, e-commerce) and maker of Fast Menu.
+Marketing website for Make Me Online, a digital product studio (websites, SaaS, AI integration, e-commerce) and maker of Fast Menu.
 
-Built with Next.js 16, React 19, Tailwind CSS 4 and Framer Motion. Live at https://keystone-lab.netlify.app (no custom domain yet).
+Built with Next.js 16, React 19, Tailwind CSS 4 and Framer Motion. Live at https://makemeonline.in.
 
 ## Run locally
 
@@ -24,6 +24,7 @@ npm run lint
 | Case studies | `/work/<project id>` | `src/lib/content.ts` (`projects`) |
 | Articles | `/insights`, `/insights/<slug>` | `src/lib/articles.ts` |
 | AI summary | `/llms.txt` | generated from the data above |
+| Sales demos | `/demo`, `/demo/<slug>` | `src/lib/demos/` (one file per demo) |
 
 ## Where to edit
 
@@ -35,8 +36,33 @@ npm run lint
 | Articles | `src/lib/articles.ts` |
 | Search metadata and structured data | `src/lib/seo.ts`, `src/app/sitemap.ts`, `src/app/robots.ts` |
 | Colours (Stone & Ember palette) and fonts | `src/app/globals.css` |
-| Logo (arch with ember keystone) | `src/components/brand/Logo.tsx`, `src/app/icon.svg` |
+| Logo (arch with an ember centre stone) | `src/components/brand/Logo.tsx`, `src/app/icon.svg` |
 | Project screenshots | `public/images/` |
+
+## Sales demos
+
+`/demo` is for our own team: a hub that lists a guided demo for each product, organised by the kind of business the customer runs. `/demo/<slug>` walks through one product with real screenshots, for showing a customer in person on a phone, tablet or laptop.
+
+| Demo | Route |
+| --- | --- |
+| Fast Menu | `/demo/fastmenu` |
+| AI Ambassador | `/demo/ai-ambassador` |
+| Online store (Saakie) | `/demo/saakiebyknk` |
+| WhatsApp Campaigns | `/demo/wa-campaigns` |
+| MSG2AI | `/demo/msg2ai` |
+| BuiltEnvironment Studio | `/demo/built-environment` |
+| Captain Kiddo | `/demo/captain-kiddo` |
+| AI2Story | `/demo/ai2story` |
+| Excellidraw | `/demo/excellidraw` |
+| Buddies (in development, no screens yet) | `/demo/buddies` |
+
+- **Presenting.** "Present" fills the screen; arrow keys, swipe or the Next button move between screens; tapping a screenshot zooms in. "Quick" keeps only the screens marked `quick` for a two-minute version. A link ending in `#screen-7` opens on that screen.
+- **Notes.** "Notes on" shows what to say on each screen and which questions to ask. Turn it off before handing the device to a customer. The choice is remembered on that device.
+- **Editing.** Each demo is one file in `src/lib/demos/`; `types.ts` explains every field. Fast Menu and the store demo take their screenshot text, plans and prices from `src/lib/pages.ts`, so those are edited in one place.
+- **Facts.** Every number on a demo page comes from `src/lib/demos/facts.ts`, with its source. Re-check them once or twice a year, and do not add a number without a source.
+- **Screenshots.** `public/images/demo/` holds cleaned copies of a few screenshots (browser bars cropped, names, phone numbers and an email address blurred).
+- **Search engines.** The demo pages are marked `noindex` in `src/app/demo/layout.tsx` and left out of the sitemap. They hide the site's navbar and footer (`src/components/layout/SiteChrome.tsx`).
+- **Short addresses** such as `/demo/fast-menu` or `/demo/saakie` redirect to the right demo (`src/lib/demos/aliases.ts`).
 
 ## Publishing an article
 
@@ -48,13 +74,13 @@ npm run lint
 
 | Variable | When |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Once a domain is bought, e.g. `https://example.com`. Defaults to the netlify.app address. |
+| `NEXT_PUBLIC_SITE_URL` | Only to override the public address, e.g. for a staging copy. Defaults to `https://makemeonline.in`. |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | The `content` value of Google Search Console's HTML-tag verification. |
 | `NEXT_PUBLIC_BING_SITE_VERIFICATION` | The `content` value of Bing Webmaster Tools' `msvalidate.01` tag. |
 
 ## Before launch
 
-- [ ] Buy a domain, add it in Netlify and make it the primary domain (the netlify.app address then redirects to it), and set `NEXT_PUBLIC_SITE_URL`.
+- [x] Domain `makemeonline.in` is connected in Netlify. `next.config.ts` redirects the site's netlify.app address to it.
 - [ ] Create a business email (e.g. `hello@<domain>`) and update `email` in `src/lib/site.ts`.
 - [ ] Add a Calendly / Cal.com link to `bookingUrl`. Until then, "Book a call" opens an email draft.
 - [ ] Optional: create a separate Formspree form for Make Me Online so inquiries don't mix with portfolio messages.
