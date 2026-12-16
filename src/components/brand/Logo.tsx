@@ -1,29 +1,34 @@
+import type { CSSProperties } from 'react';
+import Image from 'next/image';
 import { SITE } from '@/lib/site';
 
-// An arch of five stones; the centre stone is ember.
-const STONES = [
-  '6,92 13.96,66.76 30.34,78.23 26,92',
-  '14.86,65.52 35.68,50.4 42.19,69.31 30.83,77.56',
-  '64.32,50.4 85.14,65.52 69.17,77.56 57.81,69.31',
-  '86.04,66.76 94,92 74,92 69.66,78.23',
-];
-const CENTRE_STONE = '35.38,44.18 64.62,44.18 57.02,69.05 42.98,69.05';
+// The mark: a folded ribbon in the shape of an M, with a star. The same artwork is in
+// src/app/icon.png (browser tab), apple-icon.png (phone home screen) and the share picture.
+const MARK = '/images/brand/logo-mark.webp';
+const WIDTH = 480;
+const HEIGHT = 301;
 
-export function LogoMark({ className = 'h-6 w-auto' }: { className?: string }) {
+/** The mark in full colour. */
+export function LogoMark({ className = 'h-8 w-auto' }: { className?: string }) {
+  return <Image src={MARK} alt="" width={WIDTH} height={HEIGHT} sizes="96px" loading="eager" className={className} />;
+}
+
+/** The mark's outline in one flat colour (the text colour), for quiet decoration and placeholders. */
+export function LogoGlyph({ className = 'h-6' }: { className?: string }) {
+  const mask = `url(${MARK}) center / contain no-repeat`;
   return (
-    <svg viewBox="4 42 92 52" className={className} aria-hidden="true">
-      {STONES.map((points) => (
-        <polygon key={points} points={points} fill="currentColor" strokeLinejoin="round" />
-      ))}
-      <polygon points={CENTRE_STONE} fill="var(--ember)" />
-    </svg>
+    <span
+      aria-hidden="true"
+      className={`inline-block bg-current ${className}`}
+      style={{ aspectRatio: `${WIDTH} / ${HEIGHT}`, mask, WebkitMask: mask } as CSSProperties}
+    />
   );
 }
 
 export function Logo({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 whitespace-nowrap text-ink ${className}`}>
-      <LogoMark className="h-[22px] w-auto" />
+      <LogoMark className="h-8 w-auto" />
       <span className="font-display text-[1.15rem] font-semibold tracking-tight">
         {SITE.shortName}
         <span className="font-normal text-muted"> {SITE.nameSuffix}</span>

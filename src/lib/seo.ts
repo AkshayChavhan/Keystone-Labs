@@ -75,7 +75,7 @@ export function organizationJsonLd() {
         '@id': ORG_ID,
         name: SITE.name,
         url: SITE.url,
-        logo: absoluteUrl('/icon.svg'),
+        logo: absoluteUrl('/icon.png'),
         image: absoluteUrl('/opengraph-image'),
         description: SITE.description,
         slogan: SITE.headline,

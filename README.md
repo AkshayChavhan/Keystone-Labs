@@ -30,13 +30,13 @@ npm run lint
 
 | What | File |
 | --- | --- |
-| Brand name, tagline, email, WhatsApp, booking link, form endpoint | `src/lib/site.ts` (the name is the `NAME` constant) |
-| Services, Fast Menu features, projects, solutions, Medium posts | `src/lib/content.ts` |
+| Brand name, tagline, email, WhatsApp, menu links, form endpoint | `src/lib/site.ts` (the name is the `NAME` constant) |
+| Services, Fast Menu features, projects, how-it-works steps, Medium posts | `src/lib/content.ts` |
 | Service / Fast Menu / Pune page copy and FAQs | `src/lib/pages.ts` |
 | Articles | `src/lib/articles.ts` |
 | Search metadata and structured data | `src/lib/seo.ts`, `src/app/sitemap.ts`, `src/app/robots.ts` |
 | Colours (Stone & Ember palette) and fonts | `src/app/globals.css` |
-| Logo (arch with an ember centre stone) | `src/components/brand/Logo.tsx`, `src/app/icon.svg` |
+| Logo (ribbon M with a star) | `src/components/brand/Logo.tsx`, `public/images/brand/`, `src/app/icon.png`, `src/app/apple-icon.png` |
 | Project screenshots | `public/images/` |
 
 ## Sales demos
@@ -81,8 +81,7 @@ npm run lint
 ## Before launch
 
 - [x] Domain `makemeonline.in` is connected in Netlify. `next.config.ts` redirects the site's netlify.app address to it.
-- [ ] Create a business email (e.g. `hello@<domain>`) and update `email` in `src/lib/site.ts`.
-- [ ] Add a Calendly / Cal.com link to `bookingUrl`. Until then, "Book a call" opens an email draft.
+- [ ] Send a test email to `hello@makemeonline.in` and confirm ImprovMX forwards it to the inbox.
 - [ ] Optional: create a separate Formspree form for Make Me Online so inquiries don't mix with portfolio messages.
 
 ## Deploy

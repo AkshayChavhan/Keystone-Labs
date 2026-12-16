@@ -22,7 +22,7 @@ export function DemoHeader({ title, sections, whatsappMessage }: DemoHeaderProps
     <header className="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:h-16 sm:gap-3 sm:px-6">
         <Link href="/demo" aria-label="All demos" className="flex shrink-0 items-center gap-2 rounded-lg py-2 text-ink">
-          <LogoMark className="h-5 w-auto" />
+          <LogoMark className="h-7 w-auto" />
           <span className="font-display text-base font-semibold tracking-tight">Demos</span>
         </Link>
         {title && (

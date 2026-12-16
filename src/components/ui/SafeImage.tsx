@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image, { type ImageProps } from 'next/image';
-import { LogoMark } from '@/components/brand/Logo';
+import { LogoGlyph } from '@/components/brand/Logo';
 
 type SafeImageProps = Omit<ImageProps, 'src'> & { src: string };
 
@@ -20,7 +20,7 @@ export function SafeImage({ src, alt, onError, ...props }: SafeImageProps) {
         aria-hidden={alt ? undefined : true}
         className="absolute inset-0 flex items-center justify-center bg-surface"
       >
-        <LogoMark className="h-8 w-auto text-stone" />
+        <LogoGlyph className="h-8 text-stone" />
       </div>
     );
   }

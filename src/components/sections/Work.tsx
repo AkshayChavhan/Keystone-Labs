@@ -3,8 +3,10 @@
 import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence } from 'framer-motion';
-import { ArrowUpRight } from '@phosphor-icons/react/ssr';
+import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react/ssr';
 import { projects, type Project } from '@/lib/content';
+import { WORK_PATH } from '@/lib/site';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -51,22 +53,31 @@ function Cover({ project }: { project: Project }) {
   );
 }
 
-export function Work({ items = projects }: { items?: Project[] } = {}) {
+interface WorkProps {
+  items?: Project[];
+  /** Off on the /work page, whose own heading introduces the projects. */
+  heading?: boolean;
+}
+
+// Every project, or a few of them followed by a link to the page with all.
+export function Work({ items = projects, heading = true }: WorkProps = {}) {
   const [active, setActive] = useState<Project | null>(null);
   const close = useCallback(() => setActive(null), []);
 
   if (items.length === 0) return null;
 
   return (
-    <section id="work" className="scroll-mt-20 py-20 sm:py-28">
+    <section id="work" className={`scroll-mt-20 ${heading ? 'border-t border-line py-12 sm:py-24' : 'pb-20 sm:pb-28'}`}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="Selected work"
-          title="Projects we've designed, built and launched."
-          intro="Websites, online stores, apps and AI tools. Open any project to see its screens and what it does."
-        />
+        {heading && (
+          <SectionHeading
+            eyebrow="Our work"
+            title="See what we have built"
+            intro="Open a project to see its screens and what it does."
+          />
+        )}
 
-        <ul className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
           {items.map((project, i) => (
             <Reveal as="li" key={project.id} delay={(i % 2) * 0.08}>
               <button
@@ -99,7 +110,8 @@ export function Work({ items = projects }: { items?: Project[] } = {}) {
                       {project.name}
                     </h3>
                     {project.subtitle.trim() && <p className="mt-1 font-medium text-body">{project.subtitle}</p>}
-                    <p className="mt-2 leading-relaxed text-muted">{project.summary}</p>
+                    {/* The short list on the home page skips the summary on phones; it opens with the project. */}
+                    <p className={`mt-2 leading-relaxed text-muted ${heading ? 'max-md:hidden' : ''}`}>{project.summary}</p>
                   </div>
                   <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-[rotate,border-color,background-color,color] duration-300 motion-safe:group-hover:rotate-45 group-hover:border-ember group-hover:bg-ember-strong group-hover:text-on-ember">
                     <ArrowUpRight className="h-5 w-5" />
@@ -110,12 +122,19 @@ export function Work({ items = projects }: { items?: Project[] } = {}) {
                 href={`/work/${project.id}`}
                 className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ember-strong underline-offset-4 hover:underline"
               >
-                Read the case study<span className="sr-only">: {project.name}</span>
+                See this project<span className="sr-only">: {project.name}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </Reveal>
           ))}
         </ul>
+
+        {items.length < projects.length && (
+          <ButtonLink href={WORK_PATH} variant="secondary" className="mt-12 w-full sm:w-auto">
+            See all our work
+            <ArrowRight className="h-4 w-4" />
+          </ButtonLink>
+        )}
       </div>
 
       <AnimatePresence>

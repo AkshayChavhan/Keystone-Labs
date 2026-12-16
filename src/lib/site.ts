@@ -13,24 +13,21 @@ export const SITE = {
   // NEXT_PUBLIC_SITE_URL overrides it (for a staging copy, say). Netlify keeps serving the site at its
   // own netlify.app address too; next.config.ts redirects that address here.
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://makemeonline.in').replace(/\/+$/, ''),
-  headline: 'Run your whole business from one screen.',
+  headline: 'Get your business online.',
   tagline:
     'Websites, online stores (your own, like Flipkart, Myntra or Meesho), QR menus and simple software for local businesses. You tell us how your business works; we build it and show you how to use it.',
   description:
     `${NAME} builds websites, online stores, business software and AI chatbots for businesses in Pune, across India and abroad. Makers of Fast Menu, QR digital menus for restaurants.`,
   /** Search-result snippet for the home page (~155 characters). */
   metaDescription:
-    `${NAME} designs and builds business websites, SaaS platforms, AI chatbots and e-commerce stores for businesses in Pune, across India and worldwide.`,
+    `QR menus for restaurants and online stores for Instagram sellers, plus websites and business software. ${NAME} sets it up and shows you how to run it.`,
   location: 'Pune, India',
   serving: 'Working with clients in India and worldwide',
 
-  // TODO: switch to a branded address (e.g. hello@<domain>) once the domain is bought.
-  email: 'akshaychavhan676@gmail.com',
+  // Forwarded to the studio's inbox by ImprovMX. The forwarding rule lives there, not in this project.
+  email: 'hello@makemeonline.in',
   phoneDisplay: '+91 97647 50567',
   whatsappNumber: WHATSAPP_NUMBER,
-
-  // TODO: paste a Calendly (or Cal.com) link here. While empty, "Book a call" opens an email draft.
-  bookingUrl: '',
 
   formspreeEndpoint: 'https://formspree.io/f/xaqdqdpg',
 
@@ -49,27 +46,22 @@ export const SITE = {
   },
 } as const;
 
-export function whatsappLink(message = `Hi ${SITE.name}, I'd like to talk about a project.`) {
+export function whatsappLink(message = `Hi ${SITE.name}, I'd like to get my business online.`) {
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export function bookingLink() {
-  if (SITE.bookingUrl) return SITE.bookingUrl;
-  const subject = encodeURIComponent(`Book a discovery call with ${SITE.name}`);
-  const body = encodeURIComponent(
-    'Hi,\n\nI would like to book a free discovery call.\n\nA few times that suit me:\n- \n- \n\nAbout my project:\n',
-  );
-  return `mailto:${SITE.email}?subject=${subject}&body=${body}`;
-}
+/** Opens the phone's dialler. The WhatsApp number takes calls too. */
+export const callLink = `tel:+${SITE.whatsappNumber}`;
+
+/** The page with every project. */
+export const WORK_PATH = '/work';
 
 // Links start with "/" so they work from every page, not just the home page.
 export const NAV_LINKS = [
-  { label: 'Services', href: '/#services' },
-  { label: 'Fast Menu', href: '/fast-menu' },
+  { label: 'For restaurants', href: '/fast-menu' },
   // Same path as SELLERS_PATH in pages.ts (not imported here, because pages.ts imports this file).
-  { label: 'Instagram sellers', href: '/instagram-sellers' },
-  { label: 'Work', href: '/#work' },
-  { label: 'Insights', href: '/insights' },
+  { label: 'For Instagram sellers', href: '/instagram-sellers' },
+  { label: 'Our work', href: WORK_PATH },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ] as const;

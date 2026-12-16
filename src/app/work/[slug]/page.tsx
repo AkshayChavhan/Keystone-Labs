@@ -5,6 +5,7 @@ import { ArrowUpRight } from '@phosphor-icons/react/ssr';
 import { projects, services } from '@/lib/content';
 import { servicePages } from '@/lib/pages';
 import { ORG_ID, absoluteUrl, pageMetadata } from '@/lib/seo';
+import { SITE, WORK_PATH } from '@/lib/site';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/page/Breadcrumbs';
 import { CtaBand } from '@/components/page/CtaBand';
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
   return pageMetadata({
-    title: project.subtitle.trim() ? `${project.name}: ${project.subtitle}` : `${project.name} case study`,
+    title: project.subtitle.trim() ? `${project.name}: ${project.subtitle}` : `${project.name}, a project by ${SITE.name}`,
     description: project.summary,
     path: `/work/${project.id}`,
   });
@@ -65,7 +66,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <Breadcrumbs
               crumbs={[
                 { name: 'Home', path: '/' },
-                { name: 'Work', path: '/#work' },
+                { name: 'Our work', path: WORK_PATH },
                 { name: project.name, path },
               ]}
             />

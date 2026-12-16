@@ -7,7 +7,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 // HTML for search engines. Also emits FAQPage data.
 export function FaqList({ faqs, title = 'Frequently asked questions' }: { faqs: FAQ[]; title?: string }) {
   return (
-    <section className="py-16 sm:py-20" aria-labelledby="faq-heading">
+    <section className="py-14 sm:py-20" aria-labelledby="faq-heading">
       <JsonLd data={faqJsonLd(faqs)} />
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <h2 id="faq-heading" className="mb-8 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">

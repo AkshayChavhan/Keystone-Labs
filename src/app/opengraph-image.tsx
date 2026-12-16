@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { SITE } from '@/lib/site';
 
@@ -5,14 +7,9 @@ export const alt = `${SITE.name}: ${SITE.headline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-const STONES = [
-  '6,92 13.96,66.76 30.34,78.23 26,92',
-  '14.86,65.52 35.68,50.4 42.19,69.31 30.83,77.56',
-  '64.32,50.4 85.14,65.52 69.17,77.56 57.81,69.31',
-  '86.04,66.76 94,92 74,92 69.66,78.23',
-];
-
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const file = await readFile(join(process.cwd(), 'public/images/brand/logo-mark.png'));
+  const mark = `data:image/png;base64,${file.toString('base64')}`;
   return new ImageResponse(
     (
       <div
@@ -28,12 +25,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-          <svg viewBox="4 42 92 52" width="92" height="52">
-            {STONES.map((p) => (
-              <polygon key={p} points={p} fill="#f1ece4" />
-            ))}
-            <polygon points="35.38,44.18 64.62,44.18 57.02,69.05 42.98,69.05" fill="#ff7a33" />
-          </svg>
+          <img src={mark} alt="" width={128} height={80} />
           <div style={{ fontSize: 40, fontWeight: 700, display: 'flex' }}>
             {SITE.shortName}<span style={{ color: '#a39c92', fontWeight: 400, marginLeft: 10 }}>{SITE.nameSuffix}</span>
           </div>

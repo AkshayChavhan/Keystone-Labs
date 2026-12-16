@@ -1,24 +1,8 @@
 import { GithubLogo, LinkedinLogo } from '@phosphor-icons/react/ssr';
 import { SITE } from '@/lib/site';
-import { LogoMark } from '@/components/brand/Logo';
 import { Reveal } from '@/components/ui/Reveal';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-
-const PRINCIPLES = [
-  {
-    title: 'Built to last',
-    description: 'Built properly from day one, so it keeps working and is easy to add to as your business grows.',
-  },
-  {
-    title: 'Plain-language communication',
-    description: 'Clear scope, honest timelines and regular updates. You always know where your project stands.',
-  },
-  {
-    title: 'We build our own products too',
-    description: 'Running Fast Menu teaches us what real users and real businesses need, and we bring that to client work.',
-  },
-];
 
 type Founder = { name: string; role: string; linkedin: string; github: string; photo?: string };
 
@@ -29,8 +13,8 @@ export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
     .join('');
 
   return (
-    <section id="about" className="scroll-mt-20 bg-surface py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+    <section id="about" className="scroll-mt-20 bg-surface py-12 sm:py-24">
+      <div className="mx-auto grid max-w-6xl gap-9 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
           <SectionHeading
             eyebrow="About us"
@@ -50,17 +34,6 @@ export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
               menu for restaurants, cafés and hotels.
             </p>
           </Reveal>
-          <ul className="mt-10 space-y-6">
-            {PRINCIPLES.map((principle, i) => (
-              <Reveal as="li" key={principle.title} delay={i * 0.06} className="flex gap-4">
-                <LogoMark className="mt-1 h-4 w-auto shrink-0 text-stone" />
-                <div>
-                  <h3 className="font-semibold text-ink">{principle.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{principle.description}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
         </div>
 
         <Reveal delay={0.1} className="lg:pt-24">

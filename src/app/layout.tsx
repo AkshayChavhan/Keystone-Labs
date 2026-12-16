@@ -3,12 +3,14 @@ import { Fraunces } from 'next/font/google';
 import localFont from 'next/font/local';
 import './globals.css';
 import { SITE } from '@/lib/site';
+import { THEME_COLOR } from '@/lib/theme';
+import { FAST_MENU_PATH, SELLERS_PATH, fastMenuPage, sellersPage } from '@/lib/pages';
 import { organizationJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { SiteChrome } from '@/components/layout/SiteChrome';
-import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat';
+import { ContactBar } from '@/components/ui/ContactBar';
 
 // Switzer (body) is self-hosted from Fontshare under the ITF Free Font License; see fonts/Switzer-LICENSE.txt.
 const switzer = localFont({
@@ -22,7 +24,7 @@ const switzer = localFont({
 // Fraunces (headings): a warm serif with real weights, so font-semibold headings aren't faux-bolded.
 const fraunces = Fraunces({ subsets: ['latin'], display: 'swap', variable: '--font-fraunces', axes: ['opsz'] });
 
-const title = `${SITE.name} — Websites, SaaS & AI for growing businesses`;
+const title = `${SITE.name}: Online stores and QR menus for small businesses`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -61,10 +63,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#faf8f5' },
-    { media: '(prefers-color-scheme: dark)', color: '#12100e' },
-  ],
+  // The browser's own bar on phones. THEME_COLOR.light takes over when a visitor picks light.
+  themeColor: THEME_COLOR.dark,
   width: 'device-width',
   initialScale: 1,
 };
@@ -77,12 +77,19 @@ export const viewport: Viewport = {
 // Netlify and empty text nodes, which this layout never renders in <head>.
 const headCleanupScript = `(function(){try{var h=document.head,n=h.firstChild,x;while(n){x=n.nextSibling;if((n.nodeType===8&&/netlify/i.test(n.nodeValue))||(n.nodeType===3&&!/\\S/.test(n.nodeValue))){h.removeChild(n)}n=x}}catch(e){}})();`;
 
-// Runs before paint so the saved or system theme applies without a flash.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})();`;
+// The site is dark for everyone until they pick light with the button in the navbar. This runs before
+// the first paint, so a visitor who picked light earlier never sees a flash of dark.
+const themeScript = `(function(){try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.remove('dark');addEventListener('DOMContentLoaded',function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='${THEME_COLOR.light}'})}}catch(e){}})();`;
+
+// What the WhatsApp button says first on the two product pages.
+const WHATSAPP_MESSAGES = {
+  [FAST_MENU_PATH]: fastMenuPage.whatsappMessage,
+  [SELLERS_PATH]: sellersPage.whatsappMessage,
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${switzer.variable} ${fraunces.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${switzer.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: headCleanupScript + themeScript }} />
         <JsonLd data={organizationJsonLd()} />
@@ -94,14 +101,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        {/* SiteChrome hides the navbar, footer and WhatsApp button on the /demo pages. */}
+        {/* SiteChrome hides the navbar, footer and contact bar on the /demo pages. */}
         <SiteChrome>
           <Navbar />
         </SiteChrome>
         <main id="main">{children}</main>
         <SiteChrome>
           <Footer />
-          <WhatsAppFloat />
+          <ContactBar messages={WHATSAPP_MESSAGES} />
         </SiteChrome>
       </body>
     </html>

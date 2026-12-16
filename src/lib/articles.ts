@@ -140,7 +140,7 @@ Agree on how often you will get updates, whether you will see work in progress o
 
 ## Working with us
 
-We are a Pune-based studio building websites, web apps and online stores, and we are happy to answer every question on this list. See our [business website service](/services/business-websites), look at [our work](/#work), or [tell us about your project](/#contact).
+We are a Pune-based studio building websites, web apps and online stores, and we are happy to answer every question on this list. See our [business website service](/services/business-websites), look at [our work](/work), or [tell us about your project](/#contact).
 `,
   },
 ];

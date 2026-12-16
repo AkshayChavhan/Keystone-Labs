@@ -1,116 +1,40 @@
-import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react/ssr';
-import { fastMenuFeatures, fastMenuImages, fastMenuVideo, type Feature } from '@/lib/content';
-import { SITE, whatsappLink } from '@/lib/site';
+import { ArrowRight } from '@phosphor-icons/react/ssr';
+import { FAST_MENU_PATH, fastMenuPage } from '@/lib/pages';
+import { whatsappLink } from '@/lib/site';
 import { ButtonLink } from '@/components/ui/ButtonLink';
-import { ImageCarousel, type CarouselVideo } from '@/components/ui/ImageCarousel';
 import { Reveal } from '@/components/ui/Reveal';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { MenuDemo } from '@/components/try/MenuDemo';
 
-const VENUES = ['Hotels', 'Restaurants', 'Cafés', 'Bars'];
-
-interface FastMenuProps {
-  features?: Feature[];
-  images?: string[];
-  /** null hides the video slide. */
-  video?: CarouselVideo | null;
-}
-
-export function FastMenu({ features = fastMenuFeatures, images = fastMenuImages, video = fastMenuVideo }: FastMenuProps = {}) {
-  const hasMedia = images.length > 0 || !!video;
-  const hasFeatures = features.length > 0;
-  // With only one of the two, it takes the full width.
-  const mediaSpan = hasFeatures ? 'lg:col-span-7' : 'lg:col-span-12';
-  const featureSpan = hasMedia ? 'lg:col-span-5' : 'lg:col-span-12 lg:max-w-3xl';
+// The home page's taste of Fast Menu: try it, then read more. Screens, features and the video are on
+// the product page.
+export function FastMenu() {
   return (
     // The "dark" class keeps this band dark in both themes, so the product stands apart.
-    <section id="fast-menu" className="dark relative scroll-mt-16 overflow-hidden bg-surface py-20 text-body sm:py-28">
-      <div
-        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-ember/10 blur-3xl"
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-12 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-          <Reveal>
-            <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-ember">
-              <span className="h-px w-8 bg-ember" aria-hidden="true" />
-              Our product
-            </p>
-            <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-5xl">
-              {SITE.fastMenu.name}: QR menus that restaurants update in seconds.
-            </h2>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-              Guests scan a code at the table and see today&apos;s menu, with photos. Owners change prices, add
-              dishes or mark something sold out from their phone. Nothing to reprint and no app to download.
-            </p>
-            <Link
-              href="/fast-menu"
-              className="mt-5 inline-flex items-center gap-1.5 font-semibold text-ember underline-offset-4 hover:underline"
-            >
-              How Fast Menu works
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Reveal>
-          <Reveal delay={0.1} className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-            <ButtonLink href={SITE.fastMenu.demoUrl} external>
-              Try the live demo
-              <ArrowUpRight className="h-4 w-4" />
-            </ButtonLink>
-            <ButtonLink
-              href={whatsappLink(`Hi ${SITE.name}, I'm interested in Fast Menu for my restaurant.`)}
-              external
-              variant="secondary"
-            >
-              <WhatsAppIcon className="h-[18px] w-[18px] text-[#25D366]" />
-              Get it for your venue
-            </ButtonLink>
-          </Reveal>
-        </div>
-
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-          {hasMedia && (
-            <Reveal className={mediaSpan}>
-              <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-2xl shadow-black/40">
-                <ImageCarousel
-                  images={images}
-                  video={video ?? undefined}
-                  alt="Fast Menu"
-                  autoPlayMs={5000}
-                  className="aspect-[16/10] bg-white"
-                />
-              </div>
-            </Reveal>
-          )}
-
-          {hasFeatures && (
-            <Reveal delay={0.1} className={featureSpan}>
-              <ul className="divide-y divide-line">
-                {features.map((feature) => {
-                  const Icon = feature.icon;
-                  return (
-                    <li key={feature.title} className="flex gap-3.5 py-4 first:pt-0">
-                      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-ember" />
-                      <div>
-                        <h3 className="font-semibold text-ink">{feature.title}</h3>
-                        <p className="mt-0.5 text-sm leading-relaxed text-muted">{feature.description}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </Reveal>
-          )}
-        </div>
-
-        <Reveal className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 border-t border-line pt-8">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">Made for</span>
-          {VENUES.map((venue) => (
-            <span key={venue} className="font-display text-xl font-medium text-ink">
-              {venue}
-            </span>
-          ))}
+    <section id="fast-menu" className="dark scroll-mt-16 bg-canvas py-14 text-body sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Reveal className="mx-auto mb-10 max-w-2xl text-center">
+          <p className="mb-3 text-sm font-semibold text-ember">Fast Menu, our QR menu for restaurants</p>
+          <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
+            Change a price. Every table sees it.
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-body">
+            Guests scan a code at the table and see your menu with photos. Try it: you are the owner.
+          </p>
         </Reveal>
+        <Reveal>
+          <MenuDemo />
+        </Reveal>
+        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <ButtonLink href={whatsappLink(fastMenuPage.whatsappMessage)} external>
+            <WhatsAppIcon className="h-5 w-5" />
+            Get it for my restaurant
+          </ButtonLink>
+          <ButtonLink href={FAST_MENU_PATH} variant="secondary">
+            See everything you get
+            <ArrowRight className="h-4 w-4" />
+          </ButtonLink>
+        </div>
       </div>
     </section>
   );

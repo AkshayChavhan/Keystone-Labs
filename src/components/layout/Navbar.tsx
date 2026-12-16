@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, List, X } from '@phosphor-icons/react/ssr';
-import { NAV_LINKS, SITE } from '@/lib/site';
+import { List, X } from '@phosphor-icons/react/ssr';
+import { NAV_LINKS, SITE, whatsappLink } from '@/lib/site';
 import { EASE_OUT } from '@/lib/motion';
 import { Logo } from '@/components/brand/Logo';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -62,13 +63,15 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link
-            href="/#contact"
-            className="hidden items-center gap-1.5 whitespace-nowrap rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-canvas transition-transform duration-150 ease-out motion-safe:hover:-translate-y-0.5 active:scale-[0.97] sm:inline-flex"
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-canvas transition-transform duration-150 ease-out motion-safe:hover:-translate-y-0.5 active:scale-[0.97] sm:inline-flex"
           >
-            Start a project
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+            <WhatsAppIcon className="h-4 w-4" />
+            WhatsApp us
+          </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -103,16 +106,6 @@ export function Navbar() {
                   </Link>
                 </li>
               ))}
-              <li className="pt-4">
-                <Link
-                  href="/#contact"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-ember-strong px-5 py-3.5 font-semibold text-on-ember transition-transform duration-150 ease-out active:scale-[0.97]"
-                >
-                  Start a project
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </li>
             </ul>
           </motion.div>
         )}

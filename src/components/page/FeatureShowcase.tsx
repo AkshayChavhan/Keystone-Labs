@@ -1,4 +1,4 @@
-import { Check } from '@phosphor-icons/react/ssr';
+import { CaretDown, Check } from '@phosphor-icons/react/ssr';
 import type { ShowcaseItem } from '@/lib/pages';
 import { SafeImage } from '@/components/ui/SafeImage';
 
@@ -107,35 +107,75 @@ interface FeatureShowcaseProps {
   imageDir: string;
 }
 
+/** How many screens show before "See all". */
+const PREVIEW = 4;
+
+function Screens({ items, frame, imageDir }: { items: ShowcaseItem[]; frame: ShowcaseGroup['frame']; imageDir: string }) {
+  if (frame === 'laptop') {
+    return (
+      <ul className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2">
+        {items.map((item) => (
+          <LaptopCard key={item.image} item={item} imageDir={imageDir} />
+        ))}
+      </ul>
+    );
+  }
+  return (
+    <>
+      <ul className="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-6 overflow-x-auto px-4 pb-6 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-x-6 lg:gap-y-12 lg:overflow-visible lg:px-0 lg:pb-0">
+        {items.map((item) => (
+          <PhoneCard key={item.image} item={item} imageDir={imageDir} />
+        ))}
+      </ul>
+      <p className="mt-1 text-xs text-muted lg:hidden">Swipe to see {items.length} screens.</p>
+    </>
+  );
+}
+
+function GroupHeading({ group }: { group: ShowcaseGroup }) {
+  return (
+    <>
+      <h3 className="font-display text-2xl font-semibold text-ink">{group.title}</h3>
+      <p className="mt-2 text-muted">{group.subtitle}</p>
+    </>
+  );
+}
+
+// The first four screens are always shown. The rest sit in a native <details>, so the page stays
+// short while every screen is still in the HTML for search engines, and it works without JavaScript.
 export function FeatureShowcase({ heading = 'See it working', intro, note, groups, imageDir }: FeatureShowcaseProps) {
+  const [first, ...others] = groups;
+  if (!first) return null;
+  const total = groups.reduce((sum, group) => sum + group.items.length, 0);
+  const rest = first.items.slice(PREVIEW);
+
   return (
     <section id="features" className="scroll-mt-20 border-t border-line py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{heading}</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>
 
-        {groups.map((group, i) => (
-          <div key={group.title} className={i === 0 ? 'mt-12' : 'mt-16'}>
-            <h3 className="font-display text-2xl font-semibold text-ink">{group.title}</h3>
-            <p className="mt-2 text-muted">{group.subtitle}</p>
-            {group.frame === 'phone' ? (
-              <>
-                <ul className="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-6 overflow-x-auto px-4 pb-6 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-x-6 lg:gap-y-12 lg:overflow-visible lg:px-0 lg:pb-0">
-                  {group.items.map((item) => (
-                    <PhoneCard key={item.image} item={item} imageDir={imageDir} />
-                  ))}
-                </ul>
-                <p className="mt-1 text-xs text-muted lg:hidden">Swipe to see all {group.items.length} screens.</p>
-              </>
-            ) : (
-              <ul className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2">
-                {group.items.map((item) => (
-                  <LaptopCard key={item.image} item={item} imageDir={imageDir} />
-                ))}
-              </ul>
-            )}
-          </div>
-        ))}
+        <div className="mt-10">
+          <GroupHeading group={first} />
+          <Screens items={first.items.slice(0, PREVIEW)} frame={first.frame} imageDir={imageDir} />
+        </div>
+
+        {total > PREVIEW && (
+          <details className="group mt-10">
+            <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-2 rounded-xl border border-line bg-card px-6 py-3.5 font-semibold text-ink transition-colors hover:border-ink/40 [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">See all {total} screens</span>
+              <span className="hidden group-open:inline">Show fewer screens</span>
+              <CaretDown className="h-4 w-4 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            {rest.length > 0 && <Screens items={rest} frame={first.frame} imageDir={imageDir} />}
+            {others.map((group) => (
+              <div key={group.title} className="mt-16">
+                <GroupHeading group={group} />
+                <Screens items={group.items} frame={group.frame} imageDir={imageDir} />
+              </div>
+            ))}
+          </details>
+        )}
 
         <p className="mt-10 max-w-3xl text-xs leading-relaxed text-muted">{note}</p>
       </div>

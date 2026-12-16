@@ -4,6 +4,7 @@ import { fromShowcase } from './helpers';
 import type { Demo } from './types';
 
 const DIR = '/images/fast-menu';
+const starter = fastMenuPage.plans.items[0];
 const guest = fromShowcase(DIR, fastMenuPage.showcase.guest);
 const waiter = fromShowcase(DIR, fastMenuPage.showcase.waiter);
 const owner = fromShowcase(DIR, fastMenuPage.showcase.owner);
@@ -187,7 +188,7 @@ export const fastmenu: Demo = {
     { title: 'Guests scan', description: 'Guests open your menu on their own phones, in their own language.' },
   ],
   pricing: {
-    title: 'Two plans, billed by the year',
+    title: 'Two simple plans',
     text: fastMenuPage.plans.trial,
     plans: fastMenuPage.plans.items.map((plan) => ({
       name: plan.name,
@@ -195,7 +196,7 @@ export const fastmenu: Demo = {
       period: plan.period,
       bestFor: plan.bestFor,
     })),
-    note: 'Starter works out to under ₹6 a day, and Pro to about ₹14 a day.',
+    note: 'Starter works out to about ₹17 a day.',
   },
 
   objections: [
@@ -217,7 +218,7 @@ export const fastmenu: Demo = {
     },
     {
       q: 'What does it cost?',
-      a: 'Starter is ₹2,000 a year and Pro is ₹5,000 a year. You can try everything in Pro free for 15 days before you pay.',
+      a: `The Starter plan is ${starter.price} ${starter.period}. You can try everything in Pro free for 15 days before you pay.`,
     },
     {
       q: 'Is my restaurant\'s data safe?',
