@@ -3,6 +3,7 @@ import { publishedArticles } from '@/lib/articles';
 import { projects } from '@/lib/content';
 import { PUNE_PATH, SELLERS_PATH, servicePages } from '@/lib/pages';
 import { absoluteUrl } from '@/lib/seo';
+import { WORK_PATH } from '@/lib/site';
 
 // Every public page. Draft articles stay out until they're published.
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page(SELLERS_PATH, 0.9),
     ...servicePages.map((service) => page(`/services/${service.slug}`, 0.9)),
     page(PUNE_PATH, 0.8),
+    page(WORK_PATH, 0.7),
     page('/insights', 0.7, 'weekly'),
     ...publishedArticles().map((article) => ({
       ...page(`/insights/${article.slug}`, 0.6),

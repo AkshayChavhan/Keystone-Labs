@@ -6,7 +6,7 @@
 // Prices appear only for the fixed-price offers: Fast Menu plans and the Instagram sellers packages.
 // Change them in `fastMenuPage.plans` and `sellersPage` below; the home page reads them from there.
 
-import { SITE, whatsappLink } from './site';
+import { SITE, WORK_PATH, whatsappLink } from './site';
 import { fastMenuVideo } from './content';
 
 export interface FAQ {
@@ -316,7 +316,16 @@ export interface ShowcaseItem {
   featured?: boolean;
 }
 
+export const FAST_MENU_PATH = '/fast-menu';
+
+// What a preview of the customer's own website or store costs, before they decide on the full one.
+export const PREVIEW_PRICE = '₹1,000';
+// Starter plans, named here because the FAQs quote them too.
+const MENU_STARTER = { price: '₹500', period: 'a month' };
+const STORE_STARTER_PRICE = '₹10,000';
+
 export const fastMenuPage = {
+  whatsappMessage: `Hi ${SITE.name}, I'm interested in Fast Menu for my restaurant.`,
   metaTitle: 'Fast Menu: QR Digital Menu for Restaurants, Cafés & Hotels',
   metaDescription:
     'QR digital menu for restaurants, cafés, bars and hotels. Guests scan to see photos and diet filters; owners update prices and sold-out dishes from their phone.',
@@ -336,13 +345,6 @@ export const fastMenuPage = {
       title: 'Guests scan and browse',
       description: 'Diners open your menu on their own phone, in their language, with photos and filters.',
     },
-  ],
-  reasons: [
-    { title: 'No more reprints', description: 'Change a price or a dish once, and every table sees it straight away.' },
-    { title: "Stop selling what's run out", description: 'Mark a dish sold out in seconds, so guests never order it by mistake.' },
-    { title: 'Photos help guests choose', description: 'Dish photos and clear descriptions make decisions quicker and easier.' },
-    { title: 'Suggest the perfect pairing', description: 'Pairings and add-ons on each dish can lift the average bill.' },
-    { title: 'Ready for tourists', description: 'Show the same menu in several languages.' },
   ],
   faqs: [
     {
@@ -367,7 +369,7 @@ export const fastMenuPage = {
     },
     {
       q: 'How much does Fast Menu cost?',
-      a: 'Starter is ₹2,000 a year and Pro is ₹5,000 a year. You can try everything in Pro free for 15 days before you pay.',
+      a: `The Starter plan is ${MENU_STARTER.price} ${MENU_STARTER.period}. Message us for the price of Pro. You can try everything in Pro free for 15 days before you pay.`,
     },
   ] satisfies FAQ[],
   // Real Fast Menu screens, set up with the menu of Mayavi, a lounge bar in Pune. Phone screenshots
@@ -542,8 +544,7 @@ export const fastMenuPage = {
     items: [
       {
         name: 'Starter',
-        price: '₹2,000',
-        period: 'a year',
+        ...MENU_STARTER,
         bestFor: 'The QR menu, for a café or bar getting online',
         features: [
           'QR menu with photos, allergens and diet tags',
@@ -556,8 +557,9 @@ export const fastMenuPage = {
       },
       {
         name: 'Pro',
-        price: '₹5,000',
-        period: 'a year',
+        // TODO: Pro's price. It was ₹5,000 a year, which is less than Starter now costs over a year.
+        price: 'Ask us',
+        period: '',
         bestFor: 'For restaurants that take orders at the table',
         features: [
           'Everything in Starter',
@@ -633,6 +635,8 @@ export const SELLERS_PATH = '/instagram-sellers';
 
 export interface SellerPackage {
   name: string;
+  /** Small words before the price, e.g. "Starts from". */
+  pricePrefix?: string;
   price: string;
   bestFor: string;
   delivery: string;
@@ -642,12 +646,12 @@ export interface SellerPackage {
 export const sellersPage = {
   metaTitle: 'Online Store for Instagram Sellers, Live in 7 Days',
   metaDescription:
-    'Sell on Instagram? Get your own online store with checkout, payments and shipping, live in 7 days. From ₹18,000. Free preview with your own products.',
+    `Sell on Instagram? Get your own online store with checkout, payments and shipping, live in 7 days. Starts from ${STORE_STARTER_PRICE}. See a preview with your own products for ${PREVIEW_PRICE}.`,
   eyebrow: 'For Instagram sellers',
   h1: 'Stop taking orders in DMs.',
   intro:
     'Get your own online store with checkout, live in 7 days. You keep selling on Instagram. Your customers tap the link, pick a product, pay, and you get the order with their address.',
-  whatsappMessage: `Hi ${SITE.name}, I sell on Instagram and would like a free store preview. My Instagram page is: `,
+  whatsappMessage: `Hi ${SITE.name}, I sell on Instagram and would like a preview of my store. My Instagram page is: `,
   // The launch reel that plays at the top of the page. It is Saakie's; every package includes one
   // like it, plus a poster. The file is a compressed 720p copy of the original (which is too large
   // for the repo). To host it elsewhere, set src to the full URL.
@@ -874,7 +878,7 @@ export const sellersPage = {
     ] satisfies ShowcaseItem[],
   },
   steps: [
-    { title: 'Free preview', description: 'We build a preview store with a few of your products. You see it before you pay anything.' },
+    { title: 'See a preview', description: `For ${PREVIEW_PRICE}, we build a preview store with a few of your products, so you see it before you decide.` },
     { title: 'You say yes', description: 'Pay 50% to start and fill in a short form.' },
     { title: 'We build', description: 'We set up products, payments, shipping and your domain.' },
     { title: 'You review', description: 'Check the store on your phone and ask for changes.' },
@@ -883,7 +887,7 @@ export const sellersPage = {
   packages: [
     {
       name: 'Starter',
-      price: '₹18,000',
+      price: STORE_STARTER_PRICE,
       bestFor: 'Your first store',
       delivery: 'Live in 7 days',
       features: ['Up to 25 products', 'Online payments and COD', 'Flat-rate shipping', 'Instagram catalogue and link in bio', 'Launch reel and poster for Instagram', '2 rounds of changes', '30 days of support'],
@@ -897,12 +901,24 @@ export const sellersPage = {
     },
     {
       name: 'Premium',
-      price: 'From ₹60,000',
+      pricePrefix: 'Starts from',
+      price: '₹60,000',
       bestFor: 'Brands that need custom features',
       delivery: 'Live in 3 to 4 weeks',
       features: ['Up to 200 products', 'Custom design or custom-built store', 'Abandoned-cart reminders', 'Automated tracking messages', 'Launch reel and poster for Instagram', '3 rounds of changes', '60 days of support'],
     },
   ] satisfies SellerPackage[],
+  // What the store costs to run. Paid by the seller to those companies, not to us.
+  runningCosts: {
+    title: 'What you pay after that',
+    items: [
+      { label: 'Store platform', cost: 'About ₹1,500 a month' },
+      { label: 'Each online payment', cost: 'About 2%' },
+      { label: 'Your web address (domain)', cost: 'A small yearly fee' },
+      { label: 'To us', cost: 'Nothing, unless you choose monthly care' },
+    ],
+    note: 'You pay the platform, payment and domain fees directly to those companies. We show you the full cost before you start.',
+  },
   pricingNotes: [
     'The 7 days start when we receive your photos and details. Payment-gateway approval is decided by the gateway and can take a few days.',
     'You pay 50% to start and 50% before the store goes live.',
@@ -910,7 +926,7 @@ export const sellersPage = {
   ],
   extras: [
     { title: 'Monthly store care', price: '₹2,500 a month', description: 'Product uploads, sale banners, small changes and a monthly test order. Optional, cancel any time.' },
-    { title: 'Outside India?', price: 'From USD 900', description: 'We build the same stores for sellers abroad. Message us for details.' },
+    { title: 'Outside India?', price: 'Starts from USD 900', description: 'We build the same stores for sellers abroad. Message us for details.' },
   ],
   faqs: [
     {
@@ -934,8 +950,8 @@ export const sellersPage = {
       a: 'Then it may be too early, and we will tell you so. A store pays for itself when you have regular repeat orders.',
     },
     {
-      q: 'Is the preview really free?',
-      a: 'Yes. We put a few of your products into a preview store so you can see how it would look. You pay only if you decide to go ahead.',
+      q: 'What is the preview, and what does it cost?',
+      a: `It costs ${PREVIEW_PRICE}. We put a few of your products into a preview store, so you can see how it would look with your own name and photos before you decide on the full store.`,
     },
     {
       q: 'Will my Instagram posts show product tags?',
@@ -944,9 +960,10 @@ export const sellersPage = {
   ] satisfies FAQ[],
 };
 
-// Home page. The hero has a "Choose your business" row: picking one swaps the headline, buttons,
-// small print and the sample screens for that kind of business. With nothing picked it shows the
-// general studio pitch. Prices come from the Fast Menu plans and the sellers packages above, so the
+// Home page. The hero has a fixed heading and a "Choose your business" picker: two photo tiles for
+// the main customers (restaurants and Instagram sellers) and smaller picture tiles for the rest. Picking one
+// swaps the words, buttons and sample screens below it. With nothing picked it shows the general
+// studio pitch. Prices come from the Fast Menu plans and the sellers packages above, so the
 // home page never shows a stale price. The screens are illustrations with sample names and numbers.
 const fastMenuStarter = fastMenuPage.plans.items[0];
 const sellersStarter = sellersPage.packages[0];
@@ -968,7 +985,7 @@ export interface HeroAction {
 export interface HeroContent {
   eyebrow: string;
   /** Text before, the highlighted words, text after. */
-  h1: [string, string, string];
+  heading: [string, string, string];
   intro: string;
   primary: HeroAction;
   secondary: HeroAction;
@@ -989,39 +1006,49 @@ export interface HeroMock {
 
 export interface BusinessHero extends HeroContent {
   id: 'restaurant' | 'instagram' | 'builder' | 'other' | 'events';
-  tile: { title: string; sub: string };
+  /** `photos` (shown side by side) makes it a large photo tile; without them it is a small tile with a drawing (TileArt.tsx). */
+  tile: { title: string; sub: string; photos?: string[] };
+  /** The full page for this business, linked under the buttons. */
+  more?: { label: string; href: string };
   mock: HeroMock;
 }
 
 const ask = (message: string): HeroAction => ({
-  label: 'Chat on WhatsApp',
+  label: 'WhatsApp us',
   href: whatsappLink(message),
   external: true,
   icon: 'whatsapp',
 });
 
-export const homeHero: { general: HeroContent; businesses: BusinessHero[] } = {
+export const homeHero: { title: [string, string, string]; line: string; general: HeroContent; businesses: BusinessHero[] } = {
+  title: ['Get your business ', 'online', '.'],
+  line: 'We set it up. You run it from your phone.',
   general: {
     eyebrow: `Websites & software · ${SITE.location}`,
-    h1: ['Run your whole business from ', 'one screen', '.'],
+    heading: ['Not sure what you need? ', 'Just ask', '.'],
     intro: SITE.tagline,
-    primary: { label: 'Start a project', href: '/#contact', icon: 'arrow' },
-    secondary: ask(`Hi ${SITE.name}, I'd like to talk about a project.`),
+    primary: ask(`Hi ${SITE.name}, I'd like to get my business online.`),
+    secondary: { label: 'See our work', href: WORK_PATH, icon: 'arrow' },
     notes: ['Free first call', 'No obligation', 'Quick replies on WhatsApp'],
   },
   businesses: [
     {
       id: 'restaurant',
-      tile: { title: 'Restaurant', sub: 'Restaurants, cafés & bars' },
+      tile: {
+        title: 'I run a restaurant',
+        sub: `Digital menu starts from ${fastMenuStarter.price} ${fastMenuStarter.period}`,
+        photos: ['/images/try/dish-tomato-soup.webp'],
+      },
+      more: { label: 'See everything you get', href: '/fast-menu' },
       eyebrow: 'QR menus · Fast Menu',
-      h1: ['Your menu, updated in ', 'seconds', ' from your phone.'],
+      heading: ['Your menu, updated in ', 'seconds', ' from your phone.'],
       intro:
         'For restaurants, cafés and bars: guests scan the QR on the table and see your menu with photos. Change a price or mark a dish sold out, and every table sees it straight away. No reprints.',
       primary: { label: 'Start the free trial', href: SITE.fastMenu.demoUrl, external: true, icon: 'arrow' },
       secondary: fastMenuVideo
         ? { label: 'Watch the 30-second tour', icon: 'play', video: { src: fastMenuVideo.src, poster: fastMenuVideo.poster, label: fastMenuVideo.label } }
         : { label: 'See how it works', href: '/fast-menu', icon: 'arrow' },
-      notes: ['15 days free', `From ${fastMenuStarter.price} ${fastMenuStarter.period}`, 'No app for guests', 'Help on WhatsApp'],
+      notes: ['15 days free', `Starts from ${fastMenuStarter.price} ${fastMenuStarter.period}`, 'No app for guests', 'Help on WhatsApp'],
       mock: {
         panel: {
           title: 'Today at The Copper Fork',
@@ -1057,14 +1084,19 @@ export const homeHero: { general: HeroContent; businesses: BusinessHero[] } = {
     },
     {
       id: 'instagram',
-      tile: { title: 'Instagram seller', sub: 'Sell on Instagram' },
+      tile: {
+        title: 'I sell on Instagram',
+        sub: `Your own store starts from ${sellersStarter.price}`,
+        photos: ['/images/try/saree-red.webp', '/images/try/saree-gold.webp', '/images/try/saree-floral.webp'],
+      },
+      more: { label: 'See everything you get', href: SELLERS_PATH },
       eyebrow: 'Online stores for Instagram sellers',
-      h1: ['Stop taking orders in ', 'DMs', '.'],
+      heading: ['Stop taking orders in ', 'DMs', '.'],
       intro:
         'Get your own store with checkout, live in 7 days. You keep selling on Instagram: customers tap your link, pick a product and pay, and you get the order with their address.',
-      primary: { label: 'Get a free preview', href: whatsappLink(sellersPage.whatsappMessage), external: true, icon: 'whatsapp' },
+      primary: { label: `See a preview for ${PREVIEW_PRICE}`, href: whatsappLink(sellersPage.whatsappMessage), external: true, icon: 'whatsapp' },
       secondary: { label: 'Watch a store reel', icon: 'play', video: { src: sellersPage.reel.src, poster: sellersPage.reel.poster, label: sellersPage.reel.label } },
-      notes: ['Free preview before you pay', 'Live in 7 days', `From ${sellersStarter.price}`, 'Help on WhatsApp'],
+      notes: [`Preview for ${PREVIEW_PRICE}`, 'Live in 7 days', `Starts from ${sellersStarter.price}`, 'Help on WhatsApp'],
       mock: {
         panel: {
           title: 'Your shop this week',
@@ -1100,12 +1132,12 @@ export const homeHero: { general: HeroContent; businesses: BusinessHero[] } = {
     },
     {
       id: 'builder',
-      tile: { title: 'Builder', sub: 'Builders & real estate' },
+      tile: { title: 'Builder', sub: 'Real estate' },
       eyebrow: 'Websites for builders',
-      h1: ['Let buyers ', 'walk through', ' the flat before they visit.'],
+      heading: ['Let buyers ', 'walk through', ' the flat before they visit.'],
       intro:
         'For builders and developers: a project website with 360° room tours and a 3D tower buyers can turn around on their phone. Serious buyers book a site visit, and you get their details.',
-      primary: { label: 'Start a project', href: '/#contact', icon: 'arrow' },
+      primary: ask(`Hi ${SITE.name}, I'm a builder and I'd like a website for my project.`),
       secondary: { label: 'See an example', href: '/work/built-environment', icon: 'arrow' },
       notes: ['Free first call', '360° and 3D tours', 'Works on any phone', 'Help on WhatsApp'],
       mock: {
@@ -1143,13 +1175,13 @@ export const homeHero: { general: HeroContent; businesses: BusinessHero[] } = {
     },
     {
       id: 'other',
-      tile: { title: 'Other business', sub: 'Software, apps & AI' },
+      tile: { title: 'Other', sub: 'Software and AI' },
       eyebrow: 'Software for your business',
-      h1: ['Swap the registers and spreadsheets for ', 'one simple app', '.'],
+      heading: ['Swap the registers and spreadsheets for ', 'one simple app', '.'],
       intro:
         'Bookings, billing, stock, staff or a portal for your customers, built around how your business already works. Add an AI assistant that answers customers on WhatsApp, day and night.',
-      primary: { label: 'Start a project', href: '/#contact', icon: 'arrow' },
-      secondary: ask(`Hi ${SITE.name}, I'd like software for my business.`),
+      primary: ask(`Hi ${SITE.name}, I'd like software for my business.`),
+      secondary: { label: 'Ask for a free call', href: '/#contact', icon: 'arrow' },
       notes: ['Free first call', 'Written plan and price', 'Works on phone and laptop', 'Help on WhatsApp'],
       mock: {
         panel: {
@@ -1186,13 +1218,13 @@ export const homeHero: { general: HeroContent; businesses: BusinessHero[] } = {
     },
     {
       id: 'events',
-      tile: { title: 'Events & invitations', sub: 'Weddings, birthdays & more' },
+      tile: { title: 'Events', sub: 'Invitations' },
       eyebrow: 'Digital invitations for weddings and events',
-      h1: ['Beautiful invitations, ', 'sent on WhatsApp', '.'],
+      heading: ['Beautiful invitations, ', 'sent on WhatsApp', '.'],
       intro:
         "For weddings, birthdays, housewarmings, family functions and business events: an invitation website with the venue map, a countdown and RSVPs, a short video invite, or a designed card. Send it on WhatsApp and know who's coming.",
-      primary: { ...ask(`Hi ${SITE.name}, I'd like an invitation for my event.`), label: 'Chat on WhatsApp' },
-      secondary: { label: 'Tell us about your event', href: '/#contact', icon: 'arrow' },
+      primary: ask(`Hi ${SITE.name}, I'd like an invitation for my event.`),
+      secondary: { label: 'Ask for a free call', href: '/#contact', icon: 'arrow' },
       notes: ['Free chat first', 'Website, video or card', 'Works on any phone', 'Help on WhatsApp'],
       mock: {
         panel: {
@@ -1234,7 +1266,7 @@ export const homePage = {
   faqs: [
     {
       q: 'How much does a website cost?',
-      a: `It depends on what you need. An online store for Instagram sellers starts from ${sellersStarter.price}, and a Fast Menu QR menu from ${fastMenuStarter.price} ${fastMenuStarter.period}. Business websites and software are priced after a free call, so you only pay for what you will use.`,
+      a: `It depends on what you need. An online store for Instagram sellers starts from ${sellersStarter.price}, and a digital menu for your restaurant starts from ${fastMenuStarter.price} ${fastMenuStarter.period}. Business websites and software are priced after a free call, so you only pay for what you will use.`,
     },
     {
       q: 'How long does it take?',

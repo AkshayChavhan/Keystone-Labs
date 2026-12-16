@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { ArrowRight } from '@phosphor-icons/react/ssr';
 import { whatsappLink } from '@/lib/site';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
@@ -10,7 +9,7 @@ interface PageHeroProps {
   eyebrow: string;
   title: string;
   intro: string;
-  /** Replaces the default "Start a project" + WhatsApp buttons. */
+  /** Replaces the default WhatsApp and "Ask for a free call" buttons. */
   actions?: ReactNode;
   whatsappMessage?: string;
   /** Shown full width under the buttons, e.g. a video. */
@@ -34,13 +33,12 @@ export function PageHero({ crumbs, eyebrow, title, intro, actions, whatsappMessa
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           {actions ?? (
             <>
-              <ButtonLink href="/#contact">
-                Get a free quote
-                <ArrowRight className="h-4 w-4" />
+              <ButtonLink href={whatsappLink(whatsappMessage)} external>
+                <WhatsAppIcon className="h-5 w-5" />
+                WhatsApp us
               </ButtonLink>
-              <ButtonLink href={whatsappLink(whatsappMessage)} external variant="secondary">
-                <WhatsAppIcon className="h-[18px] w-[18px] text-[#25D366]" />
-                Chat on WhatsApp
+              <ButtonLink href="/#contact" variant="secondary">
+                Ask for a free call
               </ButtonLink>
             </>
           )}

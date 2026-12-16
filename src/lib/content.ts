@@ -17,12 +17,10 @@ export interface Service {
   /** URL of its page: /services/<slug>. */
   slug: string;
   title: string;
-  /** Examples shown in brackets after the title on the home page card, e.g. kinds of store. */
-  titleNote?: string;
+  /** One line for the home page. */
+  short: string;
   description: string;
   icon: PhosphorIcon;
-  deliverables: string[];
-  examples: string[];
 }
 
 export interface Project {
@@ -42,14 +40,6 @@ export interface Project {
   ownProduct?: boolean;
 }
 
-export interface Solution {
-  /** The kind of business it was built for. */
-  audience: string;
-  description: string;
-  /** Ids from `projects` that show it. Unknown ids are skipped. */
-  projectIds: string[];
-}
-
 export interface Insight {
   title: string;
   excerpt: string;
@@ -67,65 +57,60 @@ export const services: Service[] = [
   {
     slug: 'business-websites',
     title: 'Business websites',
+    short: 'Looks right on every phone, shows up on Google and brings you enquiries.',
     description:
       'Fast, polished websites that make a business look established, for restaurants, shops, builders and consultants. Built to load quickly, show up on Google and turn visitors into enquiries.',
     icon: Globe,
-    deliverables: ['Looks right on every phone', 'Set up to show on Google', 'Enquiries on WhatsApp & email', 'Change text and photos yourself'],
-    examples: ['BuiltEnvironment Studio'],
   },
   {
     slug: 'saas-development',
     title: 'Software to run your business',
+    short: 'Bookings, billing, staff and stock in one place, instead of registers.',
     description:
       'Bookings, billing, staff, stock or a portal for your customers, built around how your business already works, so the spreadsheets and paper registers can go.',
     icon: SquaresFour,
-    deliverables: ['A login for each staff member', 'Each person sees only their screens', 'Reports on your phone', 'Online payments & subscriptions'],
-    examples: ['Fast Menu', 'MSG2AI'],
   },
   {
     slug: 'ai-integration',
     title: 'AI chatbots & automation',
+    short: 'Answers your customers on WhatsApp and your website, day and night.',
     description:
       "An assistant that answers your customers on WhatsApp or your website, day and night, from your own prices, policies and information. When it can't answer, it hands over to you.",
     icon: Sparkle,
-    deliverables: ['Replies on WhatsApp & your website', 'Answers from your own information', 'Hands over to a person', 'Low monthly running cost'],
-    examples: ['MSG2AI', 'AI2Story'],
   },
   {
     slug: 'ecommerce-development',
     title: 'Online stores',
-    titleNote: 'your own store, like Flipkart, Myntra or Meesho',
+    short: 'Your own shop, like Flipkart, Myntra or Meesho, with UPI, cards and cash on delivery.',
     description:
       'Your own online shop: customers pick a product and pay by UPI, card or cash on delivery, and you get the order with their address. You run products, stock and orders from your phone.',
     icon: ShoppingBag,
-    deliverables: ['UPI, cards & cash on delivery', 'Order tracking for buyers', 'Products & stock in one list', 'Run it from your phone'],
-    examples: ['SAAKIE'],
   },
 ];
 
+// Reads as "We also do a, b and c." on the home page.
 export const extraServices = [
-  'Connect the tools you already use',
-  'Fixes and updates after launch',
-  'Speed and Google check-up',
-  'Event invitations: website, video or card',
+  'connect the tools you already use',
+  'check your speed and Google listing',
+  'make event invitations as a website, video or card',
 ];
 
 export const processSteps = [
   {
-    title: 'Discover',
-    description: 'A free call about your business, what you need and your budget. Then you get a written plan and a price.',
+    title: 'We talk',
+    description: 'A free call or WhatsApp chat about your business and what you need. Then you get a written plan and a price.',
   },
   {
-    title: 'Design',
-    description: 'You see your screens and click through them before we build anything.',
+    title: 'You see it first',
+    description: 'We show you the screens on your phone, and you tell us what to change.',
   },
   {
-    title: 'Build',
-    description: 'Regular updates and a link where you can watch it come together.',
+    title: 'We build it',
+    description: 'You get regular updates and a link where you can watch it come together.',
   },
   {
-    title: 'Launch & support',
-    description: 'We put it live, show you how to use it, and stay on hand for changes after launch.',
+    title: 'You go live',
+    description: 'We put it online, show you how to use it, and stay on hand for changes.',
   },
 ];
 
@@ -427,36 +412,7 @@ export const projects: Project[] = [
   },
 ];
 
-// Only things we have built, each linked to the project that shows it.
-export const solutions: Solution[] = [
-  {
-    audience: 'Restaurants, cafés and hotels',
-    description: 'QR menus that guests open at the table, and AI assistants that answer their questions on WhatsApp.',
-    projectIds: ['fast-menu', 'ai-ambassador'],
-  },
-  {
-    audience: 'Shops and online sellers',
-    description: 'Your own online store: customers pay by UPI or card, and you run orders and stock from one screen.',
-    projectIds: ['saakie'],
-  },
-  {
-    audience: 'Builders and architects',
-    description: 'A website where buyers tour flats in 360°, turn a 3D tower around and try finishes before they visit.',
-    projectIds: ['built-environment'],
-  },
-  {
-    audience: 'Sales and marketing teams',
-    description: 'Send offers on WhatsApp and SMS, answer replies from one shared inbox with AI help, and see what worked.',
-    projectIds: ['msg2ai', 'wa-campaigns'],
-  },
-  {
-    audience: 'Education and kids',
-    description: 'A learning app with audio lessons, tracing practice, a progress page for parents and lessons they can unlock.',
-    projectIds: ['captain-kiddo'],
-  },
-];
-
-// Systems we take on but have no case study for yet. Shown as one plain sentence, not as tiles.
+// Systems we take on but have no finished project to show yet. Shown as one plain sentence.
 // Reads as "Lead and follow-up (CRM), ... and online course systems are built to order."
 export const builtToOrder = ['Lead and follow-up (CRM)', 'stock and billing (ERP)', 'job board', 'hotel booking', 'online course'];
 
@@ -483,14 +439,5 @@ export const insights: Insight[] = [
   },
 ];
 
-export const projectTypes = [
-  'Website for my business',
-  'Online store',
-  'Fast Menu for my restaurant',
-  'Software for my business',
-  'AI chatbot',
-  'Event invitation',
-  'Something else',
-];
-
-export const timelines = ['As soon as possible', 'Within a month', '1–3 months', 'Flexible'];
+/** The choices in the contact form. */
+export const businessTypes = ['Restaurant or café', 'Instagram seller', 'Builder', 'Event', 'Something else'];

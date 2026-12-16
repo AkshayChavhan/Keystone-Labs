@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react/ssr';
 import { insights, type Insight } from '@/lib/content';
 import { SITE } from '@/lib/site';
-import { LogoMark } from '@/components/brand/Logo';
+import { LogoGlyph } from '@/components/brand/Logo';
 import { Reveal } from '@/components/ui/Reveal';
 
 const dateFormat = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -49,7 +49,7 @@ export function Insights({ items = insights, author = SITE.founder.name }: { ite
                 rel="noopener noreferrer"
                 className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-8 transition-[translate,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:border-ember/40 hover:shadow-xl hover:shadow-black/5 sm:p-9"
               >
-                <LogoMark className="pointer-events-none absolute right-8 top-8 h-5 w-auto text-stone transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 sm:right-9 sm:top-9" />
+                <LogoGlyph className="pointer-events-none absolute right-8 top-8 h-5 text-stone transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 sm:right-9 sm:top-9" />
                 <div className="relative flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em]">
                   <span className="rounded-full bg-ember-soft px-3 py-1 text-ember-strong">{post.category}</span>
                   <span className="text-muted">{post.source}</span>

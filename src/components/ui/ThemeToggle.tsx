@@ -1,7 +1,9 @@
 'use client';
 
 import { Moon, Sun } from '@phosphor-icons/react/ssr';
+import { THEME_COLOR } from '@/lib/theme';
 
+// Switches between dark (the default, set in layout.tsx) and light, and remembers the choice.
 export function ThemeToggle() {
   const toggle = () => {
     // Pause every CSS transition for the swap. Otherwise cards and links fade to the new colors at
@@ -12,6 +14,7 @@ export function ThemeToggle() {
     requestAnimationFrame(() => requestAnimationFrame(() => pause.remove()));
 
     const isDark = document.documentElement.classList.toggle('dark');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? THEME_COLOR.dark : THEME_COLOR.light);
     try {
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
     } catch {
@@ -23,7 +26,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Toggle dark mode"
+      aria-label="Switch between dark and light"
       className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-body transition-colors hover:border-ink/40 hover:text-ink"
     >
       <Moon className="h-[18px] w-[18px] dark:hidden" />

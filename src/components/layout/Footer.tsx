@@ -2,15 +2,15 @@ import Link from 'next/link';
 import { Envelope, MapPin } from '@phosphor-icons/react/ssr';
 import { services } from '@/lib/content';
 import { PUNE_PATH, SELLERS_PATH } from '@/lib/pages';
-import { SITE, whatsappLink } from '@/lib/site';
+import { SITE, WORK_PATH, whatsappLink } from '@/lib/site';
 import { Logo } from '@/components/brand/Logo';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
 // The footer links every important page, which helps search engines find and weigh them.
 const COMPANY_LINKS = [
-  { label: 'Fast Menu', href: '/fast-menu' },
+  { label: 'Fast Menu for restaurants', href: '/fast-menu' },
   { label: 'Stores for Instagram sellers', href: SELLERS_PATH },
-  { label: 'Our work', href: '/#work' },
+  { label: 'Our work', href: WORK_PATH },
   { label: 'Insights', href: '/insights' },
   { label: 'Web development in Pune', href: PUNE_PATH },
   { label: 'About', href: '/#about' },
@@ -21,8 +21,8 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
-        <div>
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
+        <div className="col-span-2 lg:col-span-1">
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
             We build websites, online stores and software for businesses. Makers of{' '}
@@ -59,7 +59,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted">Contact</p>
           <ul className="space-y-3 text-sm">
             <li>

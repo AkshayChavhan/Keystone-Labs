@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { projects } from '@/lib/content';
 import { homeHero } from '@/lib/pages';
-import { HeroArch } from './HeroArch';
+import { WORK_PATH } from '@/lib/site';
+import { HeroScene } from './HeroScene';
 import { HeroSwitcher } from './HeroSwitcher';
 
 // Real projects stand in for a stats row: the first few by name, the rest as a count.
@@ -27,7 +28,7 @@ function RecentWork() {
       {remaining > 0 && (
         <>
           {' and '}
-          <Link href="/#work" className={proofLinkClass}>
+          <Link href={WORK_PATH} className={proofLinkClass}>
             {remaining} more
           </Link>
         </>
@@ -39,16 +40,18 @@ function RecentWork() {
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24">
+    <section id="top" className="relative overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-24">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        {/* No entrance animation on first paint: the copy is visible straight away and the arch carries the motion. */}
+        {/* No entrance animation on first paint: the heading and the photo tiles are there straight away. */}
         <HeroSwitcher
+          title={homeHero.title}
+          line={homeHero.line}
           general={homeHero.general}
           businesses={homeHero.businesses}
           proof={<RecentWork />}
-          art={<HeroArch />}
+          art={<HeroScene />}
         />
       </div>
     </section>

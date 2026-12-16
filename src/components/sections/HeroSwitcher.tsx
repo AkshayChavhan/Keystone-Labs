@@ -1,44 +1,75 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Buildings, Confetti, ForkKnife, Play, ShoppingBag, Wrench, X } from '@phosphor-icons/react/ssr';
-import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
+import { ArrowRight, Play, X } from '@phosphor-icons/react/ssr';
 import type { BusinessHero, HeroAction, HeroContent } from '@/lib/pages';
 import { EASE_OUT } from '@/lib/motion';
 import { ButtonLink, buttonClass } from '@/components/ui/ButtonLink';
+import { SafeImage } from '@/components/ui/SafeImage';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { HeroMock } from './HeroMock';
+import { BuilderArt, EventsArt, OtherArt } from './TileArt';
 
-const TILE_ICONS: Record<BusinessHero['id'], PhosphorIcon> = {
-  restaurant: ForkKnife,
-  instagram: ShoppingBag,
-  events: Confetti,
-  builder: Buildings,
-  other: Wrench,
+// Drawn pictures for the businesses without a real photo.
+const TILE_ART: Partial<Record<BusinessHero['id'], ComponentType>> = {
+  builder: BuilderArt,
+  events: EventsArt,
+  other: OtherArt,
 };
+
+// On hover a card rises a little and casts a shadow; a press settles it back down.
+const CARD_LIFT =
+  'transition-[translate,border-color,box-shadow,scale] duration-300 ease-out motion-safe:hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/20 motion-safe:focus-visible:-translate-y-2 active:translate-y-0 active:scale-[0.98] dark:hover:shadow-black/70';
 
 type Video = NonNullable<HeroAction['video']>;
 
 interface HeroSwitcherProps {
+  title: [string, string, string];
+  line: string;
   general: HeroContent;
   businesses: BusinessHero[];
   /** Shown under the buttons whatever is picked: links to real projects. */
   proof: ReactNode;
-  /** Shown on the right while no business is picked (the arch). */
+  /** Shown on the right while no business is picked (the 3D laptop and phone). */
   art: ReactNode;
 }
 
-// "Choose your business": each tile swaps the hero's words, buttons and sample screens for that kind
-// of business. Picking the same tile again, or "Show all", goes back to the general pitch. The page
-// is server-rendered with the general pitch, so the first paint and search engines see that.
-export function HeroSwitcher({ general, businesses, proof, art }: HeroSwitcherProps) {
+// "Choose your business": a fixed heading, two photo tiles for the main customers and smaller
+// picture tiles for the rest. Picking one swaps the panel below for that kind of business; picking it again, or
+// "Show all", goes back to the general pitch. The page is server-rendered with the
+// general pitch, so the first paint and search engines see that.
+export function HeroSwitcher({ title, line, general, businesses, proof, art }: HeroSwitcherProps) {
   const [activeId, setActiveId] = useState<BusinessHero['id'] | null>(null);
   const [video, setVideo] = useState<Video | null>(null);
+  const picker = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const active = businesses.find((b) => b.id === activeId) ?? null;
   const content = active ?? general;
   const key = activeId ?? 'general';
+  const photoTiles = businesses.filter((b) => b.tile.photos);
+  // "Other" always comes last.
+  const smallTiles = businesses
+    .filter((b) => !b.tile.photos)
+    .sort((a, b) => Number(a.id === 'other') - Number(b.id === 'other'));
+
+  const pick = (id: BusinessHero['id']) => {
+    if (id === activeId) {
+      setActiveId(null);
+      return;
+    }
+    setActiveId(id);
+    // The panel usually starts below the screen, so a click would look like it did nothing.
+    const el = panel.current;
+    if (el && el.getBoundingClientRect().top > window.innerHeight * 0.55) el.scrollIntoView({ block: 'start' });
+  };
+
+  const showAll = () => {
+    setActiveId(null);
+    picker.current?.scrollIntoView({ block: 'center' });
+  };
 
   const swap = {
     initial: reduce ? { opacity: 0 } : { opacity: 0, y: 8 },
@@ -48,99 +79,144 @@ export function HeroSwitcher({ general, businesses, proof, art }: HeroSwitcherPr
 
   return (
     <>
-      <div className="mb-10 sm:mb-14">
-        <div className="mb-4 flex items-center justify-center gap-3">
-          <p className="text-sm font-semibold text-ember-strong">Choose your business</p>
-          {active && (
-            <button
-              type="button"
-              onClick={() => setActiveId(null)}
-              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
-            >
-              <X className="h-3 w-3" />
-              Show all
-            </button>
-          )}
-        </div>
-        {/* A sideways-scrolling row on phones, all in one row on wide screens. */}
-        <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 lg:pb-0">
-          {businesses.map((business) => {
-            const Icon = TILE_ICONS[business.id];
-            const on = business.id === activeId;
-            return (
-              <li key={business.id} className="shrink-0 snap-start lg:shrink">
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  aria-controls="hero-copy"
-                  onClick={() => setActiveId(on ? null : business.id)}
-                  className={`flex h-full w-[220px] items-center gap-3 rounded-2xl border p-4 text-left transition-[border-color,background-color,box-shadow,translate] duration-200 ease-out active:scale-[0.98] lg:w-full ${
-                    on
-                      ? 'border-ember bg-ember-soft shadow-sm shadow-ember/10'
-                      : 'border-line bg-card hover:border-ember/40 motion-safe:hover:-translate-y-0.5'
-                  }`}
-                >
-                  <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${
-                      on ? 'bg-ember-strong text-on-ember' : 'bg-ember-soft text-ember-strong'
+      <h1 className="max-w-4xl font-display text-[2.2rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[3.4rem] lg:text-[4rem]">
+        {title[0]}
+        <span className="text-ember">{title[1]}</span>
+        {title[2]}
+      </h1>
+      <p className="mt-3 text-lg text-body sm:mt-5 sm:text-xl">{line}</p>
+
+      <div
+        ref={picker}
+        className="mt-6 sm:mt-9"
+      >
+        <p className="mb-3 text-sm font-semibold text-ember-strong">Choose your business</p>
+        <div className="grid gap-3 lg:grid-cols-[2.6fr_1fr] lg:gap-4">
+          <ul className="grid grid-cols-2 gap-3 lg:gap-4">
+            {photoTiles.map((business) => {
+              const on = business.id === activeId;
+              return (
+                <li key={business.id}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    aria-controls="hero-panel"
+                    onClick={() => pick(business.id)}
+                    className={`group flex h-full w-full flex-col overflow-hidden rounded-2xl border-2 bg-card text-left ${CARD_LIFT} ${
+                      on ? 'border-ember-strong shadow-lg shadow-ember/10' : 'border-line hover:border-ember/50'
                     }`}
                   >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-display text-base font-semibold leading-tight text-ink">
-                      {business.tile.title}
+                    <span className="flex aspect-[5/4] w-full gap-0.5 overflow-hidden bg-surface sm:aspect-[2/1] lg:aspect-auto lg:min-h-52 lg:flex-1">
+                      {business.tile.photos?.map((photo) => (
+                        <span key={photo} className="relative h-full flex-1">
+                          <SafeImage
+                            src={photo}
+                            alt=""
+                            fill
+                            loading="eager"
+                            sizes="(max-width: 1024px) 50vw, 420px"
+                            className="object-cover"
+                          />
+                        </span>
+                      ))}
                     </span>
-                    <span className="mt-0.5 block text-xs leading-snug text-muted">{business.tile.sub}</span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+                    <span className="flex flex-1 flex-col p-3 sm:p-5 lg:flex-none">
+                      <span className="font-display text-[1.05rem] font-semibold leading-tight text-ink sm:text-2xl">
+                        {business.tile.title}
+                      </span>
+                      <span className="mt-1.5 text-sm leading-snug text-body sm:text-base">{business.tile.sub}</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <ul className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-1 lg:gap-4">
+            {smallTiles.map((business) => {
+              const Art = TILE_ART[business.id];
+              const on = business.id === activeId;
+              return (
+                <li key={business.id}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    aria-controls="hero-panel"
+                    onClick={() => pick(business.id)}
+                    className={`flex h-full w-full flex-col overflow-hidden rounded-xl border-2 bg-card text-center ${CARD_LIFT} lg:flex-row lg:items-stretch lg:rounded-2xl lg:text-left ${
+                      on ? 'border-ember-strong shadow-lg shadow-ember/10' : 'border-line hover:border-ember/50'
+                    }`}
+                  >
+                    {Art && (
+                      <span className="block aspect-[4/3] w-full shrink-0 overflow-hidden lg:aspect-auto lg:w-[45%]">
+                        <Art />
+                      </span>
+                    )}
+                    <span className="flex flex-1 flex-col justify-center px-2 py-2.5 sm:p-4">
+                      <span className="block text-sm font-semibold leading-tight text-ink sm:text-base">
+                        {business.tile.title}
+                      </span>
+                      <span className="mt-0.5 hidden text-sm leading-snug text-muted sm:block">{business.tile.sub}</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
 
-      <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
-        <div>
-          {/* Fixed minimum height, so switching businesses doesn't make the page below jump. */}
-          <div id="hero-copy" className="lg:min-h-[27rem]">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={key} {...swap}>
-                <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-ember-strong">{content.eyebrow}</p>
+      <div
+        id="hero-panel"
+        ref={panel}
+        className="mt-12 scroll-mt-20 sm:mt-16 lg:min-h-[30rem]">
+        {active && (
+          <button
+            type="button"
+            onClick={showAll}
+            className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
+          >
+            <X className="h-3.5 w-3.5" />
+            Show all businesses
+          </button>
+        )}
+        {/* On phones the order is heading, picture, words; on wide screens the picture sits on the right. */}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={key} {...swap} className="grid gap-x-10 gap-y-7 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-[auto_1fr]">
+            <div>
+              <p className="mb-3 text-sm font-semibold text-ember-strong">{content.eyebrow}</p>
+              <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-[2.75rem]">
+                {content.heading[0]}
+                <span className="text-ember">{content.heading[1]}</span>
+                {content.heading[2]}
+              </h2>
+            </div>
 
-                <h1 className="font-display text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[3.4rem] lg:text-[3.5rem]">
-                  {content.h1[0]}
-                  <span className="text-ember">{content.h1[1]}</span>
-                  {content.h1[2]}
-                </h1>
-
-                <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{content.intro}</p>
-
-                <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <Action action={content.primary} variant="primary" onVideo={setVideo} />
-                  <Action action={content.secondary} variant="secondary" onVideo={setVideo} />
-                </div>
-                <p className="mt-4 text-sm text-muted">{content.notes.join(' · ')}</p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {proof}
-        </div>
-
-        <div className="mx-auto flex w-full max-w-[560px] items-center lg:min-h-[460px]">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={key}
-              className="w-full"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1, transition: { duration: 0.2, ease: EASE_OUT } }}
-              exit={{ opacity: 0, transition: { duration: 0.12, ease: EASE_OUT } }}
+            <div
+              className="mx-auto flex w-full max-w-[560px] items-center lg:col-start-2 lg:row-span-2 lg:row-start-1"
             >
               {active ? <HeroMock mock={active.mock} /> : art}
-            </motion.div>
-          </AnimatePresence>
-        </div>
+            </div>
+
+            <div>
+              <p className="max-w-xl text-lg leading-relaxed text-body">{content.intro}</p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Action action={content.primary} variant="primary" onVideo={setVideo} />
+                <Action action={content.secondary} variant="secondary" onVideo={setVideo} />
+              </div>
+              {active?.more && (
+                <Link
+                  href={active.more.href}
+                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-ember-strong underline-offset-4 hover:underline"
+                >
+                  {active.more.label}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
+              <p className="mt-2 text-sm text-muted">{content.notes.join(' · ')}</p>
+              {proof}
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       <VideoDialog video={video} onClose={() => setVideo(null)} />

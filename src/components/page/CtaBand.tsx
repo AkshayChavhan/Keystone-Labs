@@ -1,11 +1,10 @@
-import Link from 'next/link';
-import { ArrowRight } from '@phosphor-icons/react/ssr';
 import { whatsappLink } from '@/lib/site';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
 export function CtaBand({
-  title = "Tell us what you're building.",
-  text = 'Every project is quoted after a short, free call. Share a few details and we will get back to you soon.',
+  title = 'Want something like this?',
+  text = 'Tell us about your business. The first call is free, and you get a price before any work starts.',
   whatsappMessage,
 }: {
   title?: string;
@@ -18,22 +17,13 @@ export function CtaBand({
         <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-muted">{text}</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link
-            href="/#contact"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-ember-strong px-6 py-3.5 font-semibold text-on-ember transition-transform duration-150 ease-out motion-safe:hover:-translate-y-0.5 active:scale-[0.97]"
-          >
-            Start a project
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <a
-            href={whatsappLink(whatsappMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-line px-6 py-3.5 font-semibold text-ink transition-transform duration-150 ease-out motion-safe:hover:-translate-y-0.5 active:scale-[0.97]"
-          >
-            <WhatsAppIcon className="h-[18px] w-[18px] text-[#25D366]" />
-            Chat on WhatsApp
-          </a>
+          <ButtonLink href={whatsappLink(whatsappMessage)} external>
+            <WhatsAppIcon className="h-5 w-5" />
+            WhatsApp us
+          </ButtonLink>
+          <ButtonLink href="/#contact" variant="secondary">
+            Ask for a free call
+          </ButtonLink>
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { sellersPage } from '../pages';
+import { PREVIEW_PRICE, sellersPage } from '../pages';
 import { fromShowcase } from './helpers';
 import type { Demo } from './types';
 
@@ -181,7 +181,7 @@ export const saakiebyknk: Demo = {
     text: 'Pick the package that fits where your shop is today. You can move up later. You pay 50% to start and 50% before the store goes live.',
     plans: sellersPage.packages.map((pack) => ({
       name: pack.name,
-      price: pack.price,
+      price: pack.pricePrefix ? `${pack.pricePrefix} ${pack.price}` : pack.price,
       bestFor: `${pack.bestFor}. ${pack.delivery}. ${pack.features[0]}.`,
     })),
     note: sellersPage.pricingNotes[2],
@@ -201,7 +201,7 @@ export const saakiebyknk: Demo = {
 
   close: {
     title: 'See your own products in a store first.',
-    text: 'Send us your Instagram page on WhatsApp. We build a free preview with a few of your products, and you pay only if you decide to go ahead.',
+    text: `Send us your Instagram page on WhatsApp. For ${PREVIEW_PRICE}, we build a preview with a few of your products, so you see it before you decide.`,
     whatsappMessage: sellersPage.whatsappMessage,
   },
   live: { url: 'https://saakiebyknk.in', label: 'Open the live store' },
