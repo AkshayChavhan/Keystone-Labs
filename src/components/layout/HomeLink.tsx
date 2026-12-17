@@ -31,7 +31,8 @@ export function HomeLink({ children, className = '', onClick }: HomeLinkProps) {
         e.preventDefault();
         window.history.pushState(null, '', '/');
         window.dispatchEvent(new Event(GO_HOME_EVENT));
-        window.scrollTo({ top: 0 });
+        // Straight to the top, like a page load. A smooth scroll over a long page gets cut short.
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }}
     >
       {children}
