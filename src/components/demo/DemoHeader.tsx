@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { whatsappLink } from '@/lib/site';
 import { LogoMark } from '@/components/brand/Logo';
+import { HomeLink } from '@/components/layout/HomeLink';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { PresenterNotesToggle } from './PresenterNotes';
@@ -14,15 +15,18 @@ interface DemoHeaderProps {
   whatsappMessage?: string;
 }
 
-// The slim bar at the top of every demo page. It replaces the site's navbar there: a way back to
-// the list of demos, shortcuts to the parts of the page, and a WhatsApp button that is always in
-// reach, so the next step never depends on scrolling to the end.
+// The slim bar at the top of every demo page. It replaces the site's navbar there: the logo opens
+// the site's home page, "Demos" goes back to the list of demos, and there are shortcuts to the parts
+// of the page and a WhatsApp button that is always in reach, so the next step never depends on
+// scrolling to the end.
 export function DemoHeader({ title, sections, whatsappMessage }: DemoHeaderProps) {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:h-16 sm:gap-3 sm:px-6">
-        <Link href="/demo" aria-label="All demos" className="flex shrink-0 items-center gap-2 rounded-lg py-2 text-ink">
+        <HomeLink className="shrink-0 rounded-lg py-2">
           <LogoMark className="h-7 w-auto" />
+        </HomeLink>
+        <Link href="/demo" aria-label="All demos" className="flex shrink-0 items-center rounded-lg py-2 text-ink">
           <span className="font-display text-base font-semibold tracking-tight">Demos</span>
         </Link>
         {title && (

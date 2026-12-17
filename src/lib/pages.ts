@@ -1008,7 +1008,7 @@ export interface BusinessHero extends HeroContent {
   id: 'restaurant' | 'instagram' | 'builder' | 'other' | 'events';
   /** `photos` (shown side by side) makes it a large photo tile; without them it is a small tile with a drawing (TileArt.tsx). */
   tile: { title: string; sub: string; photos?: string[] };
-  /** The full page for this business, linked under the buttons. */
+  /** The full page for this business: a button on its card and in its panel. */
   more?: { label: string; href: string };
   mock: HeroMock;
 }
@@ -1039,7 +1039,7 @@ export const homeHero: { title: [string, string, string]; line: string; general:
         sub: `Digital menu starts from ${fastMenuStarter.price} ${fastMenuStarter.period}`,
         photos: ['/images/try/dish-tomato-soup.webp'],
       },
-      more: { label: 'See everything you get', href: '/fast-menu' },
+      more: { label: 'See full details', href: FAST_MENU_PATH },
       eyebrow: 'QR menus · Fast Menu',
       heading: ['Your menu, updated in ', 'seconds', ' from your phone.'],
       intro:
@@ -1089,7 +1089,7 @@ export const homeHero: { title: [string, string, string]; line: string; general:
         sub: `Your own store starts from ${sellersStarter.price}`,
         photos: ['/images/try/saree-red.webp', '/images/try/saree-gold.webp', '/images/try/saree-floral.webp'],
       },
-      more: { label: 'See everything you get', href: SELLERS_PATH },
+      more: { label: 'See full details', href: SELLERS_PATH },
       eyebrow: 'Online stores for Instagram sellers',
       heading: ['Stop taking orders in ', 'DMs', '.'],
       intro:

@@ -7,6 +7,7 @@ import { ArrowRight, Play, X } from '@phosphor-icons/react/ssr';
 import type { BusinessHero, HeroAction, HeroContent } from '@/lib/pages';
 import { EASE_OUT } from '@/lib/motion';
 import { ButtonLink, buttonClass } from '@/components/ui/ButtonLink';
+import { GO_HOME_EVENT } from '@/components/layout/HomeLink';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { HeroMock } from './HeroMock';
@@ -21,7 +22,7 @@ const TILE_ART: Partial<Record<BusinessHero['id'], ComponentType>> = {
 
 // On hover a card rises a little and casts a shadow; a press settles it back down.
 const CARD_LIFT =
-  'transition-[translate,border-color,box-shadow,scale] duration-300 ease-out motion-safe:hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/20 motion-safe:focus-visible:-translate-y-2 active:translate-y-0 active:scale-[0.98] dark:hover:shadow-black/70';
+  'transition-[translate,border-color,box-shadow,scale] duration-300 ease-out motion-safe:hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/20 motion-safe:focus-visible:-translate-y-2 motion-safe:has-[:focus-visible]:-translate-y-2 active:translate-y-0 active:scale-[0.98] dark:hover:shadow-black/70';
 
 type Video = NonNullable<HeroAction['video']>;
 
@@ -66,6 +67,13 @@ export function HeroSwitcher({ title, line, general, businesses, proof, art }: H
     if (el && el.getBoundingClientRect().top > window.innerHeight * 0.55) el.scrollIntoView({ block: 'start' });
   };
 
+  // Clicking the logo on this page goes back to the start.
+  useEffect(() => {
+    const reset = () => setActiveId(null);
+    window.addEventListener(GO_HOME_EVENT, reset);
+    return () => window.removeEventListener(GO_HOME_EVENT, reset);
+  }, []);
+
   const showAll = () => {
     setActiveId(null);
     picker.current?.scrollIntoView({ block: 'center' });
@@ -96,15 +104,20 @@ export function HeroSwitcher({ title, line, general, businesses, proof, art }: H
             {photoTiles.map((business) => {
               const on = business.id === activeId;
               return (
-                <li key={business.id}>
+                // The card opens its section below; the button at the bottom goes to the full page.
+                <li
+                  key={business.id}
+                  className={`flex flex-col overflow-hidden rounded-2xl border-2 bg-card ${CARD_LIFT} ${
+                    on ? 'border-ember-strong shadow-lg shadow-ember/10' : 'border-line hover:border-ember/50'
+                  }`}
+                >
                   <button
                     type="button"
                     aria-pressed={on}
                     aria-controls="hero-panel"
                     onClick={() => pick(business.id)}
-                    className={`group flex h-full w-full flex-col overflow-hidden rounded-2xl border-2 bg-card text-left ${CARD_LIFT} ${
-                      on ? 'border-ember-strong shadow-lg shadow-ember/10' : 'border-line hover:border-ember/50'
-                    }`}
+                    className="flex w-full flex-1 flex-col text-left"
+                    style={{ outlineOffset: -4 }}
                   >
                     <span className="flex aspect-[5/4] w-full gap-0.5 overflow-hidden bg-surface sm:aspect-[2/1] lg:aspect-auto lg:min-h-52 lg:flex-1">
                       {business.tile.photos?.map((photo) => (
@@ -127,6 +140,16 @@ export function HeroSwitcher({ title, line, general, businesses, proof, art }: H
                       <span className="mt-1.5 text-sm leading-snug text-body sm:text-base">{business.tile.sub}</span>
                     </span>
                   </button>
+                  {business.more && (
+                    <Link
+                      href={business.more.href}
+                      className="mx-3 mb-3 flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-ember-strong px-2 text-sm font-semibold text-on-ember transition-colors hover:bg-ember sm:mx-5 sm:mb-5 sm:text-base"
+                    >
+                      {business.more.label}
+                      <span className="sr-only">: {business.tile.title}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  )}
                 </li>
               );
             })}
@@ -189,6 +212,13 @@ export function HeroSwitcher({ title, line, general, businesses, proof, art }: H
                 <span className="text-ember">{content.heading[1]}</span>
                 {content.heading[2]}
               </h2>
+              {/* Phones get it here, before the picture; wide screens have it beside the other buttons. */}
+              {active?.more && (
+                <Link href={active.more.href} className={buttonClass('primary', 'mt-5 w-full lg:hidden')}>
+                  {active.more.label}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
             </div>
 
             <div
@@ -199,20 +229,17 @@ export function HeroSwitcher({ title, line, general, businesses, proof, art }: H
 
             <div>
               <p className="max-w-xl text-lg leading-relaxed text-body">{content.intro}</p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Action action={content.primary} variant="primary" onVideo={setVideo} />
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                {active?.more && (
+                  <Link href={active.more.href} className={buttonClass('primary', 'max-lg:hidden')}>
+                    {active.more.label}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
+                <Action action={content.primary} variant={active?.more ? 'secondary' : 'primary'} onVideo={setVideo} />
                 <Action action={content.secondary} variant="secondary" onVideo={setVideo} />
               </div>
-              {active?.more && (
-                <Link
-                  href={active.more.href}
-                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-ember-strong underline-offset-4 hover:underline"
-                >
-                  {active.more.label}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              )}
-              <p className="mt-2 text-sm text-muted">{content.notes.join(' · ')}</p>
+              <p className="mt-4 text-sm text-muted">{content.notes.join(' · ')}</p>
               {proof}
             </div>
           </motion.div>

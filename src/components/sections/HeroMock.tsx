@@ -79,11 +79,11 @@ export function HeroMock({ mock }: { mock: HeroMockData }) {
             Live
           </span>
         </div>
-        <div className="mt-3 grid grid-cols-3 gap-2">
+        <div className="mt-3 grid grid-cols-3 gap-1 sm:gap-2">
           {panel.stats.map((stat) => (
-            <div key={stat.label} className="rounded-xl bg-surface px-2.5 py-2">
+            <div key={stat.label} className="min-w-0 rounded-xl bg-surface px-1.5 py-2 sm:px-2.5">
               <p className="text-[10px] leading-tight text-muted sm:text-[11px]">{stat.label}</p>
-              <p className="mt-1 whitespace-nowrap font-display text-sm font-semibold text-ink sm:text-lg">{stat.value}</p>
+              <p className="mt-1 whitespace-nowrap font-display text-xs font-semibold tracking-tight text-ink sm:text-lg">{stat.value}</p>
             </div>
           ))}
         </div>

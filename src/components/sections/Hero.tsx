@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { projects } from '@/lib/content';
-import { homeHero } from '@/lib/pages';
+import { FAST_MENU_PATH, SELLERS_PATH, homeHero } from '@/lib/pages';
 import { WORK_PATH } from '@/lib/site';
 import { HeroScene } from './HeroScene';
 import { HeroSwitcher } from './HeroSwitcher';
@@ -38,6 +38,9 @@ function RecentWork() {
   );
 }
 
+// Where the orange stone in the 3D picture goes. Events have no page of their own yet.
+const SCENE_LINKS = { restaurant: FAST_MENU_PATH, instagram: SELLERS_PATH, events: '/#contact' };
+
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-24">
@@ -51,7 +54,7 @@ export function Hero() {
           general={homeHero.general}
           businesses={homeHero.businesses}
           proof={<RecentWork />}
-          art={<HeroScene />}
+          art={<HeroScene links={SCENE_LINKS} />}
         />
       </div>
     </section>
