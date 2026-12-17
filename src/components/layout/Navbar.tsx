@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { List, X } from '@phosphor-icons/react/ssr';
-import { NAV_LINKS, SITE, whatsappLink } from '@/lib/site';
+import { NAV_LINKS, whatsappLink } from '@/lib/site';
 import { EASE_OUT } from '@/lib/motion';
 import { Logo } from '@/components/brand/Logo';
+import { HomeLink } from '@/components/layout/HomeLink';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
@@ -44,9 +45,9 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-[72px] sm:px-6">
-        <Link href="/" aria-label={`${SITE.name}, home`} onClick={() => setOpen(false)} className="shrink-0">
+        <HomeLink onClick={() => setOpen(false)} className="shrink-0">
           <Logo />
-        </Link>
+        </HomeLink>
 
         <ul className="hidden items-center gap-1 xl:flex">
           {NAV_LINKS.map((link) => (

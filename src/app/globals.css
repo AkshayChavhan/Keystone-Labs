@@ -146,6 +146,21 @@ body {
   animation: scene-flip 700ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/* The orange stone is a link: it comes forward a little when pointed at, and sinks when pressed. */
+.scene-stone {
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) {
+  .scene-stone:hover {
+    transform: translateZ(26px);
+  }
+}
+
+.scene-stone:active {
+  transform: translateZ(-14px);
+}
+
 .scene-glare {
   background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.16) 46%, rgb(255 255 255 / 0.05) 56%, transparent 62%);
   animation: scene-glare 7s ease-in-out infinite alternate;

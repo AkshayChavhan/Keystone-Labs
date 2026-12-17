@@ -4,6 +4,7 @@ import { services } from '@/lib/content';
 import { PUNE_PATH, SELLERS_PATH } from '@/lib/pages';
 import { SITE, WORK_PATH, whatsappLink } from '@/lib/site';
 import { Logo } from '@/components/brand/Logo';
+import { HomeLink } from '@/components/layout/HomeLink';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
 // The footer links every important page, which helps search engines find and weigh them.
@@ -23,7 +24,9 @@ export function Footer() {
     <footer className="border-t border-line bg-surface">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
         <div className="col-span-2 lg:col-span-1">
-          <Logo />
+          <HomeLink className="inline-block">
+            <Logo />
+          </HomeLink>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
             We build websites, online stores and software for businesses. Makers of{' '}
             <Link href="/fast-menu" className="font-medium text-ink underline-offset-4 hover:underline">

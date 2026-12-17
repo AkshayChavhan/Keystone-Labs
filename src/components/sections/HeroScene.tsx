@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
+import Link from 'next/link';
 import { useReducedMotion } from 'framer-motion';
-import { CalendarDots, CallBell, Code, Cpu, Globe, InstagramLogo, ShoppingCart } from '@phosphor-icons/react/ssr';
+import { ArrowRight, CalendarDots, CallBell, Code, Cpu, Globe, InstagramLogo, ShoppingCart } from '@phosphor-icons/react/ssr';
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
 import { SafeImage } from '@/components/ui/SafeImage';
 
@@ -23,8 +24,10 @@ const box = (x: number, y: number, w: number, h: number): CSSProperties => ({
 const solid: CSSProperties = { transformStyle: 'preserve-3d' };
 const layers = (n: number) => Array.from({ length: n }, (_, i) => i);
 
+type SceneId = 'restaurant' | 'instagram' | 'events';
+
 interface Scene {
-  id: string;
+  id: SceneId;
   label: string[];
   icon: PhosphorIcon;
   laptop: string;
@@ -57,7 +60,12 @@ const SCENES: Scene[] = [
 
 const SHOW_MS = 4000;
 
-export function HeroScene() {
+interface HeroSceneProps {
+  /** Where the orange stone goes, by scene id. */
+  links: Record<SceneId, string>;
+}
+
+export function HeroScene({ links }: HeroSceneProps) {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
   // Counts every change, so the phone always spins the same way round.
@@ -66,6 +74,8 @@ export function HeroScene() {
   const root = useRef<HTMLDivElement>(null);
   // Loops for as long as it is on screen. It holds still for visitors who ask their device for less motion.
   const playing = inView && !reduce;
+  // Waits while the stone is pointed at or focused, so it can't change just as it is clicked.
+  const [held, setHeld] = useState(false);
 
   useEffect(() => {
     const el = root.current;
@@ -76,13 +86,13 @@ export function HeroScene() {
   }, []);
 
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || held) return;
     const timer = setInterval(() => {
       setIndex((i) => (i + 1) % SCENES.length);
       setTurns((t) => t + 1);
     }, SHOW_MS);
     return () => clearInterval(timer);
-  }, [playing]);
+  }, [playing, held]);
 
   // With a mouse, the devices lean a little towards the pointer.
   const lean = (e: PointerEvent<HTMLDivElement>) => {
@@ -99,29 +109,32 @@ export function HeroScene() {
   return (
     <div ref={root} className="w-full" style={{ containerType: 'inline-size' }}>
       <div
-        role="img"
-        aria-label={`A laptop and a phone showing websites we make for a restaurant, an Instagram shop and a wedding. Around them: Websites, Software, AI and Online stores.`}
         onPointerMove={lean}
         onPointerLeave={unlean}
         className={playing ? '' : 'scene-still'}
         style={{ '--u': 'calc(100cqw / 600)', position: 'relative', height: u(592) } as CSSProperties}
       >
-        <div aria-hidden="true" className="absolute inset-x-0" style={{ top: u(-20), height: u(612) }}>
+        <p className="sr-only">
+          A laptop and a phone showing websites we make for a restaurant, an Instagram shop and a wedding.
+        </p>
+        <div className="absolute inset-x-0" style={{ top: u(-20), height: u(612) }}>
           {/* Warm glow behind everything */}
           <div
+            aria-hidden="true"
             className="rounded-full"
             style={{ ...box(50, 90, 500, 500), background: 'radial-gradient(closest-side, var(--ember-soft) 55%, transparent)' }}
           />
-          <Arch scene={SCENES[index]} />
+          <Arch scene={SCENES[index]} href={links[SCENES[index].id]} onHold={setHeld} />
 
           <p
-            className="text-center font-semibold text-ink"
+            className="pointer-events-none text-center font-semibold text-ink"
             style={{ ...box(150, 176, 300, 56), fontSize: u(21), lineHeight: u(27) }}
           >
             Complete digital solutions for your business
           </p>
 
-          <div className="scene-lean absolute inset-0" style={{ perspective: u(1500), perspectiveOrigin: '50% 55%' }}>
+          {/* Covers the arch, so it lets clicks through to the stone. */}
+          <div aria-hidden="true" className="scene-lean pointer-events-none absolute inset-0" style={{ perspective: u(1500), perspectiveOrigin: '50% 55%' }}>
             <div className="scene-lean-inner absolute inset-0" style={{ ...solid, transformOrigin: `50% ${u(470)}` }}>
               <div className="scene-sway absolute inset-0" style={{ ...solid, transformOrigin: `50% ${u(470)}` }}>
                 {/* Shadow on the table */}
@@ -155,13 +168,14 @@ const SIDES: { label: string[]; icon: PhosphorIcon; x: number; y: number; tilt: 
   { label: ['Online', 'stores'], icon: ShoppingCart, x: 480, y: 146, tilt: 62, turn: -24, tint: '#ecd7f2', ink: '#57246b' },
 ];
 
-function Arch({ scene }: { scene: Scene }) {
+function Arch({ scene, href, onHold }: { scene: Scene; href: string; onHold: (held: boolean) => void }) {
   const Icon = scene.icon;
   return (
     <div className="absolute inset-0" style={{ perspective: u(900), perspectiveOrigin: '50% 20%' }}>
       {SIDES.map((side, i) => (
         <div
           key={side.label[0]}
+          aria-hidden="true"
           className="scene-float"
           style={{ ...box(side.x, side.y, 110, 110), ...solid, animationDelay: `${i * -1.3}s` }}
         >
@@ -200,8 +214,19 @@ function Arch({ scene }: { scene: Scene }) {
         </div>
       ))}
 
-      {/* The centre stone. The key restarts its flip each time the business changes. */}
-      <div key={scene.id} className="scene-flip" style={{ ...box(166, 28, 268, 130), ...solid }}>
+      {/* The centre stone, a link to the business it shows. The key on the inside restarts the flip each
+          time the business changes; the link itself stays, so it keeps keyboard focus. */}
+      <Link
+        href={href}
+        aria-label={`${scene.label.join(' ')}: find out more`}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && onHold(true)}
+        onPointerLeave={() => onHold(false)}
+        onFocus={(e) => onHold(e.currentTarget.matches(':focus-visible'))}
+        onBlur={() => onHold(false)}
+        className="scene-stone block"
+        style={{ ...box(166, 28, 268, 130), ...solid }}
+      >
+        <div key={scene.id} className="scene-flip absolute inset-0" style={solid}>
         {layers(11).map((n) => (
           <svg
             key={n}
@@ -230,7 +255,15 @@ function Arch({ scene }: { scene: Scene }) {
             ))}
           </span>
         </div>
-      </div>
+        {/* A small arrow, so it looks like something to press */}
+        <span
+          className="absolute flex items-center justify-center rounded-full bg-white text-brand"
+          style={{ right: u(27), top: u(24), width: u(30), height: u(30), transform: `translateZ(${u(12)})` }}
+        >
+          <ArrowRight weight="bold" style={{ width: u(17), height: u(17) }} />
+        </span>
+        </div>
+      </Link>
     </div>
   );
 }
