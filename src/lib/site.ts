@@ -42,7 +42,10 @@ export const SITE = {
 
   fastMenu: {
     name: 'Fast Menu',
-    demoUrl: 'https://fastmenu-app.netlify.app/',
+    // The app itself, on its own Netlify site (separate repo: fast_menu). Owners sign up and sign in
+    // here, and the live demo menus are here too. The old netlify.app and vercel.app addresses
+    // forward to it.
+    appUrl: 'https://menu.makemeonline.in/',
   },
 } as const;
 

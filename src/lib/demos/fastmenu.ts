@@ -231,5 +231,5 @@ export const fastmenu: Demo = {
     text: 'Message us on WhatsApp with a photo of your menu. We set it up, and you see it working on your own tables before you pay anything.',
     whatsappMessage: `Hi ${SITE.name}, I saw the Fast Menu demo and would like to try it for my restaurant.`,
   },
-  live: { url: SITE.fastMenu.demoUrl, label: 'Open the live demo' },
+  live: { url: SITE.fastMenu.appUrl, label: 'Open the live demo' },
 };

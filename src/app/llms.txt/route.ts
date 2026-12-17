@@ -35,7 +35,7 @@ ${servicesList}
 
 ## Product
 
-- [${SITE.fastMenu.name}](${absoluteUrl('/fast-menu')}): ${fastMenuPage.metaDescription} Live demo: ${SITE.fastMenu.demoUrl}
+- [${SITE.fastMenu.name}](${absoluteUrl('/fast-menu')}): ${fastMenuPage.metaDescription} App and live demo: ${SITE.fastMenu.appUrl}
 
 ## For Instagram sellers
 

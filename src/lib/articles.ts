@@ -75,7 +75,7 @@ This guide covers why owners switch, what separates a good QR menu from a frustr
 
 ## Where Fast Menu fits
 
-We built [Fast Menu](/fast-menu) to do exactly the above: guests scan and browse with no app, owners edit prices and mark dishes sold out from their phone, and the QR studio produces print-ready table tents and stickers. If you run a restaurant, café or hotel and want to see it in action, try the [live demo](https://fastmenu-app.netlify.app/) or [get in touch](/#contact).
+We built [Fast Menu](/fast-menu) to do exactly the above: guests scan and browse with no app, owners edit prices and mark dishes sold out from their phone, and the QR studio produces print-ready table tents and stickers. If you run a restaurant, café or hotel and want to see it in action, try the [live demo](https://menu.makemeonline.in/) or [get in touch](/#contact).
 `,
   },
   {

@@ -1044,7 +1044,7 @@ export const homeHero: { title: [string, string, string]; line: string; general:
       heading: ['Your menu, updated in ', 'seconds', ' from your phone.'],
       intro:
         'For restaurants, cafés and bars: guests scan the QR on the table and see your menu with photos. Change a price or mark a dish sold out, and every table sees it straight away. No reprints.',
-      primary: { label: 'Start the free trial', href: SITE.fastMenu.demoUrl, external: true, icon: 'arrow' },
+      primary: { label: 'Start the free trial', href: SITE.fastMenu.appUrl, external: true, icon: 'arrow' },
       secondary: fastMenuVideo
         ? { label: 'Watch the 30-second tour', icon: 'play', video: { src: fastMenuVideo.src, poster: fastMenuVideo.poster, label: fastMenuVideo.label } }
         : { label: 'See how it works', href: '/fast-menu', icon: 'arrow' },
