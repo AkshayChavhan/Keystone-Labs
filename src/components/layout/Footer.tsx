@@ -9,6 +9,8 @@ import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 // The footer links every important page, which helps search engines find and weigh them.
 const COMPANY_LINKS = [
   { label: 'Fast Menu for restaurants', href: '/fast-menu' },
+  // The Fast Menu app, for restaurants that already use it.
+  { label: 'Fast Menu sign in', href: `${SITE.fastMenu.appUrl}login` },
   { label: 'Stores for Instagram sellers', href: SELLERS_PATH },
   { label: 'Our work', href: WORK_PATH },
   { label: 'Insights', href: '/insights' },

@@ -11,6 +11,7 @@ import {
   Wine,
 } from '@phosphor-icons/react/ssr';
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
+import { SITE } from './site';
 import type { CarouselVideo } from '@/components/ui/ImageCarousel';
 
 export interface Service {
@@ -191,7 +192,7 @@ export const projects: Project[] = [
     tech: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Zod'],
     cover: '/images/fast-menu1.png',
     images: fastMenuImages,
-    link: 'https://fastmenu-app.netlify.app/',
+    link: SITE.fastMenu.appUrl,
     ownProduct: true,
   },
   {

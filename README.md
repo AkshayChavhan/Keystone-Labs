@@ -19,7 +19,7 @@ npm run lint
 | --- | --- | --- |
 | Home | `/` | `src/app/page.tsx`, `src/components/sections/` |
 | Service pages | `/services/<slug>` | `src/lib/pages.ts` (`servicePages`) |
-| Fast Menu product page | `/fast-menu` | `src/lib/pages.ts` (`fastMenuPage`) |
+| Fast Menu product page | `/fast-menu` | `src/lib/pages.ts` (`fastMenuPage`). The app itself is a separate repo (`fast_menu`) at https://menu.makemeonline.in, set in `SITE.fastMenu.appUrl`. |
 | Pune page | `/web-development-pune` | `src/lib/pages.ts` (`punePage`) |
 | Case studies | `/work/<project id>` | `src/lib/content.ts` (`projects`) |
 | Articles | `/insights`, `/insights/<slug>` | `src/lib/articles.ts` |

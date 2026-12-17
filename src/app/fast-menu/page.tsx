@@ -55,7 +55,7 @@ export default function FastMenuPage() {
         intro={fastMenuPage.intro}
         actions={
           <>
-            <ButtonLink href={SITE.fastMenu.demoUrl} external>
+            <ButtonLink href={SITE.fastMenu.appUrl} external>
               Try the live demo
               <ArrowUpRight className="h-4 w-4" />
             </ButtonLink>
@@ -107,7 +107,7 @@ export default function FastMenuPage() {
                   ))}
                 </ul>
                 <div className="mt-7 flex">
-                  <ButtonLink href={SITE.fastMenu.demoUrl} external variant="secondary" className="w-full">
+                  <ButtonLink href={SITE.fastMenu.appUrl} external variant="secondary" className="w-full">
                     Start the free trial
                     <ArrowUpRight className="h-4 w-4" />
                   </ButtonLink>
