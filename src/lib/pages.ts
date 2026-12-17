@@ -1007,7 +1007,7 @@ export interface HeroMock {
 export interface BusinessHero extends HeroContent {
   id: 'restaurant' | 'instagram' | 'builder' | 'other' | 'events';
   /** `photos` (shown side by side) makes it a large photo tile; without them it is a small tile with a drawing (TileArt.tsx). */
-  tile: { title: string; sub: string; photos?: string[] };
+  tile: { title: string; sub: string; photos?: string[]; /** CSS object-position for the photos. */ photoPosition?: string };
   /** The full page for this business: a button on its card and in its panel. */
   more?: { label: string; href: string };
   mock: HeroMock;
@@ -1037,7 +1037,9 @@ export const homeHero: { title: [string, string, string]; line: string; general:
       tile: {
         title: 'I run a restaurant',
         sub: `Digital menu starts from ${fastMenuStarter.price} ${fastMenuStarter.period}`,
-        photos: ['/images/try/dish-tomato-soup.webp'],
+        photos: ['/images/home/restaurant-qr-table.webp'],
+        // Keeps the waiter's face in view when the tile is wide.
+        photoPosition: '50% 10%',
       },
       more: { label: 'See full details', href: FAST_MENU_PATH },
       eyebrow: 'QR menus · Fast Menu',
@@ -1087,7 +1089,7 @@ export const homeHero: { title: [string, string, string]; line: string; general:
       tile: {
         title: 'I sell on Instagram',
         sub: `Your own store starts from ${sellersStarter.price}`,
-        photos: ['/images/try/saree-red.webp', '/images/try/saree-gold.webp', '/images/try/saree-floral.webp'],
+        photos: ['/images/home/saree-red.webp', '/images/home/saree-yellow.webp', '/images/home/saree-purple.webp'],
       },
       more: { label: 'See full details', href: SELLERS_PATH },
       eyebrow: 'Online stores for Instagram sellers',

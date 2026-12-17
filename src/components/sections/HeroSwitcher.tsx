@@ -127,8 +127,9 @@ export function HeroSwitcher({ title, line, general, businesses, proof, art }: H
                             alt=""
                             fill
                             loading="eager"
-                            sizes="(max-width: 1024px) 50vw, 420px"
+                            sizes={`(max-width: 1024px) ${50 / business.tile.photos!.length}vw, ${420 / business.tile.photos!.length}px`}
                             className="object-cover"
+                            style={{ objectPosition: business.tile.photoPosition }}
                           />
                         </span>
                       ))}
