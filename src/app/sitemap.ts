@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { publishedArticles } from '@/lib/articles';
-import { projects } from '@/lib/content';
+import { searchableProjects } from '@/lib/content';
 import { PUNE_PATH, RESTAURANT_SITES_PATH, SELLERS_PATH, servicePages } from '@/lib/pages';
 import { absoluteUrl } from '@/lib/seo';
 import { WORK_PATH } from '@/lib/site';
@@ -28,6 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...page(`/insights/${article.slug}`, 0.6),
       lastModified: new Date(`${article.date}T00:00:00Z`),
     })),
-    ...projects.map((project) => page(`/work/${project.id}`, 0.6)),
+    ...searchableProjects.map((project) => page(`/work/${project.id}`, 0.6)),
   ];
 }

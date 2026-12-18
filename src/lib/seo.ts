@@ -17,11 +17,13 @@ interface PageMetaInput {
   /** Used as the page's <title> as-is, without the " | Brand" suffix. */
   absoluteTitle?: boolean;
   type?: 'website' | 'article';
+  /** Ask search engines not to list the page (it stays open to visitors). */
+  hideFromSearch?: boolean;
 }
 
 // Every page gets a canonical URL and share-card tags, so Google and link previews agree on the
 // page's address and title. The default share image is app/opengraph-image.tsx.
-export function pageMetadata({ title, description, path, absoluteTitle, type = 'website' }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, absoluteTitle, type = 'website', hideFromSearch }: PageMetaInput): Metadata {
   const image = { url: '/opengraph-image', width: 1200, height: 630, alt: SITE.name };
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -29,6 +31,8 @@ export function pageMetadata({ title, description, path, absoluteTitle, type = '
     alternates: { canonical: path },
     openGraph: { type, url: path, siteName: SITE.name, title, description, locale: 'en_IN', images: [image] },
     twitter: { card: 'summary_large_image', title, description, images: [image.url] },
+    // Visitors can still open the page; Google and other search engines are asked not to list it.
+    ...(hideFromSearch && { robots: { index: false, follow: true } }),
   };
 }
 

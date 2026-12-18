@@ -15,14 +15,16 @@ interface WebsiteTabsProps {
   kinds: WebsiteSampleKind[];
   tab: string;
   onTab: (id: string) => void;
+  /** Adds the last "Software & AI" tab, whose content the home hero panel draws. */
+  withSoftware?: boolean;
 }
 
 // "Get Website for Business": one tab per kind of business, plus "Software & AI" last. A kind with
 // samples shows them in a sideways strip; one without says they are on the way. The Software & AI tab's
 // content is drawn by the hero panel itself, under these tabs.
-export function WebsiteTabs({ kinds, tab, onTab }: WebsiteTabsProps) {
+export function WebsiteTabs({ kinds, tab, onTab, withSoftware = true }: WebsiteTabsProps) {
   const list = useRef<HTMLDivElement>(null);
-  const ids = [...kinds.map((k) => k.id), SOFTWARE_TAB];
+  const ids = [...kinds.map((k) => k.id), ...(withSoftware ? [SOFTWARE_TAB] : [])];
   const kind = kinds.find((k) => k.id === tab);
 
   // Arrow keys move between tabs, as screen-reader users expect.
@@ -78,18 +80,20 @@ export function WebsiteTabs({ kinds, tab, onTab }: WebsiteTabsProps) {
             )}
           </button>
         ))}
-        <button
-          type="button"
-          role="tab"
-          data-tab={SOFTWARE_TAB}
-          aria-selected={tab === SOFTWARE_TAB}
-          aria-controls="website-tab-panel"
-          tabIndex={tab === SOFTWARE_TAB ? 0 : -1}
-          onClick={() => onTab(SOFTWARE_TAB)}
-          className={tabClass(tab === SOFTWARE_TAB)}
-        >
-          Software &amp; AI
-        </button>
+        {withSoftware && (
+          <button
+            type="button"
+            role="tab"
+            data-tab={SOFTWARE_TAB}
+            aria-selected={tab === SOFTWARE_TAB}
+            aria-controls="website-tab-panel"
+            tabIndex={tab === SOFTWARE_TAB ? 0 : -1}
+            onClick={() => onTab(SOFTWARE_TAB)}
+            className={tabClass(tab === SOFTWARE_TAB)}
+          >
+            Software &amp; AI
+          </button>
+        )}
       </div>
 
       {kind && (

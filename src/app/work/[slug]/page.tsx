@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: project.subtitle.trim() ? `${project.name}: ${project.subtitle}` : `${project.name}, a project by ${SITE.name}`,
     description: project.summary,
     path: `/work/${project.id}`,
+    hideFromSearch: project.hideFromSearch,
   });
 }
 
