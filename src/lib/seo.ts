@@ -17,14 +17,24 @@ interface PageMetaInput {
   /** Used as the page's <title> as-is, without the " | Brand" suffix. */
   absoluteTitle?: boolean;
   type?: 'website' | 'article';
+  /** The page's own share picture (e.g. '/fast-menu/opengraph-image'); the site-wide one otherwise. */
+  image?: string;
   /** Ask search engines not to list the page (it stays open to visitors). */
   hideFromSearch?: boolean;
 }
 
 // Every page gets a canonical URL and share-card tags, so Google and link previews agree on the
 // page's address and title. The default share image is app/opengraph-image.tsx.
-export function pageMetadata({ title, description, path, absoluteTitle, type = 'website', hideFromSearch }: PageMetaInput): Metadata {
-  const image = { url: '/opengraph-image', width: 1200, height: 630, alt: SITE.name };
+export function pageMetadata({
+  title,
+  description,
+  path,
+  absoluteTitle,
+  type = 'website',
+  hideFromSearch,
+  image: imageUrl = '/opengraph-image',
+}: PageMetaInput): Metadata {
+  const image = { url: imageUrl, width: 1200, height: 630, alt: title };
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,

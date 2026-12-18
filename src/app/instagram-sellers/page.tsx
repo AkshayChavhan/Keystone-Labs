@@ -33,6 +33,7 @@ export const metadata: Metadata = pageMetadata({
   title: sellersPage.metaTitle,
   description: sellersPage.metaDescription,
   path: SELLERS_PATH,
+  image: `${SELLERS_PATH}/opengraph-image`,
 });
 
 // One icon per item in sellersPage.includes, in the same order.

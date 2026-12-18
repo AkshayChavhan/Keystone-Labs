@@ -18,6 +18,7 @@ export const metadata: Metadata = pageMetadata({
   title: page.metaTitle,
   description: page.metaDescription,
   path: RESTAURANT_SITES_PATH,
+  image: `${RESTAURANT_SITES_PATH}/opengraph-image`,
 });
 
 // One design on a laptop, with its phone version in front.
