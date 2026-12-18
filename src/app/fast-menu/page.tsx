@@ -25,6 +25,7 @@ export const metadata: Metadata = pageMetadata({
   description: fastMenuPage.metaDescription,
   path: PATH,
   absoluteTitle: true,
+  image: `${PATH}/opengraph-image`,
 });
 
 // Offers are left out of the structured data; the plans and prices are shown in the Plans section below.
