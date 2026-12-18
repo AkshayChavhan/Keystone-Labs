@@ -10,6 +10,7 @@ import { PageHero } from '@/components/page/PageHero';
 import { FaqList } from '@/components/page/FaqList';
 import { CtaBand } from '@/components/page/CtaBand';
 import { ProjectGrid } from '@/components/page/ProjectGrid';
+import { WebsiteSamples } from '@/components/page/WebsiteSamples';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -47,6 +48,8 @@ export default async function ServicePage({ params }: Props) {
         intro={page.intro}
         whatsappMessage={`Hi, I'm interested in ${page.eyebrow.toLowerCase()}.`}
       />
+
+      {page.websiteSamples && <WebsiteSamples />}
 
       <section className="border-t border-line bg-surface py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_2fr]">

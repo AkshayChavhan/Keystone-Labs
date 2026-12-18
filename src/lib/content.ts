@@ -40,6 +40,8 @@ export interface Project {
   link?: string;
   status?: string;
   ownProduct?: boolean;
+  /** Shown on the site, but kept out of Google and AI listings: not a product of ours. */
+  hideFromSearch?: boolean;
 }
 
 export interface Insight {
@@ -259,6 +261,7 @@ export const projects: Project[] = [
   },
   {
     id: 'ai-ambassador',
+    hideFromSearch: true,
     name: 'AI Ambassador',
     subtitle: 'AI assistant for hotels and venues',
     category: 'Hotels & venues · AI',
@@ -282,6 +285,7 @@ export const projects: Project[] = [
   },
   {
     id: 'wa-campaigns',
+    hideFromSearch: true,
     name: 'WhatsApp Campaigns',
     subtitle: 'WhatsApp marketing tool',
     category: 'WhatsApp marketing',
@@ -305,6 +309,7 @@ export const projects: Project[] = [
   },
   {
     id: 'msg2ai',
+    hideFromSearch: true,
     name: 'MSG2AI',
     subtitle: 'WhatsApp and SMS with an AI assistant',
     category: 'Business messaging · AI',
@@ -451,3 +456,6 @@ export const insights: Insight[] = [
 
 /** The choices in the contact form. */
 export const businessTypes = ['Restaurant or café', 'Instagram seller', 'Builder', 'Event', 'Something else'];
+
+/** Projects that may be listed by Google and AI assistants. */
+export const searchableProjects = projects.filter((project) => !project.hideFromSearch);

@@ -34,6 +34,8 @@ export interface ServicePage {
   /** Case studies shown on the page (ids from content.ts projects). */
   projectIds: string[];
   faqs: FAQ[];
+  /** Shows the website sample tabs (Restaurant, Clinic, Lawyer…) under the heading. */
+  websiteSamples?: boolean;
 }
 
 export const servicePages: ServicePage[] = [
@@ -81,6 +83,7 @@ export const servicePages: ServicePage[] = [
       },
     ],
     projectIds: ['built-environment', 'ai-ambassador', 'wa-campaigns'],
+    websiteSamples: true,
     faqs: [
       {
         q: 'How long does it take to build a business website?',

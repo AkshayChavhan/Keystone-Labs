@@ -1,5 +1,5 @@
 import { publishedArticles } from '@/lib/articles';
-import { insights, projects, services } from '@/lib/content';
+import { insights, searchableProjects, services } from '@/lib/content';
 import { PUNE_PATH, RESTAURANT_SITES_PATH, SELLERS_PATH, fastMenuPage, restaurantSitesPage, sellersPage, servicePages } from '@/lib/pages';
 import { SITE } from '@/lib/site';
 import { absoluteUrl } from '@/lib/seo';
@@ -15,7 +15,7 @@ export function GET() {
       return `- [${service?.title ?? page.eyebrow}](${absoluteUrl(`/services/${page.slug}`)}): ${page.metaDescription}`;
     })
     .join('\n');
-  const work = projects
+  const work = searchableProjects
     .map((p) => `- [${p.name}](${absoluteUrl(`/work/${p.id}`)}): ${p.subtitle}. ${p.summary}`)
     .join('\n');
   const writing = [
