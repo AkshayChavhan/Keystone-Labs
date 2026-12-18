@@ -1,10 +1,9 @@
-import { GithubLogo, LinkedinLogo } from '@phosphor-icons/react/ssr';
 import { SITE } from '@/lib/site';
 import { Reveal } from '@/components/ui/Reveal';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
-type Founder = { name: string; role: string; linkedin: string; github: string; photo?: string };
+type Founder = { name: string; role: string; photo?: string };
 
 export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
   const initials = founder.name
@@ -59,26 +58,6 @@ export function About({ founder = SITE.founder }: { founder?: Founder } = {}) {
               Akshay has spent 5+ years building websites, online stores and software for businesses. He handles
               every project personally, from the first call to launch day and after.
             </p>
-            <div className="mt-6 flex gap-3">
-              <a
-                href={founder.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${founder.name} on LinkedIn`}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-body transition-colors hover:border-ember hover:text-ember-strong"
-              >
-                <LinkedinLogo className="h-[18px] w-[18px]" />
-              </a>
-              <a
-                href={founder.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${founder.name} on GitHub`}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-body transition-colors hover:border-ember hover:text-ember-strong"
-              >
-                <GithubLogo className="h-[18px] w-[18px]" />
-              </a>
-            </div>
           </div>
         </Reveal>
       </div>

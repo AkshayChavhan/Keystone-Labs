@@ -88,7 +88,7 @@ export function organizationJsonLd() {
           addressCountry: 'IN',
         },
         areaServed: AREA_SERVED,
-        founder: { '@type': 'Person', name: SITE.founder.name, sameAs: [SITE.founder.linkedin] },
+        founder: { '@type': 'Person', name: SITE.founder.name },
         knowsAbout: [
           'Website development',
           'SaaS development',

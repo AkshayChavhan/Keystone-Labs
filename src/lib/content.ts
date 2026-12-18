@@ -1,5 +1,6 @@
 import {
   Globe,
+  MagnifyingGlass,
   Translate,
   SquaresFour,
   PencilSimple,
@@ -64,6 +65,14 @@ export const services: Service[] = [
     icon: Globe,
   },
   {
+    slug: 'google-search',
+    title: 'Get found on Google',
+    short: 'Show up on Google Search and Maps when people nearby look for what you sell.',
+    description:
+      'We get your business listed on Google Search and Google Maps, using the words your customers actually type, so more people nearby find you, call you and visit.',
+    icon: MagnifyingGlass,
+  },
+  {
     slug: 'saas-development',
     title: 'Software to run your business',
     short: 'Bookings, billing, staff and stock in one place, instead of registers.',
@@ -92,7 +101,7 @@ export const services: Service[] = [
 // Reads as "We also do a, b and c." on the home page.
 export const extraServices = [
   'connect the tools you already use',
-  'check your speed and Google listing',
+  'check how fast your website opens',
   'make event invitations as a website, video or card',
 ];
 

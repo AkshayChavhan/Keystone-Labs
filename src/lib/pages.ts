@@ -3,7 +3,8 @@
 // "QR menu for restaurants", ...) and answers their questions in an FAQ.
 // House rules: no invented clients or numbers, no promises the studio hasn't made, and plain words
 // a shop owner understands (spell out an acronym, or put it in brackets after the plain name).
-// Prices appear only for the fixed-price offers: Fast Menu plans and the Instagram sellers packages.
+// Prices appear only for the fixed-price offers: Fast Menu plans, the Instagram sellers packages and the
+// starting price of a business website.
 // Change them in `fastMenuPage.plans` and `sellersPage` below; the home page reads them from there.
 
 import { SITE, WORK_PATH, whatsappLink } from './site';
@@ -13,6 +14,11 @@ export interface FAQ {
   q: string;
   a: string;
 }
+
+// What a preview of the customer's own website or store costs, before they decide on the full one.
+export const PREVIEW_PRICE = '₹1,000';
+/** Starting price of a website for a business (restaurant, clinic, shop…). */
+export const WEBSITE_PRICE = '₹4,000';
 
 export interface ServicePage {
   slug: string;
@@ -82,7 +88,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'How much does a business website cost?',
-        a: 'Every website is quoted after a short call, so you only pay for what your business will use. Share a few details through the contact form or WhatsApp and we will send a quote.',
+        a: `A website for your business starts from ${WEBSITE_PRICE}: one page with your services, photos, timings and contact buttons. More pages, bookings or a store cost more. Tell us what you need and you get a fixed price before any work starts.`,
       },
       {
         q: 'Will my website show up on Google?',
@@ -99,6 +105,74 @@ export const servicePages: ServicePage[] = [
       {
         q: 'Do you work with businesses outside Pune?',
         a: 'Yes. We are based in Pune and work with clients across India and abroad over video calls, WhatsApp and email.',
+      },
+    ],
+  },
+  {
+    slug: 'google-search',
+    metaTitle: 'Get Found on Google Search and Maps in Pune',
+    metaDescription:
+      'Show up on Google Search and Google Maps when people nearby look for what you sell. Google listing, Business Profile, reviews and a website Google can read.',
+    eyebrow: 'Get found on Google',
+    h1: 'Get found on Google when customers near you search',
+    intro:
+      'When someone types "veg thali near me" or "clinic in Baner", Google shows a few businesses first. We set your business up so Google knows you exist, understands what you offer and where you are, and can show you in those results and on Google Maps. More people find you, call you and walk in.',
+    idealFor: [
+      'Restaurants, cafés and sweet shops',
+      'Clinics, salons and garages',
+      'Lawyers, tutors and other local services',
+      'Shops and brands with a new website',
+      'Businesses that do not show on Google yet',
+    ],
+    includes: [
+      {
+        title: 'Listed on Google',
+        description:
+          'We tell Google about every page of your website, so it adds them to its search results (this is called indexing), and fix anything that stops a page from showing.',
+      },
+      {
+        title: 'On Google Maps',
+        description:
+          'Your free Google Business Profile set up or cleaned up: name, address, timings, phone, photos and a Directions button, so you show when people search nearby.',
+      },
+      {
+        title: 'The words customers search',
+        description:
+          'Your pages use the words people actually type, like "birthday cake in Wakad", so Google matches you to those searches.',
+      },
+      {
+        title: 'A good first look in results',
+        description:
+          'A clear title and a short description for every page, plus your timings, prices and reviews where Google can show them under your name.',
+      },
+      {
+        title: 'More reviews',
+        description:
+          'A short link and a QR code for your counter, so happy customers can leave a Google review in a few seconds. Good reviews help you show higher.',
+      },
+      {
+        title: 'See who found you',
+        description:
+          'Google Search Console connected, so you can see how many people found you on Google and what they searched for.',
+      },
+    ],
+    projectIds: ['fast-menu', 'saakie', 'built-environment'],
+    faqs: [
+      {
+        q: 'How soon will my business show on Google?',
+        a: 'Google usually lists a new page within a few days to a few weeks once we tell it about the page. Climbing higher in the results takes longer and depends on how many similar businesses are near you.',
+      },
+      {
+        q: 'Can you get me the first result on Google?',
+        a: 'No one can honestly promise that, because Google decides the order. What we do is fix everything Google looks at, so you have the best chance of showing near the top.',
+      },
+      {
+        q: 'Do I need a website to show on Google?',
+        a: 'Your Google Maps listing works without one. A website gives Google much more to show, though, and it is where people check your menu, prices or services before they call.',
+      },
+      {
+        q: 'Is this included with my website?',
+        a: 'The basics come with every website we build: Google is told about your pages and Search Console is connected. If you already have a website, we can set up your Google listing on its own.',
       },
     ],
   },
@@ -318,8 +392,6 @@ export interface ShowcaseItem {
 
 export const FAST_MENU_PATH = '/fast-menu';
 
-// What a preview of the customer's own website or store costs, before they decide on the full one.
-export const PREVIEW_PRICE = '₹1,000';
 // Starter plans, named here because the FAQs quote them too.
 const MENU_STARTER = { price: '₹500', period: 'a month' };
 const STORE_STARTER_PRICE = '₹10,000';
@@ -635,7 +707,7 @@ export const RESTAURANT_SITES_PATH = '/restaurant-websites';
 
 // Restaurant website designs. The screenshots come from sample sites made for Pune restaurants, with
 // each restaurant's name, rating, phone number and address removed: they show a style, not a client.
-// Never link to the sample sites from here. Priced after a free call.
+// Never link to the sample sites from here. Starts from WEBSITE_PRICE.
 export const restaurantSitesPage = {
   metaTitle: 'Restaurant Website Design in Pune',
   metaDescription:
@@ -663,7 +735,7 @@ export const restaurantSitesPage = {
   faqs: [
     {
       q: 'How much does a restaurant website cost?',
-      a: 'It depends on what you need: a one-page site with your menu and contact buttons costs less than one with table booking and several pages. Tell us about your restaurant on a free call and we send you a price before any work starts.',
+      a: `A website for your restaurant starts from ${WEBSITE_PRICE}: one page with your menu, photos, timings, and Call, WhatsApp and Directions buttons. Table booking or more pages cost more. Tell us what you need and you get a fixed price before any work starts.`,
     },
     {
       q: 'Can I change the menu and prices myself?',
@@ -1435,7 +1507,7 @@ export const homePage = {
   faqs: [
     {
       q: 'How much does a website cost?',
-      a: `It depends on what you need. An online store for Instagram sellers starts from ${sellersStarter.price}, and a digital menu for your restaurant starts from ${fastMenuStarter.price} ${fastMenuStarter.period}. Business websites and software are priced after a free call, so you only pay for what you will use.`,
+      a: `It depends on what you need. An online store for Instagram sellers starts from ${sellersStarter.price}, and a digital menu for your restaurant starts from ${fastMenuStarter.price} ${fastMenuStarter.period}. A website for your business starts from ${WEBSITE_PRICE}. Software is priced after a free call, so you only pay for what you will use.`,
     },
     {
       q: 'How long does it take?',
