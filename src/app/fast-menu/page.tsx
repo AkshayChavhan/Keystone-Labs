@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Check } from '@phosphor-icons/react/ssr';
 import { fastMenuFeatures, fastMenuImages, fastMenuVideo } from '@/lib/content';
-import { FAST_MENU_PATH, fastMenuPage } from '@/lib/pages';
+import { FAST_MENU_PATH, RESTAURANT_SITES_PATH, fastMenuPage, restaurantSitesBand, restaurantSitesPage } from '@/lib/pages';
 import { SITE, whatsappLink } from '@/lib/site';
 import { ORG_ID, absoluteUrl, pageMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -14,6 +15,7 @@ import { ImageCarousel } from '@/components/ui/ImageCarousel';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { RestaurantTodayAfter } from '@/components/page/TodayAfter';
 import { MenuDemo } from '@/components/try/MenuDemo';
+import { DesignGallery } from '@/components/page/DesignGallery';
 
 const PATH = FAST_MENU_PATH;
 const WHATSAPP_MESSAGE = fastMenuPage.whatsappMessage;
@@ -45,7 +47,29 @@ export default function FastMenuPage() {
   return (
     <>
       <JsonLd data={softwareJsonLd} />
+      {/* Websites first: owners who come here for the menu often need a website as well. */}
+      <section aria-labelledby="restaurant-sites" className="border-b border-line bg-surface pb-8 pt-24 sm:pt-28">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 id="restaurant-sites" className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                {restaurantSitesBand.title}
+              </h2>
+              <p className="mt-2 max-w-2xl leading-relaxed text-body">{restaurantSitesBand.text}</p>
+            </div>
+            <Link
+              href={RESTAURANT_SITES_PATH}
+              className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-ember-strong underline-offset-4 hover:underline"
+            >
+              See all designs
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <DesignGallery designs={restaurantSitesPage.designs} layout="strip" />
+        </div>
+      </section>
       <PageHero
+        belowBand
         crumbs={[
           { name: 'Home', path: '/' },
           { name: 'Fast Menu', path: PATH },

@@ -4,20 +4,21 @@ import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Play, X } from '@phosphor-icons/react/ssr';
-import type { BusinessHero, HeroAction, HeroContent } from '@/lib/pages';
+import { websiteSamples, type BusinessHero, type HeroAction, type HeroContent } from '@/lib/pages';
 import { EASE_OUT } from '@/lib/motion';
 import { ButtonLink, buttonClass } from '@/components/ui/ButtonLink';
 import { GO_HOME_EVENT } from '@/components/layout/HomeLink';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { HeroMock } from './HeroMock';
-import { BuilderArt, EventsArt, OtherArt } from './TileArt';
+import { BuilderArt, EventsArt, WebsiteArt } from './TileArt';
+import { SOFTWARE_TAB, WebsiteTabs } from './WebsiteTabs';
 
 // Drawn pictures for the businesses without a real photo.
 const TILE_ART: Partial<Record<BusinessHero['id'], ComponentType>> = {
   builder: BuilderArt,
   events: EventsArt,
-  other: OtherArt,
+  website: WebsiteArt,
 };
 
 // On hover a card rises a little and casts a shadow; a press settles it back down.
@@ -51,10 +52,12 @@ export function HeroSwitcher({ title, line, general, businesses, proof, art }: H
   const content = active ?? general;
   const key = activeId ?? 'general';
   const photoTiles = businesses.filter((b) => b.tile.photos);
-  // "Other" always comes last.
+  // "Get Website for Business" always comes last.
   const smallTiles = businesses
     .filter((b) => !b.tile.photos)
-    .sort((a, b) => Number(a.id === 'other') - Number(b.id === 'other'));
+    .sort((a, b) => Number(a.id === 'website') - Number(b.id === 'website'));
+  const [websiteTab, setWebsiteTab] = useState(websiteSamples[0].id);
+  const showTabs = activeId === 'website';
 
   const pick = (id: BusinessHero['id']) => {
     if (id === activeId) {
@@ -73,6 +76,13 @@ export function HeroSwitcher({ title, line, general, businesses, proof, art }: H
     window.addEventListener(GO_HOME_EVENT, reset);
     return () => window.removeEventListener(GO_HOME_EVENT, reset);
   }, []);
+
+  // From the restaurant panel's banner: straight to the restaurant designs, on this page.
+  const openWebsites = (tab: string) => {
+    setWebsiteTab(tab);
+    setActiveId('website');
+    panel.current?.scrollIntoView({ block: 'start' });
+  };
 
   const showAll = () => {
     setActiveId(null);
@@ -205,7 +215,13 @@ export function HeroSwitcher({ title, line, general, businesses, proof, art }: H
         )}
         {/* On phones the order is heading, picture, words; on wide screens the picture sits on the right. */}
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={key} {...swap} className="grid gap-x-10 gap-y-7 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-[auto_1fr]">
+          <motion.div key={key} {...swap}>
+            {showTabs && <WebsiteTabs kinds={websiteSamples} tab={websiteTab} onTab={setWebsiteTab} />}
+            {/* The website card's own content is its "Software & AI" tab. */}
+            {(!showTabs || websiteTab === SOFTWARE_TAB) && (
+            <div
+              className={`grid gap-x-10 gap-y-7 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-[auto_1fr] ${showTabs ? 'mt-10' : ''}`}
+            >
             <div>
               <p className="mb-3 text-sm font-semibold text-ember-strong">{content.eyebrow}</p>
               <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-[2.75rem]">
@@ -219,6 +235,10 @@ export function HeroSwitcher({ title, line, general, businesses, proof, art }: H
                   {active.more.label}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
+              )}
+              {/* Phones: straight under the main button, before the picture, so it isn't missed. */}
+              {active?.also && (
+                <WebsitesBanner label={active.also.label} onOpen={() => openWebsites('restaurant')} className="mt-3 lg:hidden" />
               )}
             </div>
 
@@ -241,8 +261,13 @@ export function HeroSwitcher({ title, line, general, businesses, proof, art }: H
                 <Action action={content.secondary} variant="secondary" onVideo={setVideo} />
               </div>
               <p className="mt-4 text-sm text-muted">{content.notes.join(' · ')}</p>
+              {active?.also && (
+                <WebsitesBanner label={active.also.label} onOpen={() => openWebsites('restaurant')} className="mt-5 max-lg:hidden" />
+              )}
               {proof}
             </div>
+            </div>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -336,5 +361,36 @@ function VideoDialog({ video, onClose }: { video: Video | null; onClose: () => v
         </div>
       )}
     </dialog>
+  );
+}
+
+// A bright banner with three restaurant designs, so owners looking at Fast Menu see websites too.
+function WebsitesBanner({ label, onOpen, className = '' }: { label: string; onOpen: () => void; className?: string }) {
+  const restaurant = websiteSamples[0];
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className={`group flex w-full max-w-xl items-center gap-4 rounded-2xl border-2 border-ember bg-ember/10 p-3 text-left transition-colors hover:bg-ember/15 sm:p-4 ${className}`}
+    >
+      <span className="flex shrink-0 -space-x-5" aria-hidden="true">
+        {restaurant.designs.slice(0, 3).map((design, i) => (
+          <span
+            key={design.id}
+            className="relative block aspect-[16/10] w-16 overflow-hidden rounded-md border border-line bg-surface shadow-md shadow-black/20 transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-0.5 sm:w-20"
+            style={{ zIndex: 3 - i }}
+          >
+            <SafeImage src={design.desktop} alt="" fill sizes="80px" className="object-cover object-top" />
+          </span>
+        ))}
+      </span>
+      <span className="min-w-0">
+        <span className="block font-semibold text-ink">{label}</span>
+        <span className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-ember-strong">
+          See {restaurant.designs.length} restaurant designs
+          <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </span>
+    </button>
   );
 }

@@ -1,6 +1,6 @@
 import { publishedArticles } from '@/lib/articles';
 import { insights, projects, services } from '@/lib/content';
-import { PUNE_PATH, SELLERS_PATH, fastMenuPage, sellersPage, servicePages } from '@/lib/pages';
+import { PUNE_PATH, RESTAURANT_SITES_PATH, SELLERS_PATH, fastMenuPage, restaurantSitesPage, sellersPage, servicePages } from '@/lib/pages';
 import { SITE } from '@/lib/site';
 import { absoluteUrl } from '@/lib/seo';
 
@@ -40,6 +40,7 @@ ${servicesList}
 ## For Instagram sellers
 
 - [Online stores for Instagram sellers](${absoluteUrl(SELLERS_PATH)}): ${sellersPage.metaDescription}
+- [Restaurant websites](${absoluteUrl(RESTAURANT_SITES_PATH)}): ${restaurantSitesPage.metaDescription}
 
 ## Local
 
