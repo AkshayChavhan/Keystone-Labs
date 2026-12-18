@@ -1,10 +1,10 @@
 import { ArrowRight, Check } from '@phosphor-icons/react/ssr';
-import { PREVIEW_PRICE, SELLERS_PATH, fastMenuPage, sellersPage } from '@/lib/pages';
+import { PREVIEW_PRICE, RESTAURANT_SITES_PATH, SELLERS_PATH, WEBSITE_PRICE, fastMenuPage, sellersPage } from '@/lib/pages';
 import { SITE, whatsappLink } from '@/lib/site';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
-// The two starting prices and the preview, straight from the product pages, so they can never disagree.
+// The starting prices and the preview, straight from the product pages, so they can never disagree.
 const menu = fastMenuPage.plans.items[0];
 const store = sellersPage.packages[0];
 
@@ -23,6 +23,13 @@ const OFFERS = [
     points: ['UPI, cards and cash on delivery', store.delivery, 'You keep selling on Instagram'],
     link: { label: 'See store prices', href: `${SELLERS_PATH}#pricing` },
   },
+  {
+    name: 'Website for your business',
+    price: WEBSITE_PRICE,
+    unit: 'to set up',
+    points: ['Your services or menu, photos and timings', 'Call, WhatsApp and Directions buttons', 'Looks right on every phone'],
+    link: { label: 'See website designs', href: RESTAURANT_SITES_PATH },
+  },
 ];
 
 export function HomePrices() {
@@ -32,7 +39,7 @@ export function HomePrices() {
         <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
           What it costs
         </h2>
-        <ul className="mt-8 grid gap-5 md:grid-cols-2">
+        <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {OFFERS.map((offer) => (
             <li key={offer.name} className="flex flex-col rounded-3xl border border-line bg-card p-6 sm:p-8">
               <h3 className="text-lg font-semibold text-ink">{offer.name}</h3>
@@ -73,7 +80,7 @@ export function HomePrices() {
           </ButtonLink>
         </div>
         <p className="mt-6 leading-relaxed text-muted">
-          Business websites, software and event invitations are priced after a free call.
+          Software and event invitations are priced after a free call.
         </p>
       </div>
     </section>

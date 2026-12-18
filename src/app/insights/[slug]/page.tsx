@@ -48,7 +48,7 @@ export default async function ArticlePage({ params }: Props) {
           url: absoluteUrl(path),
           mainEntityOfPage: absoluteUrl(path),
           image: absoluteUrl('/opengraph-image'),
-          author: { '@type': 'Person', name: SITE.founder.name, url: SITE.founder.linkedin },
+          author: { '@type': 'Person', name: SITE.founder.name },
           publisher: { '@id': ORG_ID },
           inLanguage: 'en-IN',
         }}

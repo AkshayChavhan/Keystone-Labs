@@ -35,9 +35,7 @@ export const SITE = {
     name: 'Akshay Chavhan',
     role: 'Founder',
     // Path to a square photo in /public, e.g. '/images/founder.jpg'. While empty, the About card shows initials.
-    photo: '',
-    linkedin: 'https://linkedin.com/in/akshay-chavhan',
-    github: 'https://github.com/AkshayChavhan',
+    photo: '/images/founder.webp',
   },
 
   fastMenu: {
