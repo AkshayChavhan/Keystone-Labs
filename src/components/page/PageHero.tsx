@@ -14,11 +14,15 @@ interface PageHeroProps {
   whatsappMessage?: string;
   /** Shown full width under the buttons, e.g. a video. */
   media?: ReactNode;
+  /** Something already sits above it (and clears the menu bar), so it needs less room at the top. */
+  belowBand?: boolean;
 }
 
-export function PageHero({ crumbs, eyebrow, title, intro, actions, whatsappMessage, media }: PageHeroProps) {
+export function PageHero({ crumbs, eyebrow, title, intro, actions, whatsappMessage, media, belowBand }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20">
+    <section
+      className={`relative overflow-hidden pb-14 sm:pb-20 ${belowBand ? 'pt-10 sm:pt-14' : 'pt-28 sm:pt-36'}`}
+    >
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <Breadcrumbs crumbs={crumbs} />

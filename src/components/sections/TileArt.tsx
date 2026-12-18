@@ -1,6 +1,5 @@
 // Small drawn pictures for the "Choose your business" tiles that have no real photo yet: flats for
-// builders, a wedding invitation for events, and a phone with a chat and a paid bill for everything
-// else. They use the brand colour, but look the same in light and dark. The button text next
+// builders, a wedding invitation for events, and a laptop and phone showing a business website. They use the brand colour, but look the same in light and dark. The button text next
 // to each one says what it is, so they are hidden from screen readers.
 
 const frame = {
@@ -108,39 +107,37 @@ export function EventsArt() {
   );
 }
 
-export function OtherArt() {
+export function WebsiteArt() {
   return (
     <svg {...frame}>
       <rect width="200" height="160" fill="#0f665f" />
-      <circle cx="152" cy="130" r="62" fill="#ffffff" opacity="0.08" />
+      <circle cx="160" cy="132" r="64" fill="#ffffff" opacity="0.08" />
 
-      {/* Phone with a customer chat */}
-      <rect x="36" y="18" width="72" height="136" rx="11" fill="#1c1917" />
-      <rect x="41" y="24" width="62" height="124" rx="7" fill="#f3ebe0" />
-      <rect x="41" y="24" width="62" height="17" rx="7" fill="var(--brand)" />
-      <rect x="41" y="33" width="62" height="8" fill="var(--brand)" />
-      <circle cx="51" cy="32.5" r="4" fill="#fff6e6" />
-      <rect x="59" y="30.5" width="26" height="4" rx="2" fill="#fff6e6" />
-      <rect x="46" y="50" width="38" height="18" rx="6" fill="#ffffff" />
-      <rect x="51" y="57" width="26" height="4" rx="2" fill="#a39a8f" />
-      <rect x="58" y="75" width="40" height="24" rx="6" fill="#bfe6cf" />
-      <rect x="64" y="82" width="28" height="4" rx="2" fill="#3f8465" />
-      <rect x="64" y="90" width="18" height="4" rx="2" fill="#3f8465" />
-      <rect x="46" y="106" width="30" height="16" rx="6" fill="#ffffff" />
-      <rect x="51" y="112" width="18" height="4" rx="2" fill="#a39a8f" />
+      {/* Laptop showing a business website */}
+      <rect x="22" y="28" width="132" height="86" rx="7" fill="#1c1917" />
+      <rect x="27" y="33" width="122" height="76" rx="3" fill="#fffdfa" />
+      <rect x="27" y="33" width="122" height="10" rx="3" fill="#f3ebe0" />
+      <rect x="27" y="39" width="122" height="4" fill="#f3ebe0" />
+      <rect x="32" y="36.5" width="16" height="3" rx="1.5" fill="#1c1917" />
+      <rect x="120" y="36" width="24" height="4" rx="2" fill="var(--brand)" />
+      <rect x="32" y="50" width="48" height="7" rx="2" fill="#1c1917" />
+      <rect x="32" y="60" width="38" height="7" rx="2" fill="var(--brand)" />
+      <rect x="32" y="72" width="44" height="3" rx="1.5" fill="#cfc5b8" />
+      <rect x="32" y="78" width="36" height="3" rx="1.5" fill="#cfc5b8" />
+      <rect x="32" y="88" width="22" height="8" rx="4" fill="var(--brand)" />
+      <rect x="57" y="88" width="20" height="8" rx="4" fill="none" stroke="#1c1917" strokeWidth="1.2" />
+      <rect x="86" y="49" width="57" height="54" rx="4" fill="#f6c45f" />
+      <circle cx="114" cy="76" r="16" fill="#fffdfa" />
+      <circle cx="114" cy="76" r="10" fill="#e0894a" />
+      <path d="M12 114h152l-8 8H20z" fill="#3a3530" />
 
-      {/* Paid bill */}
-      <path d="M96 58h68v82l-8.5-6-8.5 6-8.5-6-8.5 6-8.5-6-8.5 6-8.5-6-8.5 6z" fill="#fffdfa" />
-      <rect x="105" y="68" width="30" height="5" rx="2.5" fill="#1c1917" />
-      {range(3).map((row) => (
-        <g key={row}>
-          <rect x="105" y={82 + row * 10} width={26 - row * 4} height="4" rx="2" fill="#cfc5b8" />
-          <rect x="143" y={82 + row * 10} width="12" height="4" rx="2" fill="#cfc5b8" />
-        </g>
-      ))}
-      <rect x="105" y="115" width="20" height="5" rx="2.5" fill="var(--brand)" />
-      <circle cx="162" cy="58" r="15" fill="#f6b12f" />
-      <path d="m155 58 5 5 9-10" fill="none" stroke="#412402" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Phone version beside it */}
+      <rect x="142" y="58" width="40" height="78" rx="7" fill="#1c1917" />
+      <rect x="145.5" y="62" width="33" height="70" rx="4" fill="#fffdfa" />
+      <rect x="149" y="67" width="20" height="5" rx="2" fill="#1c1917" />
+      <rect x="149" y="75" width="16" height="5" rx="2" fill="var(--brand)" />
+      <rect x="149" y="85" width="26" height="22" rx="3" fill="#f6c45f" />
+      <rect x="149" y="112" width="26" height="7" rx="3.5" fill="var(--brand)" />
     </svg>
   );
 }

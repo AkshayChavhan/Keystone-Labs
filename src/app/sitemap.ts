@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { publishedArticles } from '@/lib/articles';
 import { projects } from '@/lib/content';
-import { PUNE_PATH, SELLERS_PATH, servicePages } from '@/lib/pages';
+import { PUNE_PATH, RESTAURANT_SITES_PATH, SELLERS_PATH, servicePages } from '@/lib/pages';
 import { absoluteUrl } from '@/lib/seo';
 import { WORK_PATH } from '@/lib/site';
 
@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/', 1, 'weekly'),
     page('/fast-menu', 0.9),
     page(SELLERS_PATH, 0.9),
+    page(RESTAURANT_SITES_PATH, 0.8),
     ...servicePages.map((service) => page(`/services/${service.slug}`, 0.9)),
     page(PUNE_PATH, 0.8),
     page(WORK_PATH, 0.7),

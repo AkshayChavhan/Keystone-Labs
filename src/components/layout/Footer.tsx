@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Envelope, MapPin } from '@phosphor-icons/react/ssr';
 import { services } from '@/lib/content';
-import { PUNE_PATH, SELLERS_PATH } from '@/lib/pages';
+import { PUNE_PATH, SELLERS_PATH, RESTAURANT_SITES_PATH } from '@/lib/pages';
 import { SITE, WORK_PATH, whatsappLink } from '@/lib/site';
 import { Logo } from '@/components/brand/Logo';
 import { HomeLink } from '@/components/layout/HomeLink';
@@ -12,6 +12,7 @@ const COMPANY_LINKS = [
   { label: 'Fast Menu for restaurants', href: '/fast-menu' },
   // The Fast Menu app, for restaurants that already use it.
   { label: 'Fast Menu sign in', href: `${SITE.fastMenu.appUrl}login` },
+  { label: 'Restaurant websites', href: RESTAURANT_SITES_PATH },
   { label: 'Stores for Instagram sellers', href: SELLERS_PATH },
   { label: 'Our work', href: WORK_PATH },
   { label: 'Insights', href: '/insights' },

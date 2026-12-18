@@ -631,6 +631,168 @@ export const punePage = {
 
 // The page for businesses that sell on Instagram and have no website yet. This is the link for the
 // Instagram bio and for outreach messages, so it speaks to sellers in their own words.
+export const RESTAURANT_SITES_PATH = '/restaurant-websites';
+
+// Restaurant website designs. The screenshots come from sample sites made for Pune restaurants, with
+// each restaurant's name, rating, phone number and address removed: they show a style, not a client.
+// Never link to the sample sites from here. Priced after a free call.
+export const restaurantSitesPage = {
+  metaTitle: 'Restaurant Website Design in Pune',
+  metaDescription:
+    'Websites for restaurants, cafés and dhabas in Pune: your menu with photos, Call, WhatsApp and Directions buttons, in English, Hindi and Marathi. See the designs.',
+  eyebrow: 'Restaurant websites',
+  h1: 'A website for your restaurant',
+  intro:
+    'Your menu with photos, your timings, and Call, WhatsApp and Directions buttons, in English, हिंदी and मराठी. We set it up; you just share the link.',
+  whatsappMessage: `Hi ${SITE.name}, I'd like a website for my restaurant.`,
+  galleryIntro:
+    'A few of the designs we have made for Pune restaurants. Yours gets your own name, menu, photos and colours.',
+  galleryNote: 'Sample designs. Restaurant names, ratings and contact details are removed.',
+  includes: [
+    { title: 'Your menu, with photos and prices', description: 'Easy to read on a phone. Change it any time, or link your Fast Menu so it is always up to date.' },
+    { title: 'Call, WhatsApp and Directions', description: 'One tap to call you, message you, or open the way to your door in Google Maps.' },
+    { title: 'Timings and table booking', description: 'Your opening hours, and a simple way to ask for a table on WhatsApp.' },
+    { title: 'Reviews and photos', description: 'What your guests say, and pictures of your food and your place.' },
+    { title: 'English, हिंदी and मराठी', description: 'Guests switch language with one tap.' },
+    { title: 'Found on Google', description: 'Set up so Google understands your restaurant, and linked to your Google Business Profile.' },
+  ],
+  fastMenuNote: {
+    title: 'Works with Fast Menu',
+    text: 'Already using Fast Menu, or planning to? Your website can show the same menu, so a price changed on your phone changes everywhere.',
+  },
+  faqs: [
+    {
+      q: 'How much does a restaurant website cost?',
+      a: 'It depends on what you need: a one-page site with your menu and contact buttons costs less than one with table booking and several pages. Tell us about your restaurant on a free call and we send you a price before any work starts.',
+    },
+    {
+      q: 'Can I change the menu and prices myself?',
+      a: 'Yes. We show you how, step by step. Or link your Fast Menu, and every change you make there shows on the website too.',
+    },
+    {
+      q: 'Do I need my own web address?',
+      a: 'It is better to have one, like yourrestaurant.in. We help you choose and register it in your name.',
+    },
+    {
+      q: 'Will guests be able to find me on Google?',
+      a: 'We set the site up so Google can read it and link it to your Google Business Profile, so you show up on Google Maps. How high you appear also depends on competition and time.',
+    },
+  ] satisfies FAQ[],
+  // Screenshots in public/images/restaurant-sites/. The first three also show on the home page.
+  designs: [
+    {
+      id: 'patisserie',
+      style: 'Patisserie & bistro',
+      area: 'Deccan',
+      points: ['Order cakes and desserts on WhatsApp', 'Book a table in one tap', 'A soft, elegant look for a café'],
+      desktop: '/images/restaurant-sites/patisserie-laptop.webp',
+      phone: '/images/restaurant-sites/patisserie-phone.webp',
+    },
+    {
+      id: 'pure-veg',
+      style: 'Pure-veg family restaurant',
+      area: 'Baner',
+      points: ['Menu tabs for starters, combos and more', '“Plan a family table” on WhatsApp', 'Bright, cheerful colours'],
+      desktop: '/images/restaurant-sites/pure-veg-laptop.webp',
+      phone: '/images/restaurant-sites/pure-veg-phone.webp',
+    },
+    {
+      id: 'lakeside',
+      style: 'Lakeside dining',
+      area: 'Hadapsar',
+      points: ['Drag the sun from afternoon to night', 'A calm look, led by photos', 'Book a table on WhatsApp'],
+      desktop: '/images/restaurant-sites/lakeside-laptop.webp',
+      phone: '/images/restaurant-sites/lakeside-phone.webp',
+    },
+    {
+      id: 'biryani-wok',
+      style: 'Biryani, tandoor & wok',
+      area: 'Baner',
+      points: ['Drag the line to see both kitchens', 'Menu split by cuisine', 'Big, bold photos of your best dishes'],
+      desktop: '/images/restaurant-sites/biryani-wok-laptop.webp',
+      phone: '/images/restaurant-sites/biryani-wok-phone.webp',
+    },
+    {
+      id: 'thali',
+      style: 'Maharashtrian thali',
+      area: 'Deccan',
+      points: ['Today’s thali, day by day', 'Marathi on the page', 'Call and Directions buttons'],
+      desktop: '/images/restaurant-sites/thali-laptop.webp',
+      phone: '/images/restaurant-sites/thali-phone.webp',
+    },
+    {
+      id: 'tiffin',
+      style: 'South Indian tiffin',
+      area: 'Baner',
+      points: ['A photo strip of idli, dosa and vada', 'Lunch and evening timings', 'Directions in one tap'],
+      desktop: '/images/restaurant-sites/tiffin-laptop.webp',
+      phone: '/images/restaurant-sites/tiffin-phone.webp',
+    },
+    {
+      id: 'office-lunch',
+      style: 'Office lunch spot',
+      area: 'Hadapsar',
+      points: ['A week planner for team lunches', 'WhatsApp and Directions up front', 'A clean look for the office crowd'],
+      desktop: '/images/restaurant-sites/office-lunch-laptop.webp',
+      phone: '/images/restaurant-sites/office-lunch-phone.webp',
+    },
+    {
+      id: 'cafe-bar',
+      style: 'Comfort food & drinks',
+      area: 'Kothrud',
+      points: ['A moody, full-screen photo', 'Book a table up front', 'Directions in one tap'],
+      desktop: '/images/restaurant-sites/cafe-bar-laptop.webp',
+      phone: '/images/restaurant-sites/cafe-bar-phone.webp',
+    },
+  ] satisfies SiteDesignData[],
+};
+
+/** One design in the gallery. Matches SiteDesign in components/page/DesignGallery.tsx. */
+export interface SiteDesignData {
+  id: string;
+  style: string;
+  area: string;
+  points: string[];
+  desktop: string;
+  phone: string;
+}
+
+/**
+ * Website samples by kind of business, shown as tabs in the home page's "Get Website for Business" card.
+ * A kind with designs shows them; one without shows "samples on the way". To add a kind, add a line;
+ * to add samples, give it designs (screenshots with the real business's name and details removed).
+ */
+export interface WebsiteSampleKind {
+  id: string;
+  label: string;
+  /** "a clinic", for "Samples for a clinic are on the way" and the WhatsApp message. */
+  noun: string;
+  designs: SiteDesignData[];
+  /** The full gallery, once there is one. */
+  href?: string;
+}
+
+export const websiteSamples: WebsiteSampleKind[] = [
+  { id: 'restaurant', label: 'Restaurant', noun: 'a restaurant', designs: restaurantSitesPage.designs, href: RESTAURANT_SITES_PATH },
+  { id: 'clinic', label: 'Clinic', noun: 'a clinic', designs: [] },
+  { id: 'lawyer', label: 'Lawyer', noun: 'a law practice', designs: [] },
+  { id: 'mechanic', label: 'Mechanic', noun: 'a garage', designs: [] },
+  { id: 'salon', label: 'Salon', noun: 'a salon', designs: [] },
+  { id: 'shop', label: 'Shop', noun: 'a shop', designs: [] },
+];
+
+export const websiteTabsIntro = {
+  eyebrow: 'Websites for every business',
+  heading: ['A website for ', 'your business', '.'] as [string, string, string],
+  intro: 'Pick your kind of business to see designs we have made. Yours gets your own name, photos and colours.',
+};
+
+/** Shown at the top of the Fast Menu page. */
+export const restaurantSitesBand = {
+  title: 'Get Website for My Restaurant',
+  text: 'Your menu, photos, timings, and Call, WhatsApp and Directions buttons. Swipe through designs we have made.',
+};
+
 export const SELLERS_PATH = '/instagram-sellers';
 
 export interface SellerPackage {
@@ -1005,11 +1167,13 @@ export interface HeroMock {
 }
 
 export interface BusinessHero extends HeroContent {
-  id: 'restaurant' | 'instagram' | 'builder' | 'other' | 'events';
+  id: 'restaurant' | 'instagram' | 'builder' | 'website' | 'events';
   /** `photos` (shown side by side) makes it a large photo tile; without them it is a small tile with a drawing (TileArt.tsx). */
   tile: { title: string; sub: string; photos?: string[]; /** CSS object-position for the photos. */ photoPosition?: string };
   /** The full page for this business: a button on its card and in its panel. */
   more?: { label: string; href: string };
+  /** A smaller link under the buttons, to a related page. */
+  also?: { label: string; href: string };
   mock: HeroMock;
 }
 
@@ -1042,6 +1206,7 @@ export const homeHero: { title: [string, string, string]; line: string; general:
         photoPosition: '50% 10%',
       },
       more: { label: 'See full details', href: FAST_MENU_PATH },
+      also: { label: 'Need a website too?', href: RESTAURANT_SITES_PATH },
       eyebrow: 'QR menus · Fast Menu',
       heading: ['Your menu, updated in ', 'seconds', ' from your phone.'],
       intro:
@@ -1176,8 +1341,10 @@ export const homeHero: { title: [string, string, string]; line: string; general:
       },
     },
     {
-      id: 'other',
-      tile: { title: 'Other', sub: 'Software and AI' },
+      // Opens tabs of website samples by kind of business (websiteSamples below); this content is its
+      // last tab, "Software & AI".
+      id: 'website',
+      tile: { title: 'Get Website for Business', sub: 'Restaurant, clinic, lawyer…' },
       eyebrow: 'Software for your business',
       heading: ['Swap the registers and spreadsheets for ', 'one simple app', '.'],
       intro:
