@@ -1,0 +1,11 @@
+# Restaurant lead sample websites, served from makemeonline.in/leads/… by Netlify.
+# The pages live on pune-restaurant-samples.netlify.app; Netlify fetches them behind the scenes, so
+# the address bar stays on makemeonline.in. Share each restaurant only its own link, e.g.
+# makemeonline.in/leads/teritree/ or makemeonline.in/leads/nagpur/gayatri-bhojnalaya/ (keep the final /).
+#
+# The list pages (every restaurant at once) are deliberately not served here.
+/leads          https://pune-restaurant-samples.netlify.app/not-found  404!
+/leads/         https://pune-restaurant-samples.netlify.app/not-found  404!
+/leads/nagpur   https://pune-restaurant-samples.netlify.app/not-found  404!
+/leads/nagpur/  https://pune-restaurant-samples.netlify.app/not-found  404!
+/leads/*        https://pune-restaurant-samples.netlify.app/:splat     200!
