@@ -8,6 +8,8 @@ import { SITE } from './src/lib/site';
 const NETLIFY_PRODUCTION_HOST = '(?!.*--)[a-z0-9-]+\\.netlify\\.app';
 
 const nextConfig: NextConfig = {
+  // Trailing slashes are handled in src/proxy.ts: /leads samples keep theirs, every other address drops it.
+  skipTrailingSlashRedirect: true,
   async redirects() {
     // Nothing to redirect to while the site address is itself a netlify.app one (it would loop).
     const toRealDomain = new URL(SITE.url).hostname.endsWith('.netlify.app')
