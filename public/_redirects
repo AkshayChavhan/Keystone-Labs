@@ -3,9 +3,10 @@
 # the address bar stays on makemeonline.in. Share each restaurant only its own link, e.g.
 # makemeonline.in/leads/teritree/ or makemeonline.in/leads/nagpur/gayatri-bhojnalaya/ (keep the final /).
 #
-# The list pages (every restaurant at once) are deliberately not served here.
-/leads          https://pune-restaurant-samples.netlify.app/not-found  404!
-/leads/         https://pune-restaurant-samples.netlify.app/not-found  404!
-/leads/nagpur   https://pune-restaurant-samples.netlify.app/not-found  404!
-/leads/nagpur/  https://pune-restaurant-samples.netlify.app/not-found  404!
+# The list pages (every restaurant at once) are deliberately not served here: they show our own
+# "page not found" page instead.
+/leads          https://makemeonline.in/page-not-found               404!
+/leads/         https://makemeonline.in/page-not-found               404!
+/leads/nagpur   https://makemeonline.in/page-not-found               404!
+/leads/nagpur/  https://makemeonline.in/page-not-found               404!
 /leads/*        https://pune-restaurant-samples.netlify.app/:splat     200!
