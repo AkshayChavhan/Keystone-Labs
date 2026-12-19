@@ -9,6 +9,7 @@ import { EASE_OUT } from '@/lib/motion';
 import { Logo } from '@/components/brand/Logo';
 import { HomeLink } from '@/components/layout/HomeLink';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { FestiveNavbar } from '@/components/layout/FestiveNavbar';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
 export function Navbar() {
@@ -44,12 +45,13 @@ export function Navbar() {
         scrolled || open ? 'border-line bg-canvas/85 backdrop-blur-xl' : 'border-transparent'
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-[72px] sm:px-6">
+      <FestiveNavbar />
+      <nav className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-[72px] sm:px-6">
         <HomeLink onClick={() => setOpen(false)} className="shrink-0">
           <Logo />
         </HomeLink>
 
-        <ul className="hidden items-center gap-1 xl:flex">
+        <ul className="hidden items-center gap-1 [text-shadow:0_1px_3px_var(--canvas)] xl:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <Link
