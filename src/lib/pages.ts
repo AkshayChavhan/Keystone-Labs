@@ -638,6 +638,7 @@ export const fastMenuPage = {
         features: [
           'Everything in Starter, with up to 200 dishes',
           'Guests order from the table',
+          'GPS Guard: dine-in orders only from phones near your restaurant',
           'A QR code for each table',
           'Call waiter and request bill',
           'Waiter app, kitchen screen and billing counter',
@@ -653,7 +654,12 @@ export const fastMenuPage = {
         price: '₹9,999',
         period: 'a year',
         bestFor: 'For large restaurants',
-        features: ['Everything in Pro', 'Up to 500 dishes', '15 staff logins, plus the owner'],
+        features: [
+          'Everything in Pro',
+          'GPS Guard: dine-in orders only from phones near your restaurant',
+          'Up to 500 dishes',
+          '15 staff logins, plus the owner',
+        ],
       },
     ],
     extras: [
