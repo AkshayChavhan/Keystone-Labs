@@ -112,9 +112,9 @@ export default function FastMenuPage() {
 
       <section id="pricing" className="scroll-mt-20 border-t border-line py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Two simple plans</h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{fastMenuPage.plans.trial}</p>
-          <ul className="mt-10 grid gap-6 md:grid-cols-2">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Three simple plans</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{fastMenuPage.plans.intro}</p>
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
             {fastMenuPage.plans.items.map((plan) => (
               <li key={plan.name} className="flex flex-col rounded-3xl border border-line bg-card p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ember-strong">{plan.bestFor}</p>
@@ -132,14 +132,28 @@ export default function FastMenuPage() {
                   ))}
                 </ul>
                 <div className="mt-7 flex">
-                  <ButtonLink href={SITE.fastMenu.appUrl} external variant="secondary" className="w-full">
-                    Start the free trial
-                    <ArrowUpRight className="h-4 w-4" />
+                  <ButtonLink
+                    href={whatsappLink(`Hi ${SITE.name}, I'm interested in the Fast Menu ${plan.name} plan.`)}
+                    external
+                    variant="secondary"
+                    className="w-full"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    Choose {plan.name}
                   </ButtonLink>
                 </div>
               </li>
             ))}
           </ul>
+          <dl className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
+            {fastMenuPage.plans.extras.map((extra) => (
+              <div key={extra.title}>
+                <dt className="font-semibold text-ink">{extra.title}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-body">{extra.description}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-8 text-sm text-muted">{fastMenuPage.plans.note}</p>
         </div>
       </section>
 

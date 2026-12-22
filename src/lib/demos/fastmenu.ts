@@ -182,21 +182,21 @@ export const fastmenu: Demo = {
   factIds: ['upiMonthly', 'internetUsers', 'indianLanguages'],
 
   steps: [
-    { title: 'Start the free trial', description: 'Everything in Pro, free for 15 days. No payment to begin.' },
+    { title: 'Pick your plan', description: 'Starter for the menu, Pro or Enterprise for table ordering.' },
     { title: 'Put your menu in', description: 'Add dishes, photos and prices yourself, or send us your menu and we set it up.' },
     { title: 'Print your QR cards', description: 'Table tents, stickers and window decals come ready to print.' },
     { title: 'Guests scan', description: 'Guests open your menu on their own phones, in their own language.' },
   ],
   pricing: {
-    title: 'Two simple plans',
-    text: fastMenuPage.plans.trial,
+    title: 'Three simple plans',
+    text: fastMenuPage.plans.intro,
     plans: fastMenuPage.plans.items.map((plan) => ({
       name: plan.name,
       price: plan.price,
       period: plan.period,
       bestFor: plan.bestFor,
     })),
-    note: 'Starter works out to about ₹17 a day.',
+    note: 'Starter works out to about ₹5.50 a day.',
   },
 
   objections: [
@@ -210,7 +210,7 @@ export const fastmenu: Demo = {
     },
     {
       q: 'Do I have to let guests order from the table?',
-      a: 'No. The Starter plan is the menu only: guests scan, read and order from the waiter as usual. Ordering from the table, the waiter app and the kitchen screen are part of Pro.',
+      a: 'No. The Starter plan is the menu only: guests scan, read and order from the waiter as usual. Ordering from the table, the waiter app and the kitchen screen are part of Pro and Enterprise.',
     },
     {
       q: 'Does it need the internet?',
@@ -218,7 +218,7 @@ export const fastmenu: Demo = {
     },
     {
       q: 'What does it cost?',
-      a: `The Starter plan is ${starter.price} ${starter.period}. You can try everything in Pro free for 15 days before you pay.`,
+      a: `The Starter plan is ${starter.price} ${starter.period}. Pro and Enterprise add table ordering.`,
     },
     {
       q: 'Is my restaurant\'s data safe?',
@@ -227,9 +227,9 @@ export const fastmenu: Demo = {
   ],
 
   close: {
-    title: 'Try it in your own restaurant for 15 days.',
-    text: 'Message us on WhatsApp with a photo of your menu. We set it up, and you see it working on your own tables before you pay anything.',
-    whatsappMessage: `Hi ${SITE.name}, I saw the Fast Menu demo and would like to try it for my restaurant.`,
+    title: 'See it with your own menu.',
+    text: 'Message us on WhatsApp with a photo of your menu. We will show you the live demo and help you pick a plan.',
+    whatsappMessage: `Hi ${SITE.name}, I saw the Fast Menu demo and would like it for my restaurant.`,
   },
   live: { url: SITE.fastMenu.appUrl, label: 'Open the live demo' },
 };

@@ -395,8 +395,8 @@ export interface ShowcaseItem {
 
 export const FAST_MENU_PATH = '/fast-menu';
 
-// Starter plans, named here because the FAQs quote them too.
-const MENU_STARTER = { price: '₹500', period: 'a month' };
+// Starter prices, named here because the FAQs quote them too.
+const MENU_STARTER = { price: '₹2,000', period: 'a year' };
 const STORE_STARTER_PRICE = '₹10,000';
 
 export const fastMenuPage = {
@@ -444,7 +444,7 @@ export const fastMenuPage = {
     },
     {
       q: 'How much does Fast Menu cost?',
-      a: `The Starter plan is ${MENU_STARTER.price} ${MENU_STARTER.period}. Message us for the price of Pro. You can try everything in Pro free for 15 days before you pay.`,
+      a: `Starter is ${MENU_STARTER.price}, Pro is ₹5,000 and Enterprise is ₹9,999, each for a year. An extra staff login on Pro or Enterprise is ₹120 a month.`,
     },
   ] satisfies FAQ[],
   // Real Fast Menu screens, set up with the menu of Mayavi, a lounge bar in Pune. Phone screenshots
@@ -453,7 +453,7 @@ export const fastMenuPage = {
   showcase: {
     intro:
       'These are real Fast Menu screens, set up with the menu of Mayavi, a lounge bar in Pune. Your venue gets the same screens, with your own name, dishes and prices.',
-    note: 'Staff names and email addresses are replaced with samples, and the orders shown are test orders. Features marked Pro are part of the Pro plan.',
+    note: 'Staff names and email addresses are replaced with samples, and the orders shown are test orders. Features marked Pro are part of the Pro and Enterprise plans.',
     guest: [
       {
         image: 'guest-menu-home.jpg',
@@ -613,17 +613,17 @@ export const fastMenuPage = {
       },
     ] satisfies ShowcaseItem[],
   },
-  // The two plans, as published on the Fast Menu app. Keep in step with docs/PLANS.md in the fast_menu repo.
+  // The plans sold today. The Fast Menu app holds its own copy (docs/PLANS.md in the fast_menu repo).
   plans: {
-    trial: 'Try everything in Pro free for 15 days.',
+    intro: 'Paid once a year. Pick the size that fits your menu and your team.',
     items: [
       {
         name: 'Starter',
         ...MENU_STARTER,
-        bestFor: 'The QR menu, for a café or bar getting online',
+        bestFor: 'For small cafés and bars',
         features: [
+          'Up to 60 dishes',
           'QR menu with photos, allergens and diet tags',
-          'Unlimited categories and dishes',
           'Sizes and add-ons, pairings and the sold-out switch',
           'Two languages',
           'Guest reviews and your Google review link',
@@ -632,23 +632,43 @@ export const fastMenuPage = {
       },
       {
         name: 'Pro',
-        // TODO: Pro's price. It was ₹5,000 a year, which is less than Starter now costs over a year.
-        price: 'Ask us',
-        period: '',
+        price: '₹5,000',
+        period: 'a year',
         bestFor: 'For restaurants that take orders at the table',
         features: [
-          'Everything in Starter',
+          'Everything in Starter, with up to 200 dishes',
           'Guests order from the table',
           'A QR code for each table',
-          'Waiter app and kitchen screen',
-          'Billing counter and insights',
-          'Up to 10 staff logins',
+          'Call waiter and request bill',
+          'Waiter app, kitchen screen and billing counter',
+          'Sales reports',
+          '5 staff logins, plus the owner',
           'All 19 languages',
-          'Breakfast, lunch and dinner schedules',
+          'Breakfast, lunch and dinner menus, and daily specials',
           'No Fast Menu branding on your menu',
         ],
       },
+      {
+        name: 'Enterprise',
+        price: '₹9,999',
+        period: 'a year',
+        bestFor: 'For large restaurants',
+        features: ['Everything in Pro', 'Up to 500 dishes', '15 staff logins, plus the owner'],
+      },
     ],
+    extras: [
+      { title: 'Extra staff login', description: '₹120 a month for each login, on Pro and Enterprise.' },
+      {
+        title: 'Setup, if you want us to do it',
+        description: 'One time: ₹999 for Starter and ₹2,999 for Pro. Free for our first five restaurants. Ask us about Enterprise.',
+      },
+      {
+        title: 'Grow add-on (coming soon)',
+        description: '₹2,999 a year on Pro or Enterprise, for thank-you messages, reminders and offers. Message charges are extra.',
+      },
+      { title: 'Also coming soon', description: 'GST on bills and UPI payment from the menu. Payment gateway fees will apply to UPI.' },
+    ],
+    note: 'Need more than 500 dishes? Ask us for a price.',
   },
 };
 
@@ -1286,11 +1306,11 @@ export const homeHero: { title: [string, string, string]; line: string; general:
       heading: ['Your menu, updated in ', 'seconds', ' from your phone.'],
       intro:
         'For restaurants, cafés and bars: guests scan the QR on the table and see your menu with photos. Change a price or mark a dish sold out, and every table sees it straight away. No reprints.',
-      primary: { label: 'Start the free trial', href: SITE.fastMenu.appUrl, external: true, icon: 'arrow' },
+      primary: ask(fastMenuPage.whatsappMessage),
       secondary: fastMenuVideo
         ? { label: 'Watch the 30-second tour', icon: 'play', video: { src: fastMenuVideo.src, poster: fastMenuVideo.poster, label: fastMenuVideo.label } }
         : { label: 'See how it works', href: '/fast-menu', icon: 'arrow' },
-      notes: ['15 days free', `Starts from ${fastMenuStarter.price} ${fastMenuStarter.period}`, 'No app for guests', 'Help on WhatsApp'],
+      notes: [`Starts from ${fastMenuStarter.price} ${fastMenuStarter.period}`, 'No app for guests', 'Help on WhatsApp'],
       mock: {
         panel: {
           title: 'Today at The Copper Fork',

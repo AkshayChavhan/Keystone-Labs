@@ -13,7 +13,7 @@ const OFFERS = [
     name: 'Digital menu for your restaurant',
     price: menu.price,
     unit: menu.period,
-    points: ['Guests scan a QR code and see photos', 'Change prices from your phone', '15 days free to try'],
+    points: ['Guests scan a QR code and see photos', 'Change prices from your phone', 'No app for your guests to download'],
     link: { label: 'See restaurant prices', href: '/fast-menu#pricing' },
   },
   {
