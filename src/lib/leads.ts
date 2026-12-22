@@ -2,14 +2,24 @@
 // samples site and opens on our domain at /leads/<slug>/ (see src/proxy.ts). Adding a city or a kind
 // of business is one entry below; a kind with no cities shows "coming soon".
 
+import { STORE_CITIES } from './instaStores';
+import { samplesIn } from './restaurantSamples';
+
 export const LEADS_PATH = '/leads';
+/** The lead tracker: plain HTML pages from public/lead-tracker, shown at these addresses. */
+export const TRACKER_PATH = `${LEADS_PATH}/lead-tracker`;
+export const TRACKER_PAGES: Record<string, string> = {
+  [TRACKER_PATH]: '/lead-tracker/restaurants.html',
+  [`${TRACKER_PATH}/insta`]: '/lead-tracker/insta.html',
+};
+
 export const SAMPLES_ORIGIN = 'https://pune-restaurant-samples.netlify.app';
 
 export interface LeadCity {
   slug: string;
   label: string;
-  /** Path of the city's list page on the samples site. */
-  source: string;
+  /** Path of the city's list page on the samples site. Without one, the samples are our own pages. */
+  source?: string;
 }
 
 export interface LeadCategory {
@@ -17,6 +27,8 @@ export interface LeadCategory {
   title: string;
   blurb: string;
   cities: LeadCity[];
+  /** Set when the samples are our own pages and not grouped by city. */
+  badge?: string;
 }
 
 export const leadCategories: LeadCategory[] = [
@@ -27,6 +39,10 @@ export const leadCategories: LeadCategory[] = [
     cities: [
       { slug: 'pune', label: 'Pune', source: '/' },
       { slug: 'nagpur', label: 'Nagpur', source: '/nagpur/' },
+      { slug: 'amravati', label: 'Amravati' },
+      { slug: 'mumbai', label: 'Mumbai' },
+      { slug: 'lonavala', label: 'Lonavala' },
+      { slug: 'yavatmal', label: 'Yavatmal' },
     ],
   },
   {
@@ -34,6 +50,7 @@ export const leadCategories: LeadCategory[] = [
     title: 'Instagram businesses',
     blurb: 'Online stores for sellers who take orders on Instagram, with UPI and delivery.',
     cities: [],
+    badge: STORE_CITIES.map((city) => city.label).join(' · '),
   },
   {
     slug: 'lawyers',
@@ -68,6 +85,15 @@ const decode = (s: string) =>
 
 /** Reads a city's list from the samples site; new samples appear within the hour. */
 export async function getLeadSites(city: LeadCity): Promise<LeadSite[]> {
+  // Our own samples have no screenshot, so the image is empty.
+  if (!city.source) {
+    return samplesIn(city.slug).map((sample) => ({
+      name: sample.name,
+      detail: sample.area,
+      image: '',
+      designs: [`${LEADS_PATH}/restaurants/${city.slug}/${sample.slug}`],
+    }));
+  }
   try {
     const res = await fetch(`${SAMPLES_ORIGIN}${city.source}`, { next: { revalidate: 3600 } });
     if (!res.ok) return [];

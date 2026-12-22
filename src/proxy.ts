@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { LEAD_CATEGORY_SLUGS, LEADS_PATH, SAMPLES_ORIGIN } from '@/lib/leads';
+import { LEAD_CATEGORY_SLUGS, LEADS_PATH, SAMPLES_ORIGIN, TRACKER_PAGES } from '@/lib/leads';
 
 // Two jobs, because trailing slashes are handled here rather than by Next (skipTrailingSlashRedirect):
 // 1. /leads/<slug>/ shows that sample from the samples site, with the address staying on our domain.
@@ -15,6 +15,10 @@ export function proxy(request: NextRequest) {
 
   if (isLeads && OLD_NAGPUR_LIST.test(pathname)) {
     return NextResponse.redirect(new URL(`${LEADS_PATH}/restaurants/nagpur`, request.url));
+  }
+
+  if (TRACKER_PAGES[pathname]) {
+    return NextResponse.rewrite(new URL(TRACKER_PAGES[pathname], request.url));
   }
 
   if (isLeads && !OWN_PAGE.test(pathname)) {

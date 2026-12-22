@@ -47,7 +47,7 @@ export default async function RestaurantCityPage({ params }: Props) {
       title={`Restaurant websites in ${city.label}`}
       intro={
         sites.length > 0
-          ? `${sites.length} restaurants, each with ${sites[0].designs.length > 2 ? 'a few' : 'two'} designs. Open one to see it the way a customer would.`
+          ? `${sites.length} restaurants, each with ${sites[0].designs.length > 2 ? 'a few designs' : sites[0].designs.length > 1 ? 'two designs' : 'a sample'}. Open one to see it the way a customer would.`
           : 'The samples could not be loaded right now. Please try again in a minute.'
       }
     >
@@ -56,12 +56,18 @@ export default async function RestaurantCityPage({ params }: Props) {
           <li key={site.designs[0]} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card">
             <a href={site.designs[0]} className="group block">
               <span className="block aspect-[16/10] overflow-hidden bg-surface">
-                <img
-                  src={site.image}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.03]"
-                />
+                {site.image ? (
+                  <img
+                    src={site.image}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <span aria-hidden className="flex h-full items-center justify-center font-display text-6xl font-semibold text-muted">
+                    {site.name.charAt(0)}
+                  </span>
+                )}
               </span>
               <span className="block px-5 pt-4">
                 <span className="block font-semibold text-ink">{site.name}</span>

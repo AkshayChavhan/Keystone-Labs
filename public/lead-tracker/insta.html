@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram business leads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef5f1);--mute:light-dark(#555,#a9bdb3);
+--em:#00a86b;--emd:light-dark(#007a4e,#4fd6a0);--pink:light-dark(#ffd6e0,#4a1e2b);--pinkink:light-dark(#7a1530,#ffd6e0);
+--line:light-dark(#e3e3e3,#1d3a2c);--card:light-dark(#fff,#08201a);--soft:light-dark(#f3faf6,#0b2a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--emd)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--em);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding-block:26px 22px}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0}
+header p{margin:6px 0 0;max-width:60ch;opacity:.92}
+.add{background:#fff;color:#00563a;border:0;border-radius:6px;padding:0 18px;height:44px;font-weight:700;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats button{background:none;border:0;border-inline-end:1px solid var(--line);padding:16px 18px;text-align:start;cursor:pointer}
+.stats button:last-child{border:0}
+.stats b{display:block;font-size:36px;font-weight:800;line-height:1}
+.stats span{color:var(--mute);font-size:14px}
+.stats .hot{background:var(--pink);color:var(--pinkink)}.stats .hot span{color:inherit}
+.stats button[aria-pressed=true]{box-shadow:inset 0 -4px 0 var(--em)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:16px}
+.bar input{flex:1 1 220px;height:44px;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:var(--card);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:10px;padding-bottom:40px}
+.lead{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--card)}
+.lead.due{border-color:#e05a7a;background:light-dark(#fff6f8,#1d0f14)}
+.lead h3{margin:0;font-size:18px;line-height:1.25}
+.meta{color:var(--mute);font-size:14px}
+.stage{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--soft);color:var(--emd)}
+.stage.won{background:var(--em);color:#fff}.stage.lost{background:var(--line);color:var(--mute)}
+.when{font-size:14px}.when.late{color:#c2254a;font-weight:700}
+.open{height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ink);background:none;cursor:pointer;font-weight:700}
+.empty{padding:40px 0;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);padding-bottom:30px}
+dialog{border:0;border-radius:10px;padding:0;width:min(640px,100% - 24px);max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+.dh{background:var(--em);color:#fff;padding:18px 20px}
+.dh h2{margin:0;font-size:26px;line-height:1.1}
+.dh p{margin:4px 0 0;font-size:14px;opacity:.95}.dh a{color:#fff}
+.db{padding:18px 20px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+label input,label select,label textarea{height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:var(--card);font-size:16px}
+label textarea{height:auto;min-height:80px;padding:10px;resize:vertical}
+.log{border-top:1px solid var(--line);padding-top:12px}
+.log h4{margin:0 0 8px;font-size:15px}
+.log ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:200px;overflow:auto}
+.log li{background:var(--soft);border-radius:6px;padding:8px 10px;font-size:14px}
+.log time{display:block;color:var(--mute);font-size:13px}
+.addlog{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.addlog input{height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:var(--card);font-size:16px}
+.df{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--line)}
+.df button{height:44px;padding:0 18px;border-radius:6px;cursor:pointer;font-weight:700}
+.save{background:var(--em);border:0;color:#fff}
+.ghost{background:none;border:1px solid var(--line)}
+.del{background:none;border:0;color:#c2254a;text-decoration:underline}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.kitbtn{height:44px;padding:0 16px;border-radius:6px;border:0;background:var(--em);color:#fff;cursor:pointer;font-weight:700}
+.me{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding-bottom:14px}
+.me label{flex:1 1 200px}
+.kit{border-top:1px solid var(--line);padding-top:12px}
+.kit h4{margin:0 0 4px;font-size:15px}
+.kit .angle{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.langs{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.langs button{height:40px;padding:0 16px;border:0;background:var(--card);cursor:pointer;font-size:15px}
+.langs button+button{border-inline-start:1px solid var(--line)}
+.langs button[aria-pressed=true]{background:var(--em);color:#fff;font-weight:700}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.tabs button{flex:none;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;scroll-snap-align:start}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.msg{margin:10px 0;background:var(--soft);border-radius:8px;padding:12px 14px;font-size:15px;white-space:pre-wrap;max-height:300px;overflow:auto}
+.msgacts{display:flex;flex-wrap:wrap;gap:8px}
+.msgacts button,.msgacts a{display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:6px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.wa{background:#25d366;color:#04140d;border:0}
+.samples{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px;background:var(--soft)}
+.samples p{margin:0 0 8px;font-size:14px;font-weight:700}
+.samples p span{font-weight:400;color:var(--mute)}
+.samples div{display:flex;flex-wrap:wrap;gap:8px}
+.samples a{display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:6px;background:var(--em);color:#fff;font-weight:700;text-decoration:none}
+.filebar{background:var(--soft);border-bottom:1px solid var(--line)}
+.filebar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.filebar p{margin:0;font-size:14px;max-width:70ch}
+.filebar button{height:40px;padding:0 14px;border-radius:6px;cursor:pointer;font-weight:700}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:720px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats button:nth-child(2){border-inline-end:0}.stats button:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .lead{grid-template-columns:minmax(0,1fr)}.lead .acts{justify-content:flex-start}
+ .row{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+ .sections{display:flex;gap:4px;background:var(--em);padding:12px 18px 0;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+ .sections a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px 8px 0 0;color:#fff;font-weight:700;text-decoration:none;background:#0003}
+ .sections a[aria-current=page]{background:var(--bg);color:var(--ink)}
+</style>
+</head>
+<body>
+<header><nav class="sections" aria-label="Lead lists"><a href="/leads/lead-tracker">Restaurant Leads</a><a href="/leads/lead-tracker/insta" aria-current="page">Insta Busi Leads</a></nav><div class="wrap">
+ <div><h1>Instagram business leads</h1>
+ <p>Sellers in Pune, Nagpur, Amravati, Mumbai, Lonavala and Yavatmal who take orders on Instagram and have no website on their profile. Log every call, set the next follow-up, and move each one along.</p></div>
+ <button class="add" id="addBtn" type="button">Add lead</button>
+</div></header>
+<div class="filebar"><div class="wrap">
+ <p id="fileStatus" role="status">Changes are kept in this browser.</p>
+ <span><button type="button" id="autoBtn" class="ghost" hidden>Turn on auto-save</button> <button type="button" id="dlBtn" class="save">Download copy</button></span>
+</div></div>
+
+<div class="wrap">
+ <div class="stats" id="stats"></div>
+ <div class="me">
+  <label>Who is pitching (name in messages)<input id="myName" autocomplete="name" placeholder="Roshni"></label>
+  <label>Your business name (optional)<input id="myBiz" autocomplete="organization" placeholder="Leave blank to use just your name"></label>
+ </div>
+ <div class="bar">
+  <input id="q" type="search" placeholder="Search handle, product or notes" aria-label="Search leads">
+  <div class="chips" id="cities" aria-label="City"></div>
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="list" id="list"><p class="empty">Loading leads…</p></div>
+ <p class="note">Your changes are kept in this browser only; use Download copy to share them. Handles and followers are from Instagram; numbers are from bios, posts, WhatsApp links and Google listings, read on 22 Dec 2026. Check the name before you pitch.</p>
+</div>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+ <form method="dialog" id="form">
+  <div class="dh"><h2 id="dTitle">Lead</h2><p id="dSub"></p></div>
+  <div class="db">
+   <div class="row" id="newOnly" hidden>
+    <label>Instagram handle<input id="fName" autocomplete="off"></label>
+    <label>What they sell<input id="fArea" autocomplete="off"></label>
+    <label>Phone<input id="fPhone" autocomplete="off" inputmode="tel"></label>
+    <label>Followers<input id="fRate" autocomplete="off" inputmode="numeric" placeholder="1200"></label>
+   </div>
+   <div class="row">
+    <label>Stage<select id="fStage"></select></label>
+    <label>Next follow-up<input id="fNext" type="date"></label>
+    <label>Contact person<input id="fContact" autocomplete="off" placeholder="Owner or manager"></label>
+    <label>Their WhatsApp link or email<input id="fReach" autocomplete="off"></label>
+   </div>
+   <div class="kit" id="kit">
+    <h4>Pitch kit</h4>
+    <div class="samples" id="kSamples" hidden><p>Sample store <span>(send this link to the seller)</span></p><div id="kSampleLinks"></div></div>
+    <p class="angle" id="kAngle"></p>
+    <p class="angle" id="kPhone"></p>
+    <div class="langs" id="kLangs" role="group" aria-label="Message language"></div>
+    <div class="tabs" role="tablist" id="kTabs"></div>
+    <div class="msg" id="kMsg" role="tabpanel"></div>
+    <div class="msgacts">
+     <button class="ghost" type="button" id="kCopy">Copy</button>
+     <a class="wa" id="kWa" href="#" target="_blank" rel="noopener">Open in WhatsApp</a>
+     <button class="ghost" type="button" id="kLog">Mark as done</button>
+    </div>
+   </div>
+   <label>Notes<textarea id="fNotes" placeholder="What they care about, objections, budget"></textarea></label>
+   <div class="log">
+    <h4>Call log</h4>
+    <div class="addlog"><input id="fLog" placeholder="What happened on this call or visit" aria-label="New call log entry" autocomplete="off"><button class="ghost" type="button" id="logBtn">Log it</button></div>
+    <ol id="logList"></ol>
+   </div>
+  </div>
+  <div class="df">
+   <button class="del" type="button" id="delBtn">Remove lead</button>
+   <span><button class="ghost" type="button" id="cancelBtn">Cancel</button> <button class="save" type="submit" id="saveBtn">Save</button></span>
+  </div>
+ </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="application/json" id="leadData">{"fileId": "insta-leads-1", "savedAt": 0, "leads": [{"id": "ig-peach_petals_pune", "name": "peach_petals_pune", "area": "Return gifts and hampers", "city": "Pune", "reviews": 22000, "rating": "", "online": "22K followers · priority A", "maps": "https://www.instagram.com/peach_petals_pune/", "phone": "8468940395", "reach": "", "store": "peach-petals", "notes": "Number from their WhatsApp link", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-vivahcollection_sarees", "name": "vivahcollection_sarees", "area": "Sarees and bridal lehengas", "city": "Pune", "reviews": 7004, "rating": "", "online": "7004 followers · priority A", "maps": "https://www.instagram.com/vivahcollection_sarees/", "phone": "7276190016", "reach": "", "store": "vivah-collection", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-_artisticbloom_", "name": "_artisticbloom_", "area": "Gift hampers", "city": "Pune", "reviews": 6009, "rating": "", "online": "6009 followers · priority A", "maps": "https://www.instagram.com/_artisticbloom_/", "phone": "8446447972", "reach": "", "store": "artistic-bloom", "notes": "Number from their WhatsApp link", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-make_art_design_studio", "name": "make_art_design_studio", "area": "Resin art and home decor", "city": "Pune", "reviews": 5081, "rating": "", "online": "5081 followers · priority A", "maps": "https://www.instagram.com/make_art_design_studio/", "phone": "8830650016", "reach": "", "store": "make-art-design", "notes": "Has a Google business profile; also runs workshops; Number from their Google listing", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-curledup_art", "name": "curledup_art", "area": "Resin lamps, frames, nameplates", "city": "Pune", "reviews": 4928, "rating": "", "online": "4928 followers · priority A", "maps": "https://www.instagram.com/curledup_art/", "phone": "7276070023", "reach": "", "store": "curledup-art", "notes": "Also runs workshops; Number from the Google listing for Curled Up Art", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-handmade_alankar_swati", "name": "handmade_alankar_swati", "area": "Maharashtrian nath and jewellery", "city": "Pune", "reviews": 3952, "rating": "", "online": "3952 followers · priority A", "maps": "https://www.instagram.com/handmade_alankar_swati/", "phone": "", "reach": "", "store": "alankar-swati", "notes": "Also sells raw material", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-craftistique__", "name": "craftistique__", "area": "Crochet and handmade gifts", "city": "Pune", "reviews": 3345, "rating": "", "online": "3345 followers · priority A", "maps": "https://www.instagram.com/craftistique__/", "phone": "", "reach": "", "store": "craftistique", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-marathmolasaaj11", "name": "marathmolasaaj11", "area": "Traditional Maharashtrian jewellery", "city": "Pune", "reviews": 1923, "rating": "", "online": "1923 followers · priority A", "maps": "https://www.instagram.com/marathmolasaaj11/", "phone": "7498587628", "reach": "", "store": "marathmola-saaj", "notes": "Number from their own post", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-stitches_by_gk", "name": "stitches_by_gk", "area": "Hampers, trousseau, corporate gifts", "city": "Pune", "reviews": 1363, "rating": "", "online": "1363 followers · priority A", "maps": "https://www.instagram.com/stitches_by_gk/", "phone": "8669976236", "reach": "", "store": "stitches-by-gk", "notes": "Number from the Google Maps listing linked in their bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-shubhangi.saree.collection", "name": "shubhangi.saree.collection", "area": "Sarees", "city": "Pune", "reviews": 941, "rating": "", "online": "941 followers · priority B", "maps": "https://www.instagram.com/shubhangi.saree.collection/", "phone": "8446527959", "reach": "", "store": "shubhangi-sarees", "notes": "Number from their own posts", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-resin_art_by_renu", "name": "resin_art_by_renu", "area": "Resin art, gifts, decor", "city": "Pune", "reviews": 585, "rating": "", "online": "585 followers · priority B", "maps": "https://www.instagram.com/resin_art_by_renu/", "phone": "8956591057", "reach": "", "store": "resin-art-by-renu", "notes": "Number from their WhatsApp link", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-the_resin_story9", "name": "the_resin_story9", "area": "Resin gifts, return favours, jewellery", "city": "Pune", "reviews": 526, "rating": "", "online": "526 followers · priority B", "maps": "https://www.instagram.com/the_resin_story9/", "phone": "", "reach": "", "store": "the-resin-story", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-thrifty.tribe.store", "name": "thrifty.tribe.store", "area": "Thrift clothing", "city": "Pune", "reviews": 322, "rating": "", "online": "322 followers · priority B", "maps": "https://www.instagram.com/thrifty.tribe.store/", "phone": "", "reach": "", "store": "thrifty-tribe", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-ashu_art_jewellery__pune", "name": "ashu_art_jewellery__pune", "area": "Handmade nath and earcuffs", "city": "Pune", "reviews": 305, "rating": "", "online": "305 followers · priority B", "maps": "https://www.instagram.com/ashu_art_jewellery__pune/", "phone": "9284604490", "reach": "", "store": "ashu-art-jewellery", "notes": "Number from their own recent post; older posts show other numbers", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-abhinava_creation08", "name": "abhinava_creation08", "area": "Handmade jewellery", "city": "Pune", "reviews": 291, "rating": "", "online": "291 followers · priority B", "maps": "https://www.instagram.com/abhinava_creation08/", "phone": "9370809606", "reach": "", "store": "abhinava-creation", "notes": "Number from their own post", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-parshwaimpex", "name": "parshwaimpex", "area": "Dry fruits and gift hampers", "city": "Pune", "reviews": 270, "rating": "", "online": "270 followers · priority B", "maps": "https://www.instagram.com/parshwaimpex/", "phone": "9881070707", "reach": "", "store": "parshwa-dryfruits", "notes": "Shop at Market Yard; Number from the Google Maps listing at their address", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-arch.wool", "name": "arch.wool", "area": "Crochet products", "city": "Pune", "reviews": 265, "rating": "", "online": "265 followers · priority B", "maps": "https://www.instagram.com/arch.wool/", "phone": "9145148885", "reach": "", "store": "archwool", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-isva_candles", "name": "isva_candles", "area": "Soy candles", "city": "Pune", "reviews": 263, "rating": "", "online": "263 followers · priority B", "maps": "https://www.instagram.com/isva_candles/", "phone": "8446654501", "reach": "", "store": "isva-candles", "notes": "Number from their WhatsApp link", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-crochebeast", "name": "crochebeast", "area": "Crochet items", "city": "Pune", "reviews": 235, "rating": "", "online": "235 followers · priority B", "maps": "https://www.instagram.com/crochebeast/", "phone": "", "reach": "", "store": "crochetbeast", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-crochet_by_anita26", "name": "crochet_by_anita26", "area": "Crochet gifts and decor", "city": "Pune", "reviews": 207, "rating": "", "online": "207 followers · priority B", "maps": "https://www.instagram.com/crochet_by_anita26/", "phone": "", "reach": "", "store": "crochet-by-anita", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-lets_resinit", "name": "lets_resinit", "area": "Resin gifts and clocks", "city": "Pune", "reviews": 205, "rating": "", "online": "205 followers · priority B", "maps": "https://www.instagram.com/lets_resinit/", "phone": "", "reach": "", "store": "lets-resin-it", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-rupkalasareescollection", "name": "rupkalasareescollection", "area": "Premium sarees", "city": "Pune", "reviews": 164, "rating": "", "online": "164 followers · priority B", "maps": "https://www.instagram.com/rupkalasareescollection/", "phone": "9604213693", "reach": "", "store": "rupkala-sarees", "notes": "Also lists on Meesho", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-mouth_melters_ss", "name": "mouth_melters_ss", "area": "Homemade chocolates", "city": "Pune", "reviews": 7857, "rating": "", "online": "7857 followers · priority B", "maps": "https://www.instagram.com/mouth_melters_ss/", "phone": "", "reach": "", "store": "mouth-melters", "notes": "Follows 7327 accounts with only 20 posts", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-ess.ence__", "name": "ess.ence__", "area": "Soaps and candles", "city": "Pune", "reviews": 138, "rating": "", "online": "138 followers · priority B", "maps": "https://www.instagram.com/ess.ence__/", "phone": "7219222484", "reach": "", "store": "essence", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-hook.on.heaven", "name": "hook.on.heaven", "area": "Crochet art", "city": "Pune", "reviews": 127, "rating": "", "online": "127 followers · priority B", "maps": "https://www.instagram.com/hook.on.heaven/", "phone": "", "reach": "", "store": "hook-on-heaven", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-salonithrifts", "name": "salonithrifts", "area": "Thrift clothing", "city": "Pune", "reviews": 254, "rating": "", "online": "254 followers · priority C", "maps": "https://www.instagram.com/salonithrifts/", "phone": "", "reach": "", "store": "salonisation", "notes": "Looks like a personal closet sale", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-pune_chocolates_sandwiches", "name": "pune_chocolates_sandwiches", "area": "Homemade chocolates and cakes", "city": "Pune", "reviews": 68, "rating": "", "online": "68 followers · priority C", "maps": "https://www.instagram.com/pune_chocolates_sandwiches/", "phone": "7767847351", "reach": "", "store": "pune-chocolates", "notes": "Very small; Number from their 2021 menu post, may be old", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-thriftwithx", "name": "thriftwithx", "area": "Thrift streetwear", "city": "Pune", "reviews": 59, "rating": "", "online": "59 followers · priority C", "maps": "https://www.instagram.com/thriftwithx/", "phone": "", "reach": "", "store": "thrift-story", "notes": "Very small", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-shine_saree_collection_", "name": "shine_saree_collection_", "area": "Sarees", "city": "Pune", "reviews": 39, "rating": "", "online": "39 followers · priority C", "maps": "https://www.instagram.com/shine_saree_collection_/", "phone": "7028321952", "reach": "", "store": "shine-saree", "notes": "Very new", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-saree_pune_premier", "name": "saree_pune_premier", "area": "Sarees", "city": "Pune", "reviews": 6, "rating": "", "online": "6 followers · priority C", "maps": "https://www.instagram.com/saree_pune_premier/", "phone": "", "reach": "", "store": "saree-premier", "notes": "Barely started", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-curated_with_muskaan", "name": "curated_with_muskaan", "area": "Handmade gifts and hampers", "city": "Nagpur", "reviews": 10000, "rating": "", "online": "10K followers · priority A", "maps": "https://www.instagram.com/curated_with_muskaan/", "phone": "", "reach": "", "store": "curated-with-muskaan", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-shubharambh__saree", "name": "shubharambh__saree", "area": "Sarees, wholesale", "city": "Nagpur", "reviews": 4389, "rating": "", "online": "4389 followers · priority A", "maps": "https://www.instagram.com/shubharambh__saree/", "phone": "8237695156", "reach": "", "store": "shubharambh-sarees", "notes": "Wholesaler, sells to retailers; Number from their Google listing", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-diwan_sarees_nagpur", "name": "diwan_sarees_nagpur", "area": "Wedding and festive sarees", "city": "Nagpur", "reviews": 4255, "rating": "", "online": "4255 followers · priority A", "maps": "https://www.instagram.com/diwan_sarees_nagpur/", "phone": "7888212345", "reach": "", "store": "diwan-sarees", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-pbcreations_2316", "name": "pbcreations_2316", "area": "Gift hampers", "city": "Nagpur", "reviews": 2589, "rating": "", "online": "2589 followers · priority A", "maps": "https://www.instagram.com/pbcreations_2316/", "phone": "9607737137", "reach": "", "store": "pb-creations", "notes": "Number from their Google listing", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-shree_resin", "name": "shree_resin", "area": "Resin art, varmala preservation", "city": "Nagpur", "reviews": 2003, "rating": "", "online": "2003 followers · priority A", "maps": "https://www.instagram.com/shree_resin/", "phone": "9146845165", "reach": "", "store": "shree-resin", "notes": "Also teaches; Number from their Google listing", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-hampersdeck", "name": "hampersdeck", "area": "Customised hampers, chocolates", "city": "Nagpur", "reviews": 1486, "rating": "", "online": "1486 followers · priority A", "maps": "https://www.instagram.com/hampersdeck/", "phone": "7756902004", "reach": "", "store": "hampers-deck", "notes": "Number from their Facebook page", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-taufahouse", "name": "taufahouse", "area": "Gifts and hampers", "city": "Nagpur", "reviews": 1252, "rating": "", "online": "1252 followers · priority A", "maps": "https://www.instagram.com/taufahouse/", "phone": "", "reach": "", "store": "taufa-house", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-ayushischocolates", "name": "ayushischocolates", "area": "Homemade chocolates, cookies, cakes", "city": "Nagpur", "reviews": 1152, "rating": "", "online": "1152 followers · priority A", "maps": "https://www.instagram.com/ayushischocolates/", "phone": "9730926023", "reach": "", "store": "ayushis-chocolates", "notes": "Number from their Google listing", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-__craft_angels__", "name": "__craft_angels__", "area": "Resin art, hampers, candles", "city": "Nagpur", "reviews": 536, "rating": "", "online": "536 followers · priority B", "maps": "https://www.instagram.com/__craft_angels__/", "phone": "9175081812", "reach": "", "store": "craft-angels", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-shobha_saree_centre1", "name": "shobha_saree_centre1", "area": "Sarees and clothing", "city": "Nagpur", "reviews": 533, "rating": "", "online": "533 followers · priority B", "maps": "https://www.instagram.com/shobha_saree_centre1/", "phone": "9112181501", "reach": "", "store": "shobha-sarees", "notes": "Has a shop; also sells menswear; Number from the Google Maps listing linked in their bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-nehaartistscorners.nagpur", "name": "nehaartistscorners.nagpur", "area": "Resin gifts, nameplates", "city": "Nagpur", "reviews": 303, "rating": "", "online": "303 followers · priority B", "maps": "https://www.instagram.com/nehaartistscorners.nagpur/", "phone": "7385126364", "reach": "", "store": "neha-artist-corner", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-create_with_neso_", "name": "create_with_neso_", "area": "Crochet toys", "city": "Nagpur", "reviews": 253, "rating": "", "online": "253 followers · priority B", "maps": "https://www.instagram.com/create_with_neso_/", "phone": "7888021224", "reach": "", "store": "create-with-neso", "notes": "Number from their Instagram post", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-silk_shine_collection_by_nikki", "name": "silk_shine_collection_by_nikki", "area": "Silk thread jewellery", "city": "Nagpur", "reviews": 204, "rating": "", "online": "204 followers · priority B", "maps": "https://www.instagram.com/silk_shine_collection_by_nikki/", "phone": "8862037599", "reach": "", "store": "silk-shine", "notes": "Number from their WhatsApp link", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-kailashsareecenter", "name": "kailashsareecenter", "area": "Sarees, lehengas, wholesale", "city": "Nagpur", "reviews": 181, "rating": "", "online": "181 followers · priority B", "maps": "https://www.instagram.com/kailashsareecenter/", "phone": "8928243920", "reach": "", "store": "kailash-sarees", "notes": "Wholesaler, sells to retailers; Number from their Google listing", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-twisted_story_nagpur", "name": "twisted_story_nagpur", "area": "Handmade flowers, bouquets, jewellery", "city": "Nagpur", "reviews": 173, "rating": "", "online": "173 followers · priority B", "maps": "https://www.instagram.com/twisted_story_nagpur/", "phone": "", "reach": "", "store": "twisted-story", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-mharastrcha.saaj", "name": "mharastrcha.saaj", "area": "Maharashtrian jewellery", "city": "Nagpur", "reviews": 168, "rating": "", "online": "168 followers · priority B", "maps": "https://www.instagram.com/mharastrcha.saaj/", "phone": "8308206712", "reach": "", "store": "maharashtracha-saaj", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-ts.resin_art", "name": "ts.resin_art", "area": "Resin decor and gifts", "city": "Nagpur", "reviews": 163, "rating": "", "online": "163 followers · priority B", "maps": "https://www.instagram.com/ts.resin_art/", "phone": "", "reach": "", "store": "ts-resin-art", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-velmora_luxury_candle", "name": "velmora_luxury_candle", "area": "Scented candles", "city": "Nagpur", "reviews": 140, "rating": "", "online": "140 followers · priority B", "maps": "https://www.instagram.com/velmora_luxury_candle/", "phone": "9112214563", "reach": "", "store": "velmora-candles", "notes": "Number from their Instagram post", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-thriftova", "name": "thriftova", "area": "Thrift clothing", "city": "Nagpur", "reviews": 122, "rating": "", "online": "122 followers · priority B", "maps": "https://www.instagram.com/thriftova/", "phone": "", "reach": "", "store": "thriftova", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-city.lyt", "name": "city.lyt", "area": "Handmade candles", "city": "Nagpur", "reviews": 92, "rating": "", "online": "92 followers · priority C", "maps": "https://www.instagram.com/city.lyt/", "phone": "", "reach": "", "store": "citylyt-candles", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-the.crochetcorner_23", "name": "the.crochetcorner_23", "area": "Crochet flowers and keychains", "city": "Nagpur", "reviews": 86, "rating": "", "online": "86 followers · priority C", "maps": "https://www.instagram.com/the.crochetcorner_23/", "phone": "", "reach": "", "store": "the-crochet-corner", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-crochet.knot_nagpur", "name": "crochet.knot_nagpur", "area": "Crochet products", "city": "Nagpur", "reviews": 78, "rating": "", "online": "78 followers · priority C", "maps": "https://www.instagram.com/crochet.knot_nagpur/", "phone": "", "reach": "", "store": "crochet-knot", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-ckcreation786", "name": "ckcreation786", "area": "Handmade jewellery", "city": "Nagpur", "reviews": 30, "rating": "", "online": "30 followers · priority C", "maps": "https://www.instagram.com/ckcreation786/", "phone": "", "reach": "", "store": "ck-creation", "notes": "Very small", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-alorathrifts", "name": "alorathrifts", "area": "Thrift clothing", "city": "Nagpur", "reviews": 30, "rating": "", "online": "30 followers · priority C", "maps": "https://www.instagram.com/alorathrifts/", "phone": "7972819892", "reach": "", "store": "alora-thrifts", "notes": "Very new; Number from their WhatsApp link", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-nagpurthriftstore", "name": "nagpurthriftstore", "area": "Thrift clothing", "city": "Nagpur", "reviews": 16, "rating": "", "online": "16 followers · priority C", "maps": "https://www.instagram.com/nagpurthriftstore/", "phone": "", "reach": "", "store": "nagpur-thrift-store", "notes": "Barely started", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-k_a_y_a_jewellery_amravati", "name": "k_a_y_a_jewellery_amravati", "area": "Imitation jewellery, bridal sets", "city": "Amravati", "reviews": 31800, "rating": "", "online": "31.8K followers · priority A", "maps": "https://www.instagram.com/k_a_y_a_jewellery_amravati/", "phone": "9403676868", "reach": "", "store": "kaya-jewellery", "notes": "Number from Google search of their listing", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-jalaram_jewellery_stores", "name": "jalaram_jewellery_stores", "area": "Cosmetics and imitation jewellery", "city": "Amravati", "reviews": 3028, "rating": "", "online": "3028 followers · priority A", "maps": "https://www.instagram.com/jalaram_jewellery_stores/", "phone": "9923498398", "reach": "", "store": "jalaram-jewellery", "notes": "Number from their WhatsApp link", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-hampers_by_sayera27", "name": "hampers_by_sayera27", "area": "Trousseau packing, return gifts, hampers", "city": "Amravati", "reviews": 2350, "rating": "", "online": "2350 followers · priority A", "maps": "https://www.instagram.com/hampers_by_sayera27/", "phone": "8329729435", "reach": "", "store": "hampers-by-sayera", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-diyasaree_amravati_", "name": "diyasaree_amravati_", "area": "Fancy sarees", "city": "Amravati", "reviews": 1558, "rating": "", "online": "1558 followers · priority A", "maps": "https://www.instagram.com/diyasaree_amravati_/", "phone": "9156430000", "reach": "", "store": "diya-saree", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-radha_jewellery_amravati", "name": "radha_jewellery_amravati", "area": "Imitation jewellery", "city": "Amravati", "reviews": 816, "rating": "", "online": "816 followers · priority B", "maps": "https://www.instagram.com/radha_jewellery_amravati/", "phone": "9823884579", "reach": "", "store": "radha-jewellery", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-govindagencies_amravati", "name": "govindagencies_amravati", "area": "Sarees", "city": "Amravati", "reviews": 660, "rating": "", "online": "660 followers · priority B", "maps": "https://www.instagram.com/govindagencies_amravati/", "phone": "9860619393", "reach": "", "store": "govind-agencies", "notes": "Number from their WhatsApp link", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-anandi_sarees_and_dresses", "name": "anandi_sarees_and_dresses", "area": "Sarees, dresses, kurtis", "city": "Amravati", "reviews": 173, "rating": "", "online": "173 followers · priority B", "maps": "https://www.instagram.com/anandi_sarees_and_dresses/", "phone": "7709501787", "reach": "", "store": "anandi-sarees", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-parakh_saree_amravati", "name": "parakh_saree_amravati", "area": "Sarees, wholesale", "city": "Amravati", "reviews": 29, "rating": "", "online": "29 followers · priority C", "maps": "https://www.instagram.com/parakh_saree_amravati/", "phone": "", "reach": "", "store": "parakh-saree", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-amravatihampersco7", "name": "amravatihampersco7", "area": "Gift hampers", "city": "Amravati", "reviews": 4, "rating": "", "online": "4 followers · priority C", "maps": "https://www.instagram.com/amravatihampersco7/", "phone": "", "reach": "", "store": "amragift", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-official_saaj_creation", "name": "official_saaj_creation", "area": "Handmade jewellery, also classes", "city": "Mumbai", "reviews": 23300, "rating": "", "online": "23.3K followers · priority A", "maps": "https://www.instagram.com/official_saaj_creation/", "phone": "8412863955", "reach": "", "store": "saaj-creation", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-the.crochethouse", "name": "the.crochethouse", "area": "Crochet clothing", "city": "Mumbai", "reviews": 12100, "rating": "", "online": "12.1K followers · priority A", "maps": "https://www.instagram.com/the.crochethouse/", "phone": "", "reach": "", "store": "the-crochet-house", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-artstrike_byshilpa", "name": "artstrike_byshilpa", "area": "Resin art, varmala preservation", "city": "Mumbai", "reviews": 7926, "rating": "", "online": "7926 followers · priority A", "maps": "https://www.instagram.com/artstrike_byshilpa/", "phone": "", "reach": "", "store": "artstrike", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-mahisarees_dadar", "name": "mahisarees_dadar", "area": "Sarees", "city": "Mumbai", "reviews": 5206, "rating": "", "online": "5206 followers · priority A", "maps": "https://www.instagram.com/mahisarees_dadar/", "phone": "7977221082", "reach": "", "store": "maahi-sarees", "notes": "Number from their Instagram bio, via Google", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-resin_by_aarti", "name": "resin_by_aarti", "area": "Resin clocks, nameplates, gifts", "city": "Mumbai", "reviews": 3387, "rating": "", "online": "3387 followers · priority A", "maps": "https://www.instagram.com/resin_by_aarti/", "phone": "", "reach": "", "store": "resin-by-aarti", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-saheli.mumbai", "name": "saheli.mumbai", "area": "Sarees", "city": "Mumbai", "reviews": 1773, "rating": "", "online": "1773 followers · priority A", "maps": "https://www.instagram.com/saheli.mumbai/", "phone": "9004459759", "reach": "", "store": "saheli-saree", "notes": "Number from their Google listing", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-aphrodite.customs", "name": "aphrodite.customs", "area": "Resin art, flower preservation", "city": "Mumbai", "reviews": 1698, "rating": "", "online": "1698 followers · priority A", "maps": "https://www.instagram.com/aphrodite.customs/", "phone": "", "reach": "", "store": "aphrodite-customs", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-daaneecreations", "name": "daaneecreations", "area": "Return gifts and hampers, Thane", "city": "Mumbai", "reviews": 1342, "rating": "", "online": "1342 followers · priority A", "maps": "https://www.instagram.com/daaneecreations/", "phone": "7999309397", "reach": "", "store": "daanee-creations", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-aesthetecrochet", "name": "aesthetecrochet", "area": "Crochet articles", "city": "Mumbai", "reviews": 406, "rating": "", "online": "406 followers · priority B", "maps": "https://www.instagram.com/aesthetecrochet/", "phone": "", "reach": "", "store": "aesthete-crochet", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-thecutiesloop", "name": "thecutiesloop", "area": "Crochet gifts", "city": "Mumbai", "reviews": 295, "rating": "", "online": "295 followers · priority B", "maps": "https://www.instagram.com/thecutiesloop/", "phone": "8928172554", "reach": "", "store": "the-cuties-loop", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-tanmani_official", "name": "tanmani_official", "area": "Handmade jewellery", "city": "Mumbai", "reviews": 197, "rating": "", "online": "197 followers · priority B", "maps": "https://www.instagram.com/tanmani_official/", "phone": "", "reach": "", "store": "tanmani", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-thehoop.company", "name": "thehoop.company", "area": "Handmade hoops", "city": "Mumbai", "reviews": 141, "rating": "", "online": "141 followers · priority B", "maps": "https://www.instagram.com/thehoop.company/", "phone": "", "reach": "", "store": "the-hoop-company", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-loopsbytrish.__2111", "name": "loopsbytrish.__2111", "area": "Crochet pieces", "city": "Mumbai", "reviews": 126, "rating": "", "online": "126 followers · priority B", "maps": "https://www.instagram.com/loopsbytrish.__2111/", "phone": "", "reach": "", "store": "loops-by-trish", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-aabhacandlecreations", "name": "aabhacandlecreations", "area": "Soy candles", "city": "Mumbai", "reviews": 65, "rating": "", "online": "65 followers · priority C", "maps": "https://www.instagram.com/aabhacandlecreations/", "phone": "", "reach": "", "store": "aabha-candles", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-theblessingbox_thane", "name": "theblessingbox_thane", "area": "Hampers and chocolates, Thane", "city": "Mumbai", "reviews": 19, "rating": "", "online": "19 followers · priority C", "maps": "https://www.instagram.com/theblessingbox_thane/", "phone": "", "reach": "", "store": "the-blessings-box", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-vedikas_candle_world", "name": "vedikas_candle_world", "area": "Scented candles, Navi Mumbai", "city": "Mumbai", "reviews": 13, "rating": "", "online": "13 followers · priority C", "maps": "https://www.instagram.com/vedikas_candle_world/", "phone": "", "reach": "", "store": "vedikas-candles", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-coopersfudgesandchikkis", "name": "coopersfudgesandchikkis", "area": "Fudges and chikki", "city": "Lonavala", "reviews": 1720, "rating": "", "online": "1720 followers · priority A", "maps": "https://www.instagram.com/coopersfudgesandchikkis/", "phone": "9226406951", "reach": "", "store": "coopers-fudge", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-famous_lonavala_chikki_rj27", "name": "famous_lonavala_chikki_rj27", "area": "Chikki", "city": "Lonavala", "reviews": 201, "rating": "", "online": "201 followers · priority B", "maps": "https://www.instagram.com/famous_lonavala_chikki_rj27/", "phone": "", "reach": "", "store": "famous-lonavala-chikki", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-swara_nx_yavatmal", "name": "swara_nx_yavatmal", "area": "Sarees, kurtis, dresses", "city": "Yavatmal", "reviews": 8918, "rating": "", "online": "8918 followers · priority A", "maps": "https://www.instagram.com/swara_nx_yavatmal/", "phone": "8007733663", "reach": "", "store": "swara-nx", "notes": "Number from the Google listing at their address (Swara Sarees)", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-kanchan_sarees_yavatmal", "name": "kanchan_sarees_yavatmal", "area": "Sarees and dresses", "city": "Yavatmal", "reviews": 1907, "rating": "", "online": "1907 followers · priority A", "maps": "https://www.instagram.com/kanchan_sarees_yavatmal/", "phone": "7264809390", "reach": "", "store": "kanchan-sarees", "notes": "Number from Google search, not on an official listing", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-kumkum_collection_yavatmal", "name": "kumkum_collection_yavatmal", "area": "Clothing and sarees", "city": "Yavatmal", "reviews": 1296, "rating": "", "online": "1296 followers · priority A", "maps": "https://www.instagram.com/kumkum_collection_yavatmal/", "phone": "8485816918", "reach": "", "store": "kumkum-collection", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-bhavanisarees_yavatmal", "name": "bhavanisarees_yavatmal", "area": "Sarees and petticoats", "city": "Yavatmal", "reviews": 1148, "rating": "", "online": "1148 followers · priority A", "maps": "https://www.instagram.com/bhavanisarees_yavatmal/", "phone": "7237899000", "reach": "", "store": "bhavani-sarees", "notes": "Number from their Google listing", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-the__suman_collection", "name": "the__suman_collection", "area": "Ladies' wear", "city": "Yavatmal", "reviews": 77, "rating": "", "online": "77 followers · priority C", "maps": "https://www.instagram.com/the__suman_collection/", "phone": "", "reach": "", "store": "suman-collection", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-khandelwalsareeyavatmal", "name": "khandelwalsareeyavatmal", "area": "Sarees and dresses", "city": "Yavatmal", "reviews": 44, "rating": "", "online": "44 followers · priority C", "maps": "https://www.instagram.com/khandelwalsareeyavatmal/", "phone": "", "reach": "", "store": "khandelwal-saree", "notes": "", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-smiley_collection_yavatmal", "name": "smiley_collection_yavatmal", "area": "Kurtis, gowns, sarees", "city": "Yavatmal", "reviews": 18, "rating": "", "online": "18 followers · priority C", "maps": "https://www.instagram.com/smiley_collection_yavatmal/", "phone": "7378789142", "reach": "", "store": "smiley-collection", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}, {"id": "ig-expensive.craft_yavatmal", "name": "expensive.craft_yavatmal", "area": "Handmade products", "city": "Yavatmal", "reviews": 2, "rating": "", "online": "2 followers · priority C", "maps": "https://www.instagram.com/expensive.craft_yavatmal/", "phone": "7972549818", "reach": "", "store": "expensive-craft", "notes": "Number from their Instagram bio", "contact": "", "next": "", "stage": "New", "log": []}]}</script>
+<script>
+window.__SAMPLE_BASE="../samples/";
+/* Local storage for this file: the data lives in the #leadData block above.
+   Changes are kept in this browser at once, written back into this .html file
+   when auto-save is on, and go into every downloaded copy. */
+{
+ const $=i=>document.getElementById(i);
+ const DATA=JSON.parse($("leadData").textContent);
+ const KEY="leads-file:"+DATA.fileId;
+ let state=DATA,handle=null,pending=null,timer=null,lastWrite=0;
+ try{const ls=JSON.parse(localStorage.getItem(KEY));if(ls&&ls.savedAt>DATA.savedAt){const have=new Set(ls.leads.map(l=>l.id));DATA.leads.forEach(l=>{if(!have.has(l.id))ls.leads.push(l);else{const o=ls.leads.find(x=>x.id===l.id);if(!o.phone&&l.phone){o.phone=l.phone;o.reach=""}}});state=ls}}catch(e){}
+ const subs=[];
+ const snap=()=>({docs:state.leads.map(d=>({id:d.id,data:()=>JSON.parse(JSON.stringify(d))}))});
+ const emit=()=>{const s=snap();subs.forEach(f=>f(s))};
+ function html(){
+  const json=JSON.stringify(state).replace(/</g,"\\u003c");
+  return (window.__SRC||"").replace(/(<script type="application\/json" id="leadData">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+ }
+ function commit(){
+  state.savedAt=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+  emit();
+  if(handle){clearTimeout(timer);timer=setTimeout(writeFile,400)}
+  status();
+ }
+ async function writeFile(){
+  if(!handle)return;
+  try{const w=await handle.createWritable();await w.write(html());await w.close();lastWrite=Date.now();status()}
+  catch(e){handle=null;status("Couldn't write to the file. Turn auto-save on again, or use Download copy.")}
+ }
+ const find=id=>state.leads.find(l=>l.id===id);
+ const db={
+  collection:()=>({onSnapshot:(cb)=>{subs.push(cb);setTimeout(()=>cb(snap()),0);return()=>{}}}),
+  doc:p=>{const id=p.split("/")[1];return{
+   update:async x=>{const l=find(id);if(!l)throw new Error("missing");Object.assign(l,JSON.parse(JSON.stringify(x)));commit()},
+   set:async x=>{const i=state.leads.findIndex(l=>l.id===id);const v={...JSON.parse(JSON.stringify(x)),id};i<0?state.leads.push(v):state.leads[i]=v;commit()},
+   delete:async()=>{state.leads=state.leads.filter(l=>l.id!==id);commit()}}}
+ };
+ window.claude={use:async n=>n==="db"?db:null};
+
+ /* Remember the chosen file between visits (Chrome and Edge on a computer) */
+ const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open("leads-file",1);q.onupgradeneeded=()=>q.result.createObjectStore("h");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+ async function putH(h){try{const d=await idb();d.transaction("h","readwrite").objectStore("h").put(h,DATA.fileId)}catch(e){}}
+ async function getH(){try{const d=await idb();return await new Promise(r=>{const q=d.transaction("h").objectStore("h").get(DATA.fileId);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){return null}}
+ const canAuto="showSaveFilePicker" in window;
+ const time=t=>new Date(t).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+ function status(msg){
+  const s=$("fileStatus");if(!s)return;
+  if(msg){s.textContent=msg;return}
+  if(handle)s.textContent=`Auto-save is on: changes are written into ${handle.name}`+(lastWrite?`, last at ${time(lastWrite)}.`:".");
+  else if(pending)s.textContent=`Click Resume auto-save to keep writing changes into ${pending.name}.`;
+  else s.textContent=canAuto?"Changes are kept in this browser. Turn on auto-save to write them into this file, or use Download copy to share.":"Changes are kept in this browser. Use Download copy to save the latest version as a file you can share.";
+  $("autoBtn").hidden=!canAuto||!!handle;
+  $("autoBtn").textContent=pending?"Resume auto-save":"Turn on auto-save";
+ }
+ async function turnOn(){
+  try{
+   if(pending&&await pending.requestPermission({mode:"readwrite"})==="granted"){handle=pending;pending=null}
+   else{
+    const h=await window.showSaveFilePicker({suggestedName:"insta-business-leads.html",types:[{description:"Web page",accept:{"text/html":[".html"]}}]});
+    handle=h;pending=null;putH(h);
+   }
+   await writeFile();
+  }catch(e){if(e.name!=="AbortError")status("Auto-save could not start. Use Download copy instead.")}
+ }
+ function download(){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([html()],{type:"text/html"}));
+  a.download="insta-business-leads.html";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ }
+ addEventListener("DOMContentLoaded",async()=>{
+  $("autoBtn").addEventListener("click",turnOn);
+  $("dlBtn").addEventListener("click",download);
+  status();
+  if(canAuto){const h=await getH();if(h){try{if(await h.queryPermission({mode:"readwrite"})==="granted"){handle=h;writeFile()}else pending=h}catch(e){}}status()}
+ });
+}
+</script>
+<script>
+window.__SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+{
+const STAGES=["New","Called","Follow up","Meeting set","Proposal sent","Won","Not interested"];
+const CLOSED=["Won","Not interested"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>iso(new Date());
+const nice=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-IN",{day:"numeric",month:"short"})};
+let db=null,leads=[],view="all",stage="All",cur=null,draftLog=[],kitTab="first";
+const CITIES=["All","Pune","Nagpur","Amravati","Mumbai","Lonavala","Yavatmal"],cityOf=l=>l.city||"Pune";
+
+/* Pitch angle per lead, in each language: [short angle, why a website helps, extra feature for the site] */
+const ANGLES={};
+const ANGLE0={
+ en:["Sells on Instagram, no website","Your own online store lets customers see prices, pay by UPI and give their address without a long chat in DM.",""],
+ hi:["Instagram पर बिक्री, वेबसाइट नहीं","आपके अपने ऑनलाइन स्टोर पर ग्राहक कीमत देख सकते हैं, UPI से पेमेंट कर सकते हैं और पता भर सकते हैं, DM में लंबी बातचीत के बिना।",""],
+ mr:["Instagram वर विक्री, वेबसाइट नाही","तुमच्या स्वतःच्या ऑनलाइन स्टोअरवर ग्राहक किंमत बघू शकतात, UPI ने पेमेंट करू शकतात आणि पत्ता भरू शकतात, DM मधल्या लांब चॅटशिवाय.",""]
+};
+const SAMPLES=["blue_water","le_plaisir","nawab_asia","bhairavee","the_daily","teritree","hotel_sandeep","jay_malhar","asha_dining","dhaba_shaba","idlicious","de_dana_dan","bangalore_tiffin","barometer","lakehouse","taste_of_indore"];
+const SAMPLE_BASE=window.__SAMPLE_BASE||"samples/";
+const LIVE_BASE="https://pune-restaurant-samples.netlify.app/",PUNE_LIVE={"blue_water":["blue-water","blue-water_1","blue-water_2","blue-water_3"],"le_plaisir":["le-plaisir","le-plaisir_1","le-plaisir_2","le-plaisir_3"],"nawab_asia":["nawab-asia","nawab-asia_1","nawab-asia_2","nawab-asia_3"],"bhairavee":["bhairavee","bhairavee_1","bhairavee_2","bhairavee_3"],"the_daily":["the-daily-all-day","the-daily-all-day_1","the-daily-all-day_2","the-daily-all-day_3"],"teritree":["teritree","teritree_1","teritree_2","teritree_3"],"hotel_sandeep":["hotel-sandeep","hotel-sandeep_1","hotel-sandeep_2","hotel-sandeep_3"],"jay_malhar":["jay-malhar","jay-malhar_1","jay-malhar_2","jay-malhar_3"],"asha_dining":["asha-dining-hall","asha-dining-hall_1","asha-dining-hall_2","asha-dining-hall_3"],"dhaba_shaba":["dhaba-shaba","dhaba-shaba_1","dhaba-shaba_2","dhaba-shaba_3"],"idlicious":["idlicious","idlicious_1","idlicious_2"],"de_dana_dan":["de-dana-dan","de-dana-dan_1","de-dana-dan_2","de-dana-dan_3"],"bangalore_tiffin":["bangalore-tiffin-room","bangalore-tiffin-room_1","bangalore-tiffin-room_2"],"barometer":["barometer","barometer_1","barometer_2"],"lakehouse":["the-lakehouse","the-lakehouse_1","the-lakehouse_2","the-lakehouse_3"],"taste_of_indore":["taste-of-indore","taste-of-indore_1","taste-of-indore_2","taste-of-indore_3"]};const NGP_BASE=window.__NGP_BASE||LIVE_BASE+"nagpur/";
+const NGP_SAMPLES={"ngp-gayatri-bhojnalaya":"gayatri-bhojnalaya","ngp-the-chatori-street":"the-chatori-street","ngp-reddy-s-gokul-brindavan-restaurant":"reddys-gokul-brindavan-restaura","ngp-checkers-restaurant-vca":"checkers-restaurant-vca","ngp-pablo-the-art-cafe-lounge":"pablo-the-art-cafe-lounge","ngp-singh-saab":"singh-saab","ngp-shruti-veg-restaurant":"shruti-veg-restaurant","ngp-tanjore":"tanjore","ngp-ramkrishna":"ramkrishna","ngp-naivedhyam-restaurant":"naivedhyam-restaurant","ngp-wonders-of-world":"wonders-of-world","ngp-amaira":"amaira","ngp-checkers-restaurant-sjti":"checkers-restaurant-sjti","ngp-tattwam-restaurant":"tattwam-restaurant","ngp-the-breakfast-story":"the-breakfast-story","ngp-bouffage-cafe-and-bistro":"bouffage-cafe-and-bistro","ngp-shankar-saoji-bhojnalaya-family-restaura":"shankar-saoji-bhojnalaya-family","ngp-veeraswami-restaurant":"veeraswami-restaurant","ngp-divine-by-naivedhyam":"divine-by-naivedhyam","ngp-the-east-india-company-the-restro-lounge":"the-east-india-company-the-restr","ngp-ramji-s-food-plaza":"ramjis-food-plaza","ngp-tadka-house-family-garden-restaurant":"tadka-house-family-garden-restau","ngp-varhadi-vyanjan":"varhadi-vyanjan","ngp-yello-restaurant-bar":"yello-restaurant-bar","ngp-10-downing-street":"10-downing-street","ngp-the-common-ground-sports-cafe-restro":"the-common-ground-sports-cafe-re","ngp-club-nh-7-restaurant":"club-nh-7-restaurant","ngp-priti-corner":"priti-corner","ngp-shraddha-farsan-samosewala":"shraddha-farsan-samosewala","ngp-fiona-cafe-nagpur":"fiona-cafe-nagpur","ngp-rudra-royal-kitchen-resto":"rudra-royal-kitchen-resto","ngp-two-joes-gastro-bar":"two-joes-gastro-bar","ngp-varhadi-thaat":"varhadi-thaat","ngp-fuel-station-cafe-restro-hingna-t-point":"fuel-station-cafe-restro-hingna","ngp-mustard-restro-lounge-bar":"mustard-restro-lounge-bar","ngp-san-sebastin-cafe":"san-sebastin-cafe","ngp-meet-punjabi-dhaba":"meet-punjabi-dhaba","ngp-udupi-gokula":"udupi-gokula","ngp-yello-signature-cafe":"yello-signature-cafe","ngp-masala-and-morsels":"masala-and-morsels","ngp-raju-gupchup-wale-ka-mahal":"raju-gupchup-wale-ka-mahal","ngp-shree-shanti-bhavan":"shree-shanti-bhavan","ngp-checkers-restaurant-it-park":"checkers-restaurant-it-park","ngp-variety-foods":"variety-foods","ngp-jevan-restaurant":"jevan-restaurant","ngp-jai-ambe-chat-corner":"jai-ambe-chat-corner","ngp-havana-highway-restro":"havana-highway-restro","ngp-uttarayan":"uttarayan","ngp-huboho-cafe-eatery":"huboho-cafe-eatery","ngp-trivandrum-cafe-wardha-road":"trivandrum-cafe-wardha-road"};
+const LANGS=[["en","English"],["hi","हिंदी"],["mr","मराठी"]];
+let kitLang=store("kitLang")||"en";
+const angleOf=(l,g=kitLang)=>(ANGLES[l.id]||ANGLE0)[g];
+const KITS=[["call","Call script"],["first","First WhatsApp"],["fu1","Follow-up, day 2"],["fu2","Follow-up, day 5"],["last","Last try, day 14"],["meet","After meeting"],["obj","Objections"]];
+const AFTER={call:["Called",2],first:["Called",2],fu1:["Follow up",3],fu2:["Follow up",9],last:["Follow up",0],meet:["Meeting set",2]};
+function store(k,v){try{v===undefined?v=localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){}return v||""}
+function me(){return{n:$("myName").value.trim()||"Roshni",b:$("myBiz").value.trim()}}
+function kitText(l,k,g=kitLang){
+ const[,hook]=angleOf(l,g),{n,b}=me(),nm=l.name,full=b?`${n} from ${b}`:n;
+ const link=l.store?`https://makemeonline.in/leads/insta-business/${l.city.toLowerCase()}/${l.store}`:"";
+ if(g==="hi"){
+  const intro=`मेरा नाम ${n} है${b?`, मैं ${b} से हूँ`:""}।`,see=link?`\n\nआपके लिए एक सैंपल स्टोर: ${link}`:"";
+  return{
+ call:`1. शुरुआत: "नमस्ते, ${intro} क्या आप ${nm} चलाते हैं? क्या दो मिनट हैं?"\n\n2. पूछें: "अभी ऑर्डर और पेमेंट कैसे लेते हैं?"\n\n3. आइडिया: "${hook}"\n\n4. ऑफ़र: सैंपल स्टोर दिखाएँ और पूछें कि किस दिन विस्तार से बात करें।`,
+ first:`नमस्ते ${nm},\n\n${intro} आपके प्रोडक्ट Instagram पर देखे, बहुत अच्छे लगे।\n\n${hook}${see}\n\nप्रोडक्ट और कीमतें अभी उदाहरण हैं। क्या आप इसे देखकर अपनी राय बताएँगे?\n\nधन्यवाद,\n${n}`,
+ fu1:`नमस्ते ${nm}, मैं ${n}, फिर से। क्या सैंपल स्टोर देखने का समय मिला?${see}`,
+ fu2:`नमस्ते, मैं ${n}। रंग, नाम, प्रोडक्ट, सब आपके हिसाब से बदल सकते हैं। इस हफ़्ते 10 मिनट बात करें?`,
+ last:`नमस्ते, मैं ${n}। बार-बार मैसेज नहीं करना है, इसलिए यह आख़िरी मैसेज है। कभी अपना स्टोर चाहिए तो यहीं जवाब दीजिए।`,
+ meet:`आज बात करने के लिए धन्यवाद।\n\nआपके स्टोर में होगा:\n- आपके प्रोडक्ट, फ़ोटो और कीमतें\n- UPI पेमेंट और हर ऑर्डर के साथ पता\n\nअगला कदम: कीमत और टाइमलाइन कल तक भेजी जाएगी।\n\nधन्यवाद,\n${n}`,
+ obj:`"DM से काम चल रहा है।"\nस्टोर में कीमत, पेमेंट और पता अपने आप आ जाते हैं, हर ग्राहक से अलग चैट नहीं करनी पड़ती।\n\n"Meesho या Amazon पर बेचते हैं।"\nवहाँ कमीशन और कॉम्पिटिटर साथ आते हैं। अपना स्टोर सिर्फ़ आपका है।\n\n"अभी बजट नहीं है।"\nसैंपल देखना फ़्री है। छोटे से शुरू कर सकते हैं।`}[k];
+ }
+ if(g==="mr"){
+  const intro=`माझं नाव ${n}${b?`, मी ${b} कडून`:""}.`,see=link?`\n\nतुमच्यासाठी एक सॅम्पल स्टोअर: ${link}`:"";
+  return{
+ call:`1. सुरुवात: "नमस्कार, ${intro} ${nm} तुम्हीच चालवता का? दोन मिनिटं आहेत का?"\n\n2. विचारा: "सध्या ऑर्डर आणि पेमेंट कसं घेता?"\n\n3. कल्पना: "${hook}"\n\n4. ऑफर: सॅम्पल स्टोअर दाखवा आणि सविस्तर बोलायला दिवस ठरवा.`,
+ first:`नमस्कार ${nm},\n\n${intro} तुमचे प्रॉडक्ट्स Instagram वर बघितले, खूप आवडले.\n\n${hook}${see}\n\nप्रॉडक्ट्स आणि किमती सध्या उदाहरणादाखल आहेत. बघून तुमचं मत सांगाल का?\n\nधन्यवाद,\n${n}`,
+ fu1:`नमस्कार ${nm}, मी ${n}, पुन्हा एकदा. सॅम्पल स्टोअर बघायला वेळ मिळाला का?${see}`,
+ fu2:`नमस्कार, मी ${n}. रंग, नाव, प्रॉडक्ट्स, सगळं तुमच्या आवडीनुसार बदलता येईल. या आठवड्यात 10 मिनिटं बोलूया का?`,
+ last:`नमस्कार, मी ${n}. सारखे मेसेज करायचे नाहीत, म्हणून हा शेवटचा मेसेज. कधी स्वतःचं स्टोअर हवं असेल तर इथेच उत्तर द्या.`,
+ meet:`आज बोलल्याबद्दल धन्यवाद.\n\nतुमच्या स्टोअरमध्ये असेल:\n- तुमचे प्रॉडक्ट्स, फोटो आणि किमती\n- UPI पेमेंट आणि प्रत्येक ऑर्डरसोबत पत्ता\n\nपुढची पायरी: किंमत आणि टाइमलाइन उद्यापर्यंत पाठवली जाईल.\n\nधन्यवाद,\n${n}`,
+ obj:`"DM वर काम चालतं."\nस्टोअरमध्ये किंमत, पेमेंट आणि पत्ता आपोआप येतात, प्रत्येक ग्राहकाशी वेगळं चॅट करावं लागत नाही.\n\n"Meesho किंवा Amazon वर विकतो."\nतिथे कमिशन आणि स्पर्धक सोबत येतात. स्वतःचं स्टोअर फक्त तुमचं असतं.\n\n"सध्या बजेट नाही."\nसॅम्पल बघणं फ्री आहे. छोट्यापासून सुरुवात करता येते.`}[k];
+ }
+ const see=link?`\n\nHere is a sample store made for you: ${link}`:"";
+ return{
+ call:`1. Open: "Hi, I'm ${full}. Do you run ${nm}? Do you have two minutes?"\n\n2. Ask: "How do you take orders and payments today?"\n\n3. The idea: "${hook}"\n\n4. The ask: show the sample store and agree a day to go through it.`,
+ first:`Hello ${nm},\n\nI'm ${full}. I saw your products on Instagram and liked them.\n\n${hook}${see}\n\nThe products and prices in it are examples. Would you take a look and tell me what you think?\n\nThanks,\n${n}`,
+ fu1:`Hi ${nm}, ${n} here again. Did you get a chance to look at the sample store?${see}`,
+ fu2:`Hi, ${n} here. The colours, name and products can all be changed to suit you. Would a 10-minute chat this week work?`,
+ last:`Hi, ${n} here. I don't want to keep messaging, so this is my last note. If you ever want your own store, just reply here.`,
+ meet:`Thank you for your time today.\n\nYour store will have:\n- your products, photos and prices\n- UPI payment, with the address on every order\n\nNext step: I'll send the price and timeline by tomorrow.\n\nThanks,\n${n}`,
+ obj:`"DMs work fine for us."\nA store collects the price, payment and address by itself, so you don't have to chat through every order.\n\n"We sell on Meesho or Amazon."\nThose charge commission and show other sellers next to you. Your own store shows only you.\n\n"No budget right now."\nLooking at the sample is free, and you can start small.`}[k];
+}
+function waLink(phone,text){
+ let d=String(phone||"").replace(/\D/g,"");if(d.startsWith("0"))d=d.slice(1);
+ if(d.length!==10||!/^[6-9]/.test(d))return"";
+ return"https://wa.me/91"+d+"?text="+encodeURIComponent(text);
+}
+function drawKit(){
+ const l=leads.find(x=>x.id===cur);
+ $("kit").hidden=!l;if(!l)return;
+ const[short]=angleOf(l,"en");
+ $("kAngle").textContent="Angle: "+short;
+ $("kPhone").innerHTML=l.phone?`Phone / WhatsApp: <a href="tel:${esc(l.phone.replace(/\s/g,""))}">${esc(l.phone)}</a>`:"No public phone number found";
+ $("kSamples").hidden=!l.store;
+ $("kSampleLinks").innerHTML=l.store?`<a href="/leads/insta-business/${esc(l.city.toLowerCase())}/${esc(l.store)}" target="_blank" rel="noopener">Open sample store</a>`:"";
+ $("kLangs").innerHTML=LANGS.map(([g,t])=>`<button type="button" data-g="${g}" lang="${g}" aria-pressed="${g===kitLang}">${t}</button>`).join("");
+ $("kMsg").lang=kitLang;
+ $("kTabs").innerHTML=KITS.map(([k,t])=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===kitTab}">${t}</button>`).join("");
+ const text=kitText(l,kitTab);
+ $("kMsg").textContent=text;
+ const wa=kitTab!=="call"&&kitTab!=="obj"?waLink(l.phone,text):"";
+ const msg=kitTab!=="call"&&kitTab!=="obj",go=wa||(msg&&/^https:\/\//.test(l.maps||"")?l.maps:"");
+ $("kWa").hidden=!go;if(go){$("kWa").href=go;$("kWa").textContent=wa?"Open in WhatsApp":"Open Instagram profile"}
+ $("kLog").hidden=!AFTER[kitTab];
+ $("kCopy").textContent=kitTab==="call"||kitTab==="obj"?"Copy notes":"Copy message";
+}
+async function kitDone(){
+ const l=leads.find(x=>x.id===cur);if(!l||!AFTER[kitTab])return;
+ const[st,days]=AFTER[kitTab],label=KITS.find(k=>k[0]===kitTab)[1];
+ const order=STAGES.indexOf($("fStage").value);
+ if(order<STAGES.indexOf(st)&&!CLOSED.includes($("fStage").value))$("fStage").value=st;
+ if(days){const d=new Date();d.setDate(d.getDate()+days);$("fNext").value=iso(d)}else $("fNext").value="";
+ draftLog.unshift({d:today(),t:"Done: "+label+(kitLang!=="en"?" ("+(kitLang==="hi"?"Hindi":"Marathi")+")":"")+" by "+me().n});drawLog();
+ if(!db){toast("Can't save in this browser.");return}
+ try{await db.doc("leads/"+cur).update({stage:$("fStage").value,next:$("fNext").value,log:draftLog.slice(0,100)});toast(days?`Logged. Next follow-up set for ${nice($("fNext").value)}.`:"Logged.")}
+ catch(e){toast("Couldn't save. Press Save to try again.")}
+}
+
+$("fStage").innerHTML=STAGES.map(s=>`<option>${s}</option>`).join("");
+let city=CITIES.includes(store("city"))?store("city"):"All";
+$("cities").innerHTML=CITIES.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===city}">${c==="All"?"All cities":c}</button>`).join("");
+$("cities").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;city=b.dataset.c;store("city",city);$("cities").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("chips").innerHTML=["All",...STAGES].map(s=>`<button type="button" data-s="${s}" aria-pressed="${s==="All"}">${s}</button>`).join("");
+
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)}
+const isDue=l=>l.next&&l.next<=today()&&!CLOSED.includes(l.stage);
+
+function render(){
+ const t=today();
+ const leads=(window.__all||[]).filter(l=>city==="All"||cityOf(l)===city);
+ const counts={due:leads.filter(isDue).length,open:leads.filter(l=>!CLOSED.includes(l.stage)).length,
+  fresh:leads.filter(l=>(l.stage||"New")==="New").length,won:leads.filter(l=>l.stage==="Won").length};
+ const tiles=[["due","Follow-ups due",counts.due],["fresh","Not called yet",counts.fresh],["open","Open leads",counts.open],["won","Won",counts.won]];
+ $("stats").innerHTML=tiles.map(([k,l,n])=>`<button type="button" data-v="${k}" class="${k==="due"&&n?"hot":""}" aria-pressed="${view===k}"><b>${n}</b><span>${l}</span></button>`).join("");
+ const q=$("q").value.trim().toLowerCase();
+ let rows=leads.filter(l=>{
+  const st=l.stage||"New";
+  if(view==="due"&&!isDue(l))return false;
+  if(view==="fresh"&&st!=="New")return false;
+  if(view==="open"&&CLOSED.includes(st))return false;
+  if(view==="won"&&st!=="Won")return false;
+  if(stage!=="All"&&st!==stage)return false;
+  return !q||[l.name,l.area,l.notes,l.contact].join(" ").toLowerCase().includes(q);
+ });
+ rows.sort((a,b)=>(isDue(b)-isDue(a))||((a.next||"9999")<(b.next||"9999")?-1:(a.next||"9999")>(b.next||"9999")?1:0)||(b.reviews||0)-(a.reviews||0));
+ if(!rows.length){$("list").innerHTML=`<p class="empty">${leads.length?"No leads match.":"No leads yet. Add one to get started."}</p>`;return}
+ $("list").innerHTML=rows.map(l=>{
+  const st=l.stage||"New",late=l.next&&l.next<t&&!CLOSED.includes(st);
+  const cls=st==="Won"?"won":st==="Not interested"?"lost":"";
+  const last=(l.log||[])[0];
+  return `<article class="lead${isDue(l)?" due":""}">
+   <div><h3>${esc(l.name)}</h3><div class="meta">${esc(l.area)}${l.rating?" · ★ "+esc(l.rating)+(l.reviews?" ("+Number(l.reviews).toLocaleString("en-IN")+")":""):""}${l.online?" · "+esc(l.online):""}</div></div>
+   <div class="c2"><span class="stage ${cls}">${esc(st)}</span>${l.contact?`<div class="meta">${esc(l.contact)}</div>`:""}</div>
+   <div class="c3"><div class="when${late?" late":""}">${l.next?(late?"Overdue: ":l.next===t?"Today: ":"Next: ")+nice(l.next):"No follow-up set"}</div>
+    <div class="meta">${l.phone?`<a href="tel:${esc(l.phone.replace(/\s/g,""))}">${esc(l.phone)}</a>`:"No public phone number"}${last?" · last: "+esc(nice(last.d)):""}</div></div>
+   <div class="acts"><button class="kitbtn" type="button" data-kit="${esc(l.id)}">Pitch kit</button><button class="open" type="button" data-id="${esc(l.id)}">Update</button></div>
+  </article>`}).join("");
+}
+
+function openLead(id,toKit){
+ const l=id?leads.find(x=>x.id===id):null;
+ cur=id||null;
+ if(l){const st=l.stage||"New";kitTab=st==="New"?"call":st==="Called"?"fu1":st==="Follow up"?"fu2":st==="Meeting set"?"meet":"first"}
+ $("newOnly").hidden=!!l;$("delBtn").hidden=!l;
+ $("dTitle").textContent=l?l.name:"New lead";
+ $("dSub").innerHTML=l?[esc(l.area),l.phone?`Phone ${esc(l.phone)}`:"",/^https:\/\//.test(l.maps||"")?`<a href="${esc(l.maps)}" target="_blank" rel="noopener">Instagram profile</a>`:""].filter(Boolean).join(" · "):"Add a seller you want to pitch.";
+ ["fName","fArea","fPhone","fRate","fLog"].forEach(k=>$(k).value="");
+ $("fStage").value=l?.stage||"New";$("fNext").value=l?.next||"";
+ $("fContact").value=l?.contact||"";$("fReach").value=l?.reach||"";$("fNotes").value=l?.notes||"";
+ draftLog=[...(l?.log||[])];drawLog();drawKit();
+ $("dlg").showModal();
+ if(toKit)$("kit").scrollIntoView({block:"start"});
+}
+function drawLog(){$("logList").innerHTML=draftLog.length?draftLog.map(e=>`<li><time>${esc(nice(e.d))}</time>${esc(e.t)}</li>`).join(""):`<li>No calls logged yet.</li>`}
+function addLog(){
+ const t=$("fLog").value.trim();if(!t)return;
+ draftLog.unshift({d:today(),t:t+" ("+me().n+")"});$("fLog").value="";drawLog();
+ if($("fStage").value==="New")$("fStage").value="Called";
+}
+
+async function save(e){
+ e.preventDefault();
+ if($("fLog").value.trim())addLog();
+ if(!db){toast("Can't save in this browser.");return}
+ const data={stage:$("fStage").value,next:$("fNext").value,contact:$("fContact").value.trim(),reach:$("fReach").value.trim(),notes:$("fNotes").value.trim(),log:draftLog.slice(0,100)};
+ $("saveBtn").disabled=true;
+ try{
+  if(cur){await db.doc("leads/"+cur).update(data)}
+  else{
+   const name=$("fName").value.trim();if(!name){toast("Give the Instagram handle.");$("saveBtn").disabled=false;return}
+   const followers=Number($("fRate").value.replace(/\D/g,""))||0;
+   const id="l"+Date.now().toString(36);
+   await db.doc("leads/"+id).set({...data,id,name,area:$("fArea").value.trim(),phone:$("fPhone").value.trim(),city:city==="All"?"Pune":city,rating:"",reviews:followers,online:followers?followers+" followers":"",maps:"https://www.instagram.com/"+encodeURIComponent(name.replace(/^@/,""))+"/",store:""});
+  }
+  $("dlg").close();toast("Saved");
+ }catch(err){toast("Couldn't save. You may not have permission to edit this page.")}
+ $("saveBtn").disabled=false;
+}
+async function remove(){
+ if(!cur||!db)return;
+ if($("delBtn").dataset.sure!=="1"){$("delBtn").dataset.sure="1";$("delBtn").textContent="Tap again to remove";return}
+ try{await db.doc("leads/"+cur).delete();$("dlg").close();toast("Lead removed")}catch(e){toast("Couldn't remove it.")}
+}
+
+$("stats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=view===b.dataset.v?"all":b.dataset.v;render()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;stage=b.dataset.s;$("chips").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("q").addEventListener("input",render);
+$("list").addEventListener("click",e=>{const b=e.target.closest(".open,.kitbtn");if(b)openLead(b.dataset.id||b.dataset.kit,!!b.dataset.kit)});
+$("kTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;kitTab=b.dataset.k;drawKit()});
+$("kCopy").addEventListener("click",async()=>{
+ const t=$("kMsg").textContent;
+ try{await navigator.clipboard.writeText(t);toast("Copied")}
+ catch(e){const r=document.createRange();r.selectNodeContents($("kMsg"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Selected. Press Ctrl+C or Cmd+C to copy.")}
+});
+$("kLog").addEventListener("click",kitDone);
+$("kLangs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;kitLang=b.dataset.g;store("kitLang",kitLang);drawKit()});
+$("myName").value=store("myName");$("myBiz").value=store("myBiz");
+["myName","myBiz"].forEach(k=>$(k).addEventListener("input",()=>{store(k,$(k).value);if($("dlg").open)drawKit()}));
+$("addBtn").addEventListener("click",()=>openLead(null));
+$("logBtn").addEventListener("click",addLog);
+$("fLog").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addLog()}});
+$("form").addEventListener("submit",save);
+$("cancelBtn").addEventListener("click",()=>$("dlg").close());
+$("delBtn").addEventListener("click",remove);
+$("dlg").addEventListener("close",()=>{$("delBtn").dataset.sure="";$("delBtn").textContent="Remove lead"});
+
+const timer=setTimeout(()=>{if(!leads.length)$("list").innerHTML=`<p class="empty">Still loading. If this stays, sign in to claude.ai and reopen the page.</p>`},10000);
+(async()=>{
+ db=await window.claude?.use?.("db");
+ if(!db){clearTimeout(timer);$("list").innerHTML=`<p class="empty">Sign in to claude.ai to see and update your leads.</p>`;return}
+ db.collection("leads").onSnapshot(s=>{
+  clearTimeout(timer);
+  leads=window.__all=s.docs.map(d=>({...d.data(),id:d.id}));
+  render();
+ },()=>{clearTimeout(timer);$("list").innerHTML=`<p class="empty">Couldn't load the leads. Reopen the page to try again.</p>`});
+})();
+render();
+}
+</script>
+</body>
+</html>
