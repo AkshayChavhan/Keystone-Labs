@@ -1181,7 +1181,7 @@ export const sellersPage = {
     'The store platform, domain and payment-gateway fees are paid by you directly to those companies. We show you the full cost before you start.',
   ],
   extras: [
-    { title: 'Monthly store care', price: '₹2,500 a month', description: 'Product uploads, sale banners, small changes and a monthly test order. Optional, cancel any time.' },
+    { title: 'Monthly store care', price: 'From ₹999 a month', description: 'Product uploads, sale banners, small changes and a monthly test order. Optional, cancel any time.' },
     { title: 'Outside India?', price: 'Starts from USD 900', description: 'We build the same stores for sellers abroad. Message us for details.' },
   ],
   faqs: [
