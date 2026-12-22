@@ -948,7 +948,7 @@ export const sellersPage = {
   showcase: {
     intro:
       'These are real screens from Saakie, a saree store we built. Your store does the same jobs, with your own name, colours and products.',
-    note: 'Customer names, addresses and sales figures are hidden or replaced with sample details. The exact screens depend on your package; features marked Premium are part of Premium builds.',
+    note: 'Customer names, addresses and sales figures are hidden or replaced with sample details. The exact screens depend on your package; features marked Custom are part of Custom Store builds.',
     shopper: [
       {
         image: 'shop-home.jpg',
@@ -1033,7 +1033,7 @@ export const sellersPage = {
         title: 'AI shopping assistant',
         solves: 'Buyers ask questions at midnight, when you are asleep.',
         points: ['Answers questions about your products', 'Suggests real items from your shop', 'Works at any hour'],
-        tag: 'Premium',
+        tag: 'Custom',
       },
     ] satisfies ShowcaseItem[],
     admin: [
@@ -1156,19 +1156,12 @@ export const sellersPage = {
       features: ['Up to 25 products', 'Online payments and COD', 'Flat-rate shipping', 'Instagram catalogue and link in bio', 'Launch reel and poster for Instagram', '2 rounds of changes', '30 days of support'],
     },
     {
-      name: 'Growth',
-      price: '₹35,000',
-      bestFor: 'Growing sellers',
-      delivery: 'Live in 10 to 14 days',
-      features: ['Up to 75 products', 'Premium design theme', 'Courier partner with weight-based rates', 'COD confirmation step', 'Ad tracking set up and tested', 'Launch reel and poster for Instagram', '45 days of support'],
-    },
-    {
-      name: 'Premium',
-      pricePrefix: 'Starts from',
-      price: '₹60,000',
-      bestFor: 'Brands that need custom features',
-      delivery: 'Live in 3 to 4 weeks',
-      features: ['Up to 200 products', 'Custom design or custom-built store', 'Abandoned-cart reminders', 'Automated tracking messages', 'Launch reel and poster for Instagram', '3 rounds of changes', '60 days of support'],
+      name: 'Custom Store',
+      pricePrefix: '',
+      price: 'On request',
+      bestFor: 'Growing sellers and brands',
+      delivery: 'Timeline agreed before we start',
+      features: ['More than 25 products', 'Custom design or custom-built store', 'Can be installed on a phone like an app', 'Courier partner with weight-based rates', 'Abandoned-cart reminders and order tracking messages', 'Ad tracking set up and tested', 'Launch reel and poster for Instagram'],
     },
   ] satisfies SellerPackage[],
   // What the store costs to run. Paid by the seller to those companies, not to us.

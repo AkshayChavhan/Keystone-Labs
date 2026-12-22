@@ -88,11 +88,11 @@ export default function InstagramSellersPage() {
 
       <section id="pricing" className="scroll-mt-20 border-t border-line py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Fixed prices, no surprises</h2>
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Clear prices, no surprises</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             Pick the package that fits where your shop is today. You can move up later.
           </p>
-          <ul className="mt-10 grid gap-6 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-6 md:grid-cols-2">
             {sellersPage.packages.map((pack) => (
               <li key={pack.name} className="flex flex-col rounded-3xl border border-line bg-card p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ember-strong">{pack.bestFor}</p>

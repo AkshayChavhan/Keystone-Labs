@@ -100,7 +100,7 @@ export const saakiebyknk: Demo = {
         shop('shop-wishlist.jpg', { say: 'They save it today and come back for it on payday.' }),
         shop('shop-assistant.jpg', {
           title: 'An assistant that answers at midnight',
-          say: 'This is part of Premium builds. It answers questions about your own products and suggests real items from your shop.',
+          say: 'This is part of Custom Store builds. It answers questions about your own products and suggests real items from your shop.',
         }),
       ],
     },
@@ -177,7 +177,7 @@ export const saakiebyknk: Demo = {
 
   steps: sellersPage.steps,
   pricing: {
-    title: 'Fixed prices, no surprises',
+    title: 'Clear prices, no surprises',
     text: 'Pick the package that fits where your shop is today. You can move up later. You pay 50% to start and 50% before the store goes live.',
     plans: sellersPage.packages.map((pack) => ({
       name: pack.name,
