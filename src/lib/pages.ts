@@ -1157,6 +1157,7 @@ export const sellersPage = {
     },
     {
       name: 'Custom Store',
+      pricePrefix: '',
       price: 'On request',
       bestFor: 'Growing sellers and brands',
       delivery: 'Timeline agreed before we start',
