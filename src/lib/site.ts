@@ -20,7 +20,7 @@ export const SITE = {
     `${NAME} builds websites, online stores, business software and AI chatbots for businesses in Pune, across India and abroad. Makers of Fast Menu, QR digital menus for restaurants.`,
   /** Search-result snippet for the home page (~155 characters). */
   metaDescription:
-    `QR menus for restaurants and online stores for Instagram sellers, plus websites and business software. ${NAME} sets it up and shows you how to run it.`,
+    `QR menus for restaurants, online stores for Instagram sellers, websites and business software. ${NAME} sets it up and shows you how to run it.`,
   location: 'Pune, India',
   serving: 'Working with clients in India and worldwide',
 
