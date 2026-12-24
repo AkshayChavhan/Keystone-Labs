@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {};
   return pageMetadata({
     title: project.subtitle.trim() ? `${project.name}: ${project.subtitle}` : `${project.name}, a project by ${SITE.name}`,
-    description: project.summary,
+    description: project.metaDescription ?? project.summary,
     path: `/work/${project.id}`,
     hideFromSearch: project.hideFromSearch,
   });

@@ -31,6 +31,8 @@ export interface Project {
   subtitle: string;
   category: string;
   summary: string;
+  /** Search-result snippet for the project's page, when the summary is too short for one. */
+  metaDescription?: string;
   description: string;
   metrics: { label: string; value: string }[];
   tech: string[];
@@ -193,6 +195,8 @@ export const projects: Project[] = [
     subtitle: 'QR menus for restaurants',
     category: 'Restaurants & cafés',
     summary: 'QR menus that hotels, restaurants, cafés and bars change from a phone, with no reprints.',
+    metaDescription:
+      'Fast Menu is our QR digital menu for hotels, restaurants, cafés and bars. Guests scan to see dishes; owners change prices from a phone, with no reprints.',
     description:
       "Multi-tenant SaaS platform for hotels, restaurants, cafés and bars to run mobile-first QR digital menus. Guests scan at the table to see photos, allergen badges, dietary filters and upsell pairings; owners manage categories, dishes and prices from a dashboard and can mark a dish sold out instantly from their phone. Includes a QR studio for printable table tents, sticker sheets and window decals, multi-language menus, and Postgres row-level security isolating every restaurant's data.",
     metrics: [
@@ -337,6 +341,8 @@ export const projects: Project[] = [
     subtitle: 'Early-learning app for ages 3–6',
     category: 'Learning app',
     summary: 'A playful learning app for small children, with tracing practice, songs and a progress page for parents.',
+    metaDescription:
+      'Captain Kiddo is a playful learning app for children aged 3 to 6, with letter tracing, sing-along songs, bedtime stories and a progress page for parents.',
     description:
       'Gamified, audio-first Progressive Web App that teaches children aged 3–6 numbers, alphabets, colours, animals, shapes and more. Each module has three difficulty tiers with tap-to-speak audio, animations and celebrations. Includes finger-tracing handwriting practice, sing-along songs with synced lyrics, lullabies with a sleep timer, and bedtime stories. A PIN-protected parent dashboard tracks progress and daily goals, and a Razorpay flow unlocks paid modules. Installable and offline-ready.',
     metrics: [
@@ -361,6 +367,8 @@ export const projects: Project[] = [
     subtitle: 'Turns a story idea into a video',
     category: 'AI video',
     summary: 'Type a story idea and get a short narrated video, with pictures and a voiceover made by AI.',
+    metaDescription:
+      'AI2Story turns a story idea into a short narrated video: AI writes the scenes, creates the pictures and records the voiceover. See screens and tech used.',
     description:
       'Open-source platform that turns text prompts into polished short video stories. It generates structured scenes with AI, creates images, produces natural voiceovers with text-to-speech, and composes the final video with Ken Burns effects and crossfade transitions, all on free APIs.',
     metrics: [
@@ -388,6 +396,8 @@ export const projects: Project[] = [
     subtitle: 'Shared online whiteboard',
     category: 'Online whiteboard',
     summary: 'A drawing board several people can use at the same time, with AI help built in.',
+    metaDescription:
+      'Excellidraw is a shared online whiteboard where several people draw at the same time, with sign-in and AI help built in. See the screens and how it works.',
     description:
       'Collaborative drawing application with sign-in, real-time multi-user collaboration and AI-powered features, built for a smooth, fast drawing experience in the browser.',
     metrics: [
@@ -413,6 +423,8 @@ export const projects: Project[] = [
     subtitle: 'Group trip planner',
     category: 'Travel app',
     summary: 'Plan trips with friends: shared itineraries, invitations and fair bill-splitting.',
+    metaDescription:
+      'Buddies is a group trip planner: shared day-by-day itineraries, email invitations and fair bill-splitting that settles expenses in the fewest payments.',
     description:
       'A trip planner built around group travel. Smart trip grouping (past, active, upcoming and drafts, with a countdown to the next trip), email invitations, automatic place insights, a day-by-day itinerary timeline, and a bill-splitting algorithm that settles shared expenses in the fewest payments. Multi-language with dark mode throughout.',
     metrics: [

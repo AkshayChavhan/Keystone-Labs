@@ -403,7 +403,7 @@ export const fastMenuPage = {
   whatsappMessage: `Hi ${SITE.name}, I'm interested in Fast Menu for my restaurant.`,
   metaTitle: 'Fast Menu: QR Digital Menu for Restaurants, Cafés & Hotels',
   metaDescription:
-    'QR digital menu for restaurants, cafés, bars and hotels. Guests scan to see photos and diet filters; owners update prices and sold-out dishes from their phone.',
+    'QR digital menu for restaurants, cafés and hotels. Guests see photos and diet filters; owners change prices and sold-out dishes from their phone.',
   h1: 'Fast Menu: the QR digital menu for restaurants, cafés and hotels',
   intro:
     'Guests scan a QR code at the table and see a beautiful, always-current menu, with no app to download. You change prices, add dishes or mark something sold out from your phone, and the menu updates instantly. No reprints.',
@@ -740,7 +740,7 @@ export const RESTAURANT_SITES_PATH = '/restaurant-websites';
 export const restaurantSitesPage = {
   metaTitle: 'Restaurant Website Design in Pune',
   metaDescription:
-    'Websites for restaurants, cafés and dhabas in Pune: your menu with photos, Call, WhatsApp and Directions buttons, in English, Hindi and Marathi. See the designs.',
+    'Websites for restaurants, cafés and dhabas in Pune: menu with photos, Call, WhatsApp and Directions buttons, in English, Hindi and Marathi. See designs.',
   eyebrow: 'Restaurant websites',
   h1: 'A website for your restaurant',
   intro:
@@ -909,7 +909,7 @@ export interface SellerPackage {
 export const sellersPage = {
   metaTitle: 'Online Store for Instagram Sellers, Live in 7 Days',
   metaDescription:
-    `Sell on Instagram? Get your own online store with checkout, payments and shipping, live in 7 days. Starts from ${STORE_STARTER_PRICE}. See a preview with your own products for ${PREVIEW_PRICE}.`,
+    `Sell on Instagram? Get your own online store with payments and shipping, live in 7 days. From ${STORE_STARTER_PRICE}; preview with your products ${PREVIEW_PRICE}.`,
   eyebrow: 'For Instagram sellers',
   h1: 'Stop taking orders in DMs.',
   intro:

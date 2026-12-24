@@ -5,12 +5,11 @@ import { PUNE_PATH, RESTAURANT_SITES_PATH, SELLERS_PATH, servicePages } from '@/
 import { absoluteUrl } from '@/lib/seo';
 import { WORK_PATH } from '@/lib/site';
 
-// Every public page. Draft articles stay out until they're published.
+// Every public page. Draft articles stay out until they're published. Only articles carry a
+// lastModified date: the build time would claim every page changed on each deploy.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const page = (path: string, priority: number, changeFrequency: 'weekly' | 'monthly' = 'monthly') => ({
     url: absoluteUrl(path),
-    lastModified: now,
     changeFrequency,
     priority,
   });
