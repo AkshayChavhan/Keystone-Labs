@@ -1260,10 +1260,17 @@ export interface HeroMock {
   chips: { icon: HeroIconId; title: string; sub: string }[];
 }
 
+/** Our digital invitations website (Nimantran), a separate project, shown inside EVENTS_PATH. */
+export const INVITATIONS_URL = 'https://aesthetic-zabaione-341901.netlify.app/';
+
+export const EVENTS_PATH = '/events';
+
 export interface BusinessHero extends HeroContent {
   id: 'restaurant' | 'instagram' | 'builder' | 'website' | 'events';
   /** `photos` (shown side by side) makes it a large photo tile; without them it is a small tile with a drawing (TileArt.tsx). */
   tile: { title: string; sub: string; photos?: string[]; /** CSS object-position for the photos. */ photoPosition?: string };
+  /** A page a small tile goes straight to, instead of opening its panel. */
+  opens?: string;
   /** The full page for this business: a button on its card and in its panel. */
   more?: { label: string; href: string };
   /** A smaller link under the buttons, to a related page. */
@@ -1482,6 +1489,7 @@ export const homeHero: { title: [string, string, string]; line: string; general:
     {
       id: 'events',
       tile: { title: 'Events', sub: 'Invitations' },
+      opens: EVENTS_PATH,
       eyebrow: 'Digital invitations for weddings and events',
       heading: ['Beautiful invitations, ', 'sent on WhatsApp', '.'],
       intro:
