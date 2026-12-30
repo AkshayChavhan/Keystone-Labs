@@ -169,29 +169,41 @@ export function HeroSwitcher({ title, line, general, businesses, proof, art }: H
             {smallTiles.map((business) => {
               const Art = TILE_ART[business.id];
               const on = business.id === activeId;
+              const className = `flex h-full w-full flex-col overflow-hidden rounded-xl border-2 bg-card text-center ${CARD_LIFT} lg:flex-row lg:items-stretch lg:rounded-2xl lg:text-left ${
+                on ? 'border-ember-strong shadow-lg shadow-ember/10' : 'border-line hover:border-ember/50'
+              }`;
+              const body = (
+                <>
+                  {Art && (
+                    <span className="block aspect-[4/3] w-full shrink-0 overflow-hidden lg:aspect-auto lg:w-[45%]">
+                      <Art />
+                    </span>
+                  )}
+                  <span className="flex flex-1 flex-col justify-center px-2 py-2.5 sm:p-4">
+                    <span className="block text-sm font-semibold leading-tight text-ink sm:text-base">
+                      {business.tile.title}
+                    </span>
+                    <span className="mt-0.5 hidden text-sm leading-snug text-muted sm:block">{business.tile.sub}</span>
+                  </span>
+                </>
+              );
               return (
                 <li key={business.id}>
-                  <button
-                    type="button"
-                    aria-pressed={on}
-                    aria-controls="hero-panel"
-                    onClick={() => pick(business.id)}
-                    className={`flex h-full w-full flex-col overflow-hidden rounded-xl border-2 bg-card text-center ${CARD_LIFT} lg:flex-row lg:items-stretch lg:rounded-2xl lg:text-left ${
-                      on ? 'border-ember-strong shadow-lg shadow-ember/10' : 'border-line hover:border-ember/50'
-                    }`}
-                  >
-                    {Art && (
-                      <span className="block aspect-[4/3] w-full shrink-0 overflow-hidden lg:aspect-auto lg:w-[45%]">
-                        <Art />
-                      </span>
-                    )}
-                    <span className="flex flex-1 flex-col justify-center px-2 py-2.5 sm:p-4">
-                      <span className="block text-sm font-semibold leading-tight text-ink sm:text-base">
-                        {business.tile.title}
-                      </span>
-                      <span className="mt-0.5 hidden text-sm leading-snug text-muted sm:block">{business.tile.sub}</span>
-                    </span>
-                  </button>
+                  {business.opens ? (
+                    <Link href={business.opens} className={className}>
+                      {body}
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-pressed={on}
+                      aria-controls="hero-panel"
+                      onClick={() => pick(business.id)}
+                      className={className}
+                    >
+                      {body}
+                    </button>
+                  )}
                 </li>
               );
             })}
